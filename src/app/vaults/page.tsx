@@ -1,0 +1,300 @@
+"use client"
+
+import React, { useEffect } from "react"
+import Image from "next/image"
+import Link from "next/link"
+import { ChevronRight, PlusSquare, Search, User, Vault } from "lucide-react"
+import { NextIntlClientProvider } from "next-intl"
+import { useAccount } from "wagmi"
+
+import { shortAddress } from "@/lib/utils"
+import useCollaterals, { Collateral } from "@/hooks/use-collaterals"
+import useStatistics from "@/hooks/use-statistics"
+import useVaultsList, { VaultList } from "@/hooks/use-vaults-list"
+import { Checkbox } from "@/components/ui/checkbox"
+import { ComboBox } from "@/components/ui/combo-box"
+import FloatToCurrency from "@/components/ui/floatToCurrency"
+import HealthFactor from "@/components/ui/health-factor"
+import ProgressBar from "@/components/ui/progress-bar"
+import ScrollableCollaterals from "@/components/ui/scrollable-collaterals"
+import StatisticsCard from "@/components/ui/statistics-card"
+import StyledButton from "@/components/ui/styled-button"
+import TokenIcon from "@/components/ui/token-icon"
+
+export default function Vaults() {
+  const { vaults, isLoading } = useVaultsList()
+  const { statistics, isLoading: isLoadingStatistics } = useStatistics()
+  const { collaterals, isLoading: isLoadingCollaterals } = useCollaterals()
+  const [filteredCollateral, setFilteredCollateral] = React.useState<string>("")
+  const [hideZeroDebt, setHideZeroDebt] = React.useState<boolean>(true)
+
+  const { address } = useAccount()
+
+  const [selectedUser, setSelectedUser] = React.useState<string>("")
+
+  useEffect(() => {
+    if (address) {
+      setSelectedUser(address)
+      setHideZeroDebt(false)
+    }
+  }, [address])
+
+  if (isLoading || isLoadingCollaterals || isLoadingStatistics) {
+    return (
+      <div className="container mt-20 items-center p-10 text-center text-sm">
+        <ProgressBar />
+      </div>
+    )
+  }
+
+  const nonUniqueUsers = vaults?.map((vault) => {
+    return {
+      value: vault.vaultOwner,
+      label: shortAddress(vault.vaultOwner),
+      icon: (
+        <img
+          alt=""
+          src={`https://effigy.im/a/${vault.vaultOwner}.png`}
+          width={16}
+          height={16}
+        />
+      ),
+    }
+  })
+
+  const usersWithoutMe = nonUniqueUsers?.filter(
+    (value, index, self) =>
+      self.findIndex((t) => t.value === value.value) === index
+  )
+
+  let users = []
+
+  if (address) {
+    users = [
+      {
+        value: address.toLowerCase(),
+        label: shortAddress(address),
+        icon: (
+          <img
+            alt=""
+            src={`https://effigy.im/a/${address}.png`}
+            width={16}
+            height={16}
+          />
+        ),
+      },
+      ...(usersWithoutMe ?? []),
+    ]
+  } else {
+    users = usersWithoutMe ?? []
+  }
+
+  let sortedVaults = vaults?.sort((a, b) => {
+    return parseFloat(b.tvl) - parseFloat(a.tvl)
+  })
+
+  if (hideZeroDebt) {
+    sortedVaults = sortedVaults?.filter((vault) => {
+      return parseFloat(vault.debt) > 0
+    })
+  }
+
+  if (selectedUser && selectedUser !== "") {
+    sortedVaults = sortedVaults?.filter((vault) => {
+      return vault.vaultOwner.toLowerCase() === selectedUser.toLocaleLowerCase()
+    })
+  }
+
+  if (sortedVaults && filteredCollateral && filteredCollateral !== "") {
+    sortedVaults = sortedVaults?.filter((vault: VaultList) => {
+      for (let i = 0; i < vault.collaterals.length; i++) {
+        if (
+          vault.collaterals[i].toLowerCase() ===
+          filteredCollateral.toLowerCase()
+        ) {
+          return true
+        }
+      }
+    })
+  }
+
+  return (
+    <NextIntlClientProvider locale="en">
+      <div className="container items-center p-2 text-sm sm:p-10">
+        <div className="flex flex-wrap items-center justify-start">
+          <div className="mb-4 mr-4">
+            <ComboBox
+              values={users}
+              placeholder="Search by owner"
+              onValueChange={(value) => {
+                setSelectedUser(value)
+              }}
+              defaultValue={selectedUser}
+            />
+          </div>
+          <div className="mb-4 mr-4">
+            <ScrollableCollaterals
+              className="w-[280px]"
+              collaterals={collaterals}
+              onValueChange={(value) => {
+                if (value === "1") {
+                  setFilteredCollateral("")
+                } else {
+                  setFilteredCollateral(value)
+                }
+              }}
+              emptyText="Remove filter"
+              placeholder="Filter by collateral"
+              defaultValue={filteredCollateral}
+              value={filteredCollateral}
+            />
+          </div>
+
+          <div className="mb-4 mr-4 flex items-center justify-end space-x-2">
+            <Checkbox
+              defaultChecked={hideZeroDebt}
+              onCheckedChange={(checked) => {
+                setHideZeroDebt(checked.valueOf() as boolean)
+              }}
+            />
+            <div className="text-muted-foreground">Hide zero Debt</div>
+          </div>
+          {address && (
+            <div className="mb-4 flex flex-1 items-center justify-end">
+              <StyledButton link="/vaults/create">
+                <div className="flex items-center space-x-1">
+                  <PlusSquare />
+                  <div>Create new Vault</div>
+                </div>
+              </StyledButton>
+            </div>
+          )}
+        </div>
+        <div className="mt-4 space-y-4">
+          {sortedVaults && sortedVaults.length === 0 && (
+            <div className="min-h-[200px] rounded-lg border p-20 text-center text-lg text-slate-300">
+              Oops, no Vaults found
+              <div className="mt-4 flex items-center justify-center space-x-4 text-sm">
+                <StyledButton link="/vaults/create">
+                  <div className="flex items-center space-x-1">
+                    <PlusSquare />
+                    <div>Create a Vault</div>
+                  </div>
+                </StyledButton>
+                <StyledButton
+                  onClick={() => {
+                    setSelectedUser("")
+                    setFilteredCollateral("")
+                    setHideZeroDebt(true)
+                  }}
+                >
+                  <div className="flex items-center space-x-1">
+                    <Search />
+                    <div>Explore all vaults</div>
+                  </div>
+                </StyledButton>
+              </div>
+            </div>
+          )}
+          {statistics &&
+            sortedVaults &&
+            sortedVaults.map((vaultItem, index) => {
+              const shortTitle = shortAddress(vaultItem.address)
+
+              const shortOwner = shortAddress(vaultItem.vaultOwner)
+
+              const title = (
+                <div className="flex flex-wrap items-center justify-between space-x-4">
+                  <Link
+                    key={vaultItem.address}
+                    href={`/vault/${vaultItem.address}`}
+                    className="flex items-center space-x-2 transition-all duration-200 hover:text-lime-500"
+                  >
+                    <div>
+                      <Vault />
+                    </div>
+                    <div>{shortTitle}</div>
+                    <div className="text-foreground">{vaultItem.name}</div>
+                  </Link>
+
+                  <Link
+                    key={vaultItem.vaultOwner}
+                    href={`https://debank.com/profile/${vaultItem.vaultOwner}`}
+                    className="flex items-center space-x-2 transition-all duration-200 hover:text-lime-500"
+                  >
+                    <div>
+                      <User />
+                    </div>
+                    <div>{shortOwner}</div>
+                  </Link>
+                </div>
+              )
+
+              return (
+                <StatisticsCard title={title} key={vaultItem.address}>
+                  <div className="flex flex-wrap text-sm">
+                    <div className="mr-2 flex space-x-4">
+                      <div className="mr-2 text-slate-300">TVL:</div>
+                      <div className="bg-gradient-to-r from-lime-900 to-lime-600 bg-clip-text font-semibold text-transparent">
+                        <FloatToCurrency>{vaultItem.tvl}</FloatToCurrency>
+                      </div>
+                    </div>
+                    <hr className="from:bg-lime-900 bg-gradient-from-t ml-2 mr-2 h-6 w-[1px] bg-gradient-to-b" />
+                    <div className="mr-2 flex space-x-4">
+                      <div className="text-slate-300">Debt:</div>
+                      <div>
+                        <FloatToCurrency>{vaultItem.debtHuman}</FloatToCurrency>
+                      </div>
+                    </div>
+                    <hr className="from:bg-lime-900 bg-gradient-from-t ml-2 mr-2 h-6 w-[1px] bg-gradient-to-b" />
+
+                    <div className="basis-full sm:hidden"></div>
+                    <div className="flex space-x-2">
+                      <div className="text-slate-300">Health Factor:</div>
+                      <HealthFactor
+                        threshold={parseFloat(
+                          statistics.healthFactor.redemptionLimit
+                        )}
+                        value={parseFloat(vaultItem.healthFactor)}
+                      />
+                    </div>
+                  </div>
+                  <div className="mt-2 flex items-center space-x-4">
+                    {collaterals &&
+                      vaultItem.collaterals &&
+                      vaultItem.collaterals.map((collateral: string, index) => {
+                        const tokenName = collaterals.find((c) => {
+                          return (
+                            c.address.toLowerCase() === collateral.toLowerCase()
+                          )
+                        })?.tokenName
+
+                        return (
+                          <div key={collateral}>
+                            <TokenIcon
+                              symbol={tokenName}
+                              width={24}
+                              height={24}
+                            ></TokenIcon>
+                          </div>
+                        )
+                      })}
+                    <div className="flex flex-1 flex-row-reverse">
+                      <div className="text-sm">
+                        <StyledButton link={`/vault/${vaultItem.address}`}>
+                          <div className="flex items-center space-x-1">
+                            <div>Explore</div>
+                            <ChevronRight width={16} height={16} />
+                          </div>
+                        </StyledButton>
+                      </div>
+                    </div>
+                  </div>
+                </StatisticsCard>
+              )
+            })}
+        </div>
+      </div>
+    </NextIntlClientProvider>
+  )
+}

@@ -1,0 +1,21 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_2501_38060)">
+<rect width="32" height="32" rx="16" fill="#F93939"/>
+<path d="M40.5333 0H4.26667C1.91025 0 0 1.91025 0 4.26667V27.7333C0 30.0898 1.91025 32 4.26667 32H40.5333C42.8898 32 44.8 30.0898 44.8 27.7333V4.26667C44.8 1.91025 42.8898 0 40.5333 0Z" fill="#F93939"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M0 8.53516H44.8V23.4685H0V8.53516Z" fill="#FFDA2C"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M19.1999 13.2755V18.6515C19.1999 20.1448 17.7663 21.3395 15.9999 21.3395H11.7332C9.97107 21.3352 8.5332 20.1342 8.5332 18.6472V13.2712C8.5332 12.051 9.48894 11.0312 10.8031 10.7006C11.1999 9.59123 12.4201 10.5854 13.8665 10.5854C15.3215 10.5854 16.5332 9.59763 16.93 10.7027C18.2399 11.0419 19.1999 12.0638 19.1999 13.2755Z" fill="#D4AF2C"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M19.2004 14.9336H21.3337V21.3336H19.2004V14.9336ZM6.40039 14.9336H8.53372V21.3336H6.40039V14.9336Z" fill="#CBCBCB"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M19.2004 19.1992H21.3337V21.3326H19.2004V19.1992ZM6.40039 19.1992H8.53372V21.3326H6.40039V19.1992Z" fill="#1A47B8"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M19.2004 12.8008H21.3337V14.9341H19.2004V12.8008ZM6.40039 12.8008H8.53372V14.9341H6.40039V12.8008Z" fill="#D4AF2C"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M10.667 12.8008H12.8003V16.0008H10.667V12.8008ZM14.9337 17.0674H17.067V20.2674H14.9337V17.0674Z" fill="#AF010D"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M14.9336 12.8008H17.0669V16.0008H14.9336V12.8008Z" fill="#AE6A3E"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M10.667 17.0664H12.8003V20.2664H10.667V17.0664Z" fill="#FFDA2C"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M12.8003 12.8013L10.667 10.668H17.067L14.9337 12.8013H12.8003Z" fill="#AF010D"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M12.7998 8.53516H14.9331V10.6685H12.7998V8.53516Z" fill="#D4AF2C"/>
+</g>
+<defs>
+<clipPath id="clip0_2501_38060">
+<rect width="32" height="32" rx="16" fill="white"/>
+</clipPath>
+</defs>
+</svg>

@@ -1,0 +1,18 @@
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="icons/ic_external_link_outline">
+<g id="shape">
+<path d="M15.417 17.7767H2.91699C2.58561 17.7763 2.26793 17.6444 2.0336 17.4101C1.79928 17.1758 1.66744 16.8581 1.66699 16.5267V4.02673C1.66744 3.69535 1.79928 3.37767 2.0336 3.14334C2.26793 2.90902 2.58561 2.77718 2.91699 2.77673H9.16699V4.02673H2.91699V16.5267H15.417V10.2767H16.667V16.5267C16.6665 16.8581 16.5347 17.1758 16.3004 17.4101C16.0661 17.6444 15.7484 17.7763 15.417 17.7767Z" fill="url(#paint0_linear_733_1306)"/>
+<path d="M11.667 1.52673V2.77673H15.7832L10.417 8.14298L11.3007 9.02673L16.667 3.66048V7.77673H17.917V1.52673H11.667Z" fill="url(#paint1_linear_733_1306)"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_733_1306" x1="1.66699" y1="1.52673" x2="17.917" y2="17.7767" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF9B83"/>
+<stop offset="1" stop-color="#FF3632"/>
+</linearGradient>
+<linearGradient id="paint1_linear_733_1306" x1="1.66699" y1="1.52673" x2="17.917" y2="17.7767" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF9B83"/>
+<stop offset="1" stop-color="#FF3632"/>
+</linearGradient>
+</defs>
+</svg>

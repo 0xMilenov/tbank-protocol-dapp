@@ -1,0 +1,467 @@
+"use client"
+
+import { useEffect, useRef, useState } from "react"
+import { Currency, PlusSquare, SendHorizonal } from "lucide-react"
+import { NextIntlClientProvider } from "next-intl"
+import {
+  erc20Abi,
+  formatEther,
+  formatUnits,
+  parseEther,
+  parseUnits,
+} from "viem"
+import { useAccount, useWriteContract } from "wagmi"
+
+import { nativeWrappedTokens } from "@/config/blockchain"
+import useAbi from "@/hooks/use-abi"
+import useBorrowInfo from "@/hooks/use-borrow-info"
+import useCollateralBalance from "@/hooks/use-collateral-balance"
+import useCollaterals from "@/hooks/use-collaterals"
+import useInternalChainId from "@/hooks/use-internal-chain-id"
+import useStatistics from "@/hooks/use-statistics"
+import useTokenApproval from "@/hooks/use-token-approval"
+import FloatToCurrency from "@/components/ui/floatToCurrency"
+import FloatToPrettyNumber from "@/components/ui/floatToPrettyNumber"
+import HealthFactor from "@/components/ui/health-factor"
+import { Input } from "@/components/ui/input"
+import TransactionDialog from "@/components/ui/interactions/transaction-dialog"
+import { Label } from "@/components/ui/label"
+import PageTopNav from "@/components/ui/page-top-nav"
+import ScrollableCollaterals from "@/components/ui/scrollable-collaterals"
+import { Separator } from "@/components/ui/separator"
+import { Slider } from "@/components/ui/slider"
+import StyledButton from "@/components/ui/styled-button"
+
+export default function VaultCreate() {
+  const vaultFactoryZapperAbi = useAbi("VaultFactoryZapper")
+  const chainId = useInternalChainId()
+  const { address } = useAccount()
+
+  const { data: hash, writeContract, isPending, error } = useWriteContract()
+  const [txHash, setTxHash] = useState<`0x${string}` | undefined>(undefined)
+
+  const collateralAmountRef = useRef<HTMLInputElement>(null)
+  const borrowAmountRef = useRef<HTMLInputElement>(null)
+  const { statistics } = useStatistics()
+
+  const [depositPercentageValue, setDepositPercentageValue] =
+    useState<number>(0)
+  const [isDepositSliderActive, setIsDepositSliderActive] = useState(false)
+  const [borrowPercentageValue, setBorrowPercentageValue] = useState<number>(0)
+  const [isBorrowSliderActive, setIsBorrowSliderActive] = useState(false)
+  const [submitLabel, setSubmitLabel] = useState("Create new Vault")
+  const [isCreateTx, setIsCreateTx] = useState(false)
+
+  const [collateralAmount, setCollateralAmount] = useState<string | undefined>(
+    undefined
+  )
+  const [borrowAmount, setBorrowAmount] = useState<string | undefined>(
+    undefined
+  )
+
+  const { collaterals, isLoading: isLoadingCollaterals } = useCollaterals()
+  const [collateral, setCollateral] = useState<`0x${string}` | undefined>(
+    undefined
+  )
+
+  const { balance, decimals, symbol } = useCollateralBalance(collateral)
+  const { isApproved, refetch } = useTokenApproval(
+    collateral,
+    vaultFactoryZapperAbi.address,
+    parseUnits(collateralAmount ?? "0", decimals ?? 18)
+  )
+  const {
+    maxBorrowHuman,
+    maxBorrow,
+    healthFactorHuman,
+    feeHuman,
+    netReceivedHuman,
+    stableValueHuman,
+    feePercentageHuman,
+  } = useBorrowInfo(collateral, collaterals, collateralAmount, borrowAmount)
+
+  useEffect(() => {
+    console.log(error)
+  }, [error])
+
+  useEffect(() => {
+    if (
+      collateral &&
+      symbol &&
+      collateralAmount &&
+      parseUnits(collateralAmount, decimals ?? 18) > BigInt(0)
+    ) {
+      if (
+        isApproved ||
+        collateral.toLowerCase() ==
+          nativeWrappedTokens[
+            chainId as keyof typeof nativeWrappedTokens
+          ].toLowerCase()
+      ) {
+        setSubmitLabel("Create new Vault")
+      } else {
+        setSubmitLabel(`Approve ${symbol}`)
+      }
+    }
+  }, [collateralAmount, collateral, decimals, symbol, isApproved])
+  useEffect(() => {
+    setDepositPercentageValue(0)
+    setBorrowPercentageValue(0)
+    setCollateralAmount("")
+    setBorrowAmount("")
+    setIsDepositSliderActive(false)
+    setIsBorrowSliderActive(false)
+    setTxHash(undefined)
+    setIsCreateTx(false)
+  }, [collateral])
+
+  useEffect(() => {
+    setTxHash(hash)
+    if (hash == undefined) setIsCreateTx(false)
+  }, [hash])
+
+  useEffect(() => {
+    if (balance && decimals && isDepositSliderActive == true) {
+      setIsBorrowSliderActive(false)
+      setCollateralAmount(
+        formatUnits(
+          (balance / BigInt(100)) * BigInt(depositPercentageValue),
+          decimals
+        )
+      )
+    }
+  }, [depositPercentageValue, isDepositSliderActive])
+
+  useEffect(() => {
+    if (borrowAmount && maxBorrow) {
+      const borrowAmountBn = parseEther(borrowAmount)
+      if (borrowAmountBn > maxBorrow) {
+        setIsBorrowSliderActive(false)
+        setBorrowAmount(maxBorrowHuman)
+      }
+    }
+  }, [borrowAmount, maxBorrow, maxBorrowHuman])
+
+  useEffect(() => {
+    if (maxBorrow && isBorrowSliderActive == true) {
+      setBorrowAmount(
+        formatUnits(
+          (maxBorrow / BigInt(100)) * BigInt(borrowPercentageValue),
+          18
+        )
+      )
+    }
+  }, [borrowPercentageValue, isBorrowSliderActive, maxBorrow])
+
+  useEffect(() => {
+    if (
+      balance &&
+      decimals &&
+      isDepositSliderActive == false &&
+      collateralAmount
+    ) {
+      const collateralAmountBn = parseUnits(collateralAmount, decimals)
+
+      if (collateralAmountBn > balance && collateralAmountRef.current) {
+        setCollateralAmount(formatUnits(balance, decimals))
+        collateralAmountRef.current.value = formatUnits(balance, decimals)
+        return
+      }
+      const percentage = parseInt(
+        ((collateralAmountBn * BigInt(100)) / balance).toString()
+      )
+      setDepositPercentageValue(percentage)
+    }
+  }, [collateralAmount])
+
+  useEffect(() => {
+    if (maxBorrow && borrowAmount && isBorrowSliderActive == false) {
+      const percentage = parseInt(
+        ((parseEther(borrowAmount) * BigInt(100)) / maxBorrow).toString()
+      )
+      setBorrowPercentageValue(percentage)
+    }
+  }, [borrowAmount, maxBorrow])
+
+  return (
+    <NextIntlClientProvider locale="en">
+      <PageTopNav>Create new Vault</PageTopNav>
+
+      <div className="container flex items-center justify-center p-2 text-sm sm:p-10">
+        <div className="mt-4 max-w-[640px] flex-1 rounded-lg bg-zinc-900 p-2 sm:mt-2 sm:p-10">
+          <div>
+            <Label className="text-muted-foreground">Collateral</Label>
+          </div>
+          <ScrollableCollaterals
+            collaterals={collaterals}
+            placeholder="Select a collateral"
+            className="w-full"
+            value={collateral}
+            onValueChange={(value) => {
+              setCollateral(value as `0x${string}`)
+            }}
+          />
+          <Separator className="mt-4" />
+          <div className="mt-4">
+            <Label htmlFor="collateralAdd" className="text-muted-foreground">
+              Deposit
+            </Label>
+            <Input
+              type="number"
+              name="collateralAdd"
+              min="0"
+              placeholder="Enter the amount"
+              className="w-full"
+              disabled={collateral === undefined}
+              ref={collateralAmountRef}
+              value={collateralAmount}
+              onChange={(event) => {
+                setIsDepositSliderActive(false)
+                setCollateralAmount(event.target.value)
+              }}
+            />
+            <div className="mt-4">
+              {balance !== undefined && (
+                <>
+                  <div className="mb-4 mt-2 w-full">
+                    <Slider
+                      value={[depositPercentageValue]}
+                      max={100}
+                      step={1}
+                      onValueChange={(e) => {
+                        setIsDepositSliderActive(true)
+                        setDepositPercentageValue(e[0])
+                      }}
+                    />
+                  </div>
+                  <div className="flex flex-wrap justify-between text-pretty">
+                    <div className="flex items-center justify-center space-x-2 align-middle text-sm text-muted-foreground">
+                      <div>
+                        <Currency />
+                      </div>
+                      <div>
+                        <FloatToCurrency>{stableValueHuman}</FloatToCurrency>
+                      </div>
+                    </div>
+                    <div
+                      className="flex cursor-pointer items-center justify-end space-x-2 text-muted-foreground transition-all duration-200 ease-in hover:text-lime-500"
+                      onClick={() => {
+                        setIsDepositSliderActive(true)
+
+                        setDepositPercentageValue(100)
+                      }}
+                    >
+                      <PlusSquare className="h-6 w-6" />
+                      <div>
+                        Max Deposit:{" "}
+                        <code>
+                          {formatUnits(balance, decimals ?? 18)} {symbol}
+                        </code>
+                      </div>
+                    </div>
+                  </div>
+                </>
+              )}
+            </div>
+          </div>
+          <Separator className="mt-4"></Separator>
+          <div className="mt-4">
+            <Label htmlFor="borrowAmount" className="text-muted-foreground">
+              Borrow
+            </Label>
+            <Input
+              type="number"
+              name="borrowAmount"
+              min="0"
+              placeholder="Enter the amount"
+              className="w-full"
+              disabled={maxBorrow === BigInt(0)}
+              ref={borrowAmountRef}
+              value={borrowAmount}
+              onChange={(event) => {
+                setIsBorrowSliderActive(false)
+                setBorrowAmount(event.target.value)
+              }}
+            />
+
+            <div className="mt-4">
+              {balance !== undefined && (
+                <>
+                  <div className="mb-4 mt-2 w-full">
+                    <Slider
+                      value={[borrowPercentageValue]}
+                      max={100}
+                      step={1}
+                      onValueChange={(e) => {
+                        setIsBorrowSliderActive(true)
+                        setBorrowPercentageValue(e[0])
+                      }}
+                    />
+                  </div>
+                  <div
+                    className="flex cursor-pointer items-center justify-end space-x-2 text-pretty text-muted-foreground transition-all duration-200 ease-in hover:text-lime-500"
+                    onClick={() => {
+                      setIsBorrowSliderActive(true)
+                      setBorrowPercentageValue(100)
+                    }}
+                  >
+                    <PlusSquare className="h-6 w-6" />
+                    <div className="text-muted-foreground">
+                      Max Borrow: <code>{maxBorrowHuman} TUSD</code>
+                    </div>
+                  </div>
+                </>
+              )}
+            </div>
+          </div>
+          <Separator className="mb-4 mt-6" />
+          <div className="flex flex-wrap justify-between">
+            <div className="flex flex-col space-y-2 text-sm">
+              <div className="font-semibold text-foreground">Fee</div>
+              <div className="text-muted-foreground">
+                <div className="flex space-x-2">
+                  <div>
+                    <FloatToPrettyNumber>{feeHuman}</FloatToPrettyNumber> TUSD
+                  </div>
+                  <div>
+                    <code>({feePercentageHuman}%)</code>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="flex flex-col space-y-2 text-sm">
+              <div className="font-semibold text-foreground">You receive</div>
+              <div className="text-muted-foreground">
+                <FloatToPrettyNumber>{netReceivedHuman}</FloatToPrettyNumber>{" "}
+                TUSD
+              </div>
+            </div>
+            <div className="flex flex-col space-y-2 text-sm">
+              <div className="font-semibold text-foreground">Health Factor</div>
+              <div className="text-muted-foreground">
+                <HealthFactor
+                  value={parseFloat(healthFactorHuman)}
+                  threshold={
+                    statistics && statistics.healthFactor
+                      ? parseFloat(statistics.healthFactor.redemptionLimit)
+                      : 0
+                  }
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-4">
+            <StyledButton
+              className="w-full"
+              icon={<SendHorizonal />}
+              isLoading={isPending}
+              disabled={
+                txHash !== undefined ||
+                (collateralAmount !== undefined &&
+                  parseEther(collateralAmount) == BigInt(0))
+              }
+              onClick={() => {
+                if (
+                  collateral &&
+                  collateralAmount &&
+                  decimals &&
+                  vaultFactoryZapperAbi.abi &&
+                  vaultFactoryZapperAbi.address
+                ) {
+                  let realBorrowAmount = "0"
+                  if (borrowAmount) realBorrowAmount = borrowAmount
+                  if (
+                    collateral.toLowerCase() ==
+                    nativeWrappedTokens[
+                      chainId as keyof typeof nativeWrappedTokens
+                    ].toLowerCase()
+                  ) {
+                    writeContract({
+                      abi: [
+                        {
+                          inputs: [
+                            {
+                              internalType: "uint256",
+                              name: "_borrowAmount",
+                              type: "uint256",
+                            },
+                          ],
+                          name: "createVaultNative",
+                          outputs: [
+                            {
+                              internalType: "address",
+                              name: "_vault",
+                              type: "address",
+                            },
+                          ],
+                          stateMutability: "payable",
+                          type: "function",
+                        },
+                      ],
+                      address: vaultFactoryZapperAbi.address,
+                      chainId: chainId,
+                      functionName: "createVaultNative",
+                      args: [parseEther(realBorrowAmount)],
+                      value: parseEther(collateralAmount),
+                    })
+
+                    setIsCreateTx(true)
+                    return
+                  }
+
+                  if (!isApproved) {
+                    writeContract({
+                      abi: erc20Abi,
+                      address: collateral,
+                      chainId: chainId,
+                      functionName: "approve",
+                      args: [
+                        vaultFactoryZapperAbi.address,
+                        parseUnits(collateralAmount, decimals),
+                      ],
+                    })
+                    setIsCreateTx(false)
+                  } else {
+                    writeContract({
+                      abi: vaultFactoryZapperAbi.abi,
+                      address: vaultFactoryZapperAbi.address,
+                      chainId: chainId,
+                      functionName: "createVault",
+                      args: [
+                        collateral,
+                        parseUnits(collateralAmount, decimals),
+                        parseEther(realBorrowAmount),
+                      ],
+                    })
+                    setIsCreateTx(true)
+                  }
+                }
+              }}
+            >
+              {submitLabel}
+            </StyledButton>
+          </div>
+
+          {txHash && (
+            <TransactionDialog
+              open={true}
+              hash={txHash}
+              onOpenChange={() => {
+                setTxHash(undefined)
+              }}
+            >
+              {isCreateTx && (
+                <div className="text-primary">
+                  <StyledButton className="max-w-[200px]" link="/vaults">
+                    My Vaults
+                  </StyledButton>
+                </div>
+              )}
+            </TransactionDialog>
+          )}
+        </div>
+      </div>
+    </NextIntlClientProvider>
+  )
+}
