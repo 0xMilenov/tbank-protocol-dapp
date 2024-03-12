@@ -20,8 +20,8 @@ type CollateralData = {
   capUsage: number
   capUsagePercentage: string
   price: string
-  capInUsdo: number
-  capUsageInUsdo: number
+  capInUsd: number
+  capUsageInUsd: number
 }
 
 export default function CollateralStatistics({
@@ -93,10 +93,10 @@ export default function CollateralStatistics({
                 )}
               </div>
               <div>
-                {collateral.capUsageInUsdo === 0 ? (
+                {collateral.capUsageInUsd === 0 ? (
                   0
                 ) : (
-                  <FloatToCurrency>{collateral.capUsageInUsdo}</FloatToCurrency>
+                  <FloatToCurrency>{collateral.capUsageInUsd}</FloatToCurrency>
                 )}
               </div>
               <div>{collateral.mcr}</div>
@@ -108,7 +108,7 @@ export default function CollateralStatistics({
                 </FloatToPrettyNumber>
               </div>
               <div>
-                {collateral.capInUsdo === 0 ? (
+                {collateral.capInUsd === 0 ? (
                   0
                 ) : (
                   <>
@@ -160,11 +160,11 @@ export default function CollateralStatistics({
                     <span className="text-muted-foreground">($ value)</span>
                   </div>
                   <div>
-                    {collateral.capUsageInUsdo === 0 ? (
+                    {collateral.capUsageInUsd === 0 ? (
                       0
                     ) : (
                       <FloatToCurrency>
-                        {collateral.capUsageInUsdo}
+                        {collateral.capUsageInUsd}
                       </FloatToCurrency>
                     )}
                   </div>
@@ -196,7 +196,7 @@ export default function CollateralStatistics({
                     <span className="text-muted-foreground">(used)</span>
                   </div>
                   <div>
-                    {collateral.capInUsdo === 0 ? (
+                    {collateral.capInUsd === 0 ? (
                       0
                     ) : (
                       <>

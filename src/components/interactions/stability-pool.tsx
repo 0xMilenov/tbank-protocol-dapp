@@ -35,7 +35,7 @@ export default function StabilityPool() {
       <StatisticsCard title="Stake / Unstake" className="mt-4 sm:mt-0">
         <StabilityPoolStake className="mt-0 text-sm" />
       </StatisticsCard>
-      <StatisticsCard title="Stability Pool Staking Statistics">
+      <StatisticsCard title="TUSD Stake Statistics">
         <div className="flex flex-wrap items-center justify-between space-x-4">
           <div>APR</div>
           <div>

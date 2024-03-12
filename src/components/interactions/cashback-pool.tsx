@@ -29,7 +29,7 @@ export default function CashbackPool() {
       <StatisticsCard title="Stake / Unstake" className="mt-4 sm:mt-0">
         <CashbackPoolStake className="mt-0 text-sm" />
       </StatisticsCard>
-      <StatisticsCard title="Cashback Pool Statistics">
+      <StatisticsCard title="TBANK Stake Statistics">
         <div className="flex flex-wrap items-center justify-between space-x-4 text-base">
           <div>TBANK Staked</div>
           <div className="flex space-x-4">
