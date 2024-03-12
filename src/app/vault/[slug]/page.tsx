@@ -130,7 +130,7 @@ export default function Vault({ params }: { params: { slug: string } }) {
               <StatisticsCard title="Total Debt">
                 <FloatToCurrency>{vault?.debt}</FloatToCurrency>
               </StatisticsCard>
-              <StatisticsCard title="Available Cashback">
+              <StatisticsCard title="Fees from Staking">
                 {cashback ? (
                   <FloatToCurrency>
                     {formatEther(cashback as bigint)}

@@ -102,6 +102,8 @@ export default function VaultBorrowRepay({ vault }: { vault: VaultInfo }) {
     borrowable && borrowable.length > 0 ? borrowable[1] : BigInt(0)
   )
 
+  console.log(borrowable)
+
   useEffect(() => {
     if (balance && debt) {
       if (debt > balance) {

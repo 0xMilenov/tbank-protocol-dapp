@@ -39,7 +39,7 @@ export default function CashbackClaim({
 
   const { vaults } = useVaultsByUser(address ?? "0x")
 
-  const a3aStakingAbi = useAbi("TBANKStaking")
+  const tbankStakingAbi = useAbi("TBANKStaking")
   const { isLoading, stake, rewards } = useCashBackPoolRealTime()
 
   const { data: hash, writeContract } = useWriteContract()
@@ -52,12 +52,12 @@ export default function CashbackClaim({
     if (
       vaultAddress &&
       vaultAddress !== "" &&
-      a3aStakingAbi?.abi &&
-      a3aStakingAbi?.address
+      tbankStakingAbi?.abi &&
+      tbankStakingAbi?.address
     ) {
       writeContract({
-        abi: a3aStakingAbi.abi,
-        address: a3aStakingAbi.address,
+        abi: tbankStakingAbi.abi,
+        address: tbankStakingAbi.address,
         chainId: chainId,
         functionName: "redeemReward",
         args: [rewards, vaultAddress],

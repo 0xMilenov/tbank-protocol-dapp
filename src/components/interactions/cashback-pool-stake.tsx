@@ -44,7 +44,7 @@ export default function CashbackPoolStake({
 }: {
   className?: string
 }) {
-  const a3aStakingAbi = useAbi("TBANKStaking")
+  const tbankStakingAbi = useAbi("TBANKStaking")
   const chainId = useInternalChainId()
 
   const stakeAddRef = useRef<HTMLInputElement>(null)
@@ -54,7 +54,7 @@ export default function CashbackPoolStake({
 
   const { data: hash, writeContract, isPending } = useWriteContract()
 
-  const a3aAbi = useAbi("TBANK")
+  const tbankAbi = useAbi("TBANK")
 
   const { stake: currentStake } = useCashBackPoolRealTime()
 
@@ -72,13 +72,13 @@ export default function CashbackPoolStake({
 
   const { isApproved } = useTokenApproval(
     collateral,
-    a3aStakingAbi.address,
+    tbankStakingAbi.address,
     parseUnits(amount ?? "0", decimals ?? 18)
   )
 
   useEffect(() => {
-    setCollateral(a3aAbi.address)
-  }, [a3aAbi])
+    setCollateral(tbankAbi.address)
+  }, [tbankAbi])
 
   useEffect(() => {
     if (hash !== undefined) {
@@ -227,11 +227,11 @@ export default function CashbackPoolStake({
             className="flex flex-1"
             disabled={txHash !== undefined}
             onClick={() => {
-              if (a3aStakingAbi.abi && a3aStakingAbi.address && decimals) {
+              if (tbankStakingAbi.abi && tbankStakingAbi.address && decimals) {
                 if (addDisabled && amount && collateral) {
                   writeContract({
-                    abi: a3aStakingAbi.abi,
-                    address: a3aStakingAbi.address,
+                    abi: tbankStakingAbi.abi,
+                    address: tbankStakingAbi.address,
                     chainId: chainId,
                     functionName: "unstake",
                     args: [parseUnits(amount, decimals)],
@@ -241,8 +241,8 @@ export default function CashbackPoolStake({
                 if (removeDisabled && amount && collateral) {
                   if (isApproved) {
                     writeContract({
-                      abi: a3aStakingAbi.abi,
-                      address: a3aStakingAbi.address,
+                      abi: tbankStakingAbi.abi,
+                      address: tbankStakingAbi.address,
                       chainId: chainId,
                       functionName: "stake",
                       args: [parseUnits(amount, decimals)],
@@ -254,7 +254,7 @@ export default function CashbackPoolStake({
                       chainId: chainId,
                       functionName: "approve",
                       args: [
-                        a3aStakingAbi.address,
+                        tbankStakingAbi.address,
                         parseUnits(amount, decimals),
                       ],
                     })

@@ -43,10 +43,8 @@ export default function StakingPage() {
             >
               <div className="flex items-center space-x-2">
                 <Coins />
-                <div className="hidden sm:flex">
-                  Stability Pool (TUSD Staking)
-                </div>
-                <div className="sm:hidden">TUSD Staking</div>
+                <div className="hidden sm:flex">Stake TUSD</div>
+                <div className="sm:hidden">Stake TUSD</div>
               </div>
             </TabsTrigger>
             <TabsTrigger
@@ -55,10 +53,8 @@ export default function StakingPage() {
             >
               <div className="flex items-center space-x-2">
                 <CreditCard />
-                <div className="hidden sm:flex">
-                  Cashback Pool (TBANK Staking)
-                </div>
-                <div className="sm:hidden">TBANK Staking</div>
+                <div className="hidden sm:flex">Stake TBANK</div>
+                <div className="sm:hidden">Stake TBANK</div>
               </div>
             </TabsTrigger>
           </TabsList>
