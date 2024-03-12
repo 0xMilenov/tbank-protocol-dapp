@@ -12,7 +12,7 @@ export function shortAddress(address: string) {
 
 export function txHashLink(chainId: any, hash: string) {
 
-  const baseUrl = explorerUrls[chainId as keyof typeof explorerUrls] ?? explorerUrls[137]
+  const baseUrl = explorerUrls[chainId as keyof typeof explorerUrls] ?? explorerUrls[42161]
 
   return `${baseUrl}${hash}`
 
