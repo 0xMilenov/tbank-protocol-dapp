@@ -5,8 +5,8 @@ import { useEffect, useState } from "react";
 export type CashbackPoolStakingOverview = {
     totalTBANKStakedBN: string;
     totalTBANKStakedHuman: string;
-    totalTBANKStakedUsdoValueBN: string;
-    totalTBANKStakedUsdoValueHuman: string;
+    totalTBANKStakedUsdValueBN: string;
+    totalTBANKStakedUsdValueHuman: string;
     totalTusdRewardsBN: string;
     totalTusdRewardsHuman: string;
     APR: string;

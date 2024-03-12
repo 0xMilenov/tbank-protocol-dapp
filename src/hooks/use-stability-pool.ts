@@ -10,8 +10,8 @@ import useAbi from "./use-abi";
 "totalTusdStakedHuman": "8725.680011224911084425",
 "totalTBANKRewards": "115414989424209237998120",
 "totalTBANKRewardsHuman": "115414.98942420923799812",
-"totalTBANKRewardsInUsdo": "493422054090652773065",
-"totalTBANKRewardsInUsdoHuman": "493.422054090652773065",
+"totalTBANKRewardsInUsd": "493422054090652773065",
+"totalTBANKRewardsInUsdHuman": "493.422054090652773065",
 "APR": "17.77",
 "stakers": [
 {
@@ -30,8 +30,8 @@ export type StabilityPoolOverview = {
     totalTusdStakedHuman: string;
     totalTBANKRewards: string;
     totalTBANKRewardsHuman: string;
-    totalTBANKRewardsInUsdo: string;
-    totalTBANKRewardsInUsdoHuman: string;
+    totalTBANKRewardsInUsd: string;
+    totalTBANKRewardsInUsdHuman: string;
     APR: string;
     stakers: {
         address: string;

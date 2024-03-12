@@ -45,8 +45,8 @@ export type Statistics = {
         capUsage: number;
         capUsagePercentage: string;
         price: string;
-        capInUsdo: number;
-        capUsageInUsdo: number;
+        capInUsd: number;
+        capUsageInUsd: number;
     }[];
 };
 
