@@ -9,7 +9,7 @@ import PAXG from "@/assets/icons/paxg.svg"
 import QNT from "@/assets/icons/qnt.svg"
 import SUSHI from "@/assets/icons/sushi.svg"
 import TBANK from "@/assets/icons/tbank.webp"
-import TUSD from "@/assets/icons/tusd.svg"
+import taoUSD from "@/assets/icons/tusd.svg"
 import UNI from "@/assets/icons/uniswap.svg"
 import USDC from "@/assets/icons/usdc.svg"
 import USDT from "@/assets/icons/usdt.svg"
@@ -41,7 +41,7 @@ export default function TokenIcon({
     "WETH.e": WETH,
     "DAI.e": DAI,
     "USDT.e": USDT,
-    TUSD: TUSD,
+    taoUSD: taoUSD,
     TBANK: TBANK,
   }
 

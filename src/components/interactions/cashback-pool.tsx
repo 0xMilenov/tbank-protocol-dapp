@@ -42,13 +42,13 @@ export default function CashbackPool() {
           </div>
         </div>
         <div className="mt-4 flex flex-wrap items-center justify-between space-x-4 text-base">
-          <div>TUSD Rewards Paid</div>
+          <div>taoUSD Rewards Paid</div>
           <div className="flex space-x-4">
             <FloatToPrettyNumber>
               {data.cashBackPoolOverview?.totalTusdRewardsHuman}
             </FloatToPrettyNumber>
             <div>
-              <TokenIcon symbol="TUSD" />
+              <TokenIcon symbol="taoUSD" />
             </div>
           </div>
         </div>
@@ -66,7 +66,7 @@ export default function CashbackPool() {
           <div className="flex space-x-4">
             <div>{formatEther(rewards ?? BigInt(0))}</div>
             <div>
-              <TokenIcon symbol="TUSD" />
+              <TokenIcon symbol="taoUSD" />
             </div>
           </div>
           <div className="flex space-x-4 text-sm">

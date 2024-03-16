@@ -3,7 +3,7 @@ import { Forward, PlusSquare, SendHorizonal } from "lucide-react"
 import { erc20Abi, formatUnits, parseEther, parseUnits } from "viem"
 import { useAccount, useWriteContract } from "wagmi"
 
-import { nativeWrappedTokens } from "@/config/blockchain"
+import { MAX_ALLOWANCE, nativeWrappedTokens } from "@/config/blockchain"
 import useAbi from "@/hooks/use-abi"
 import useCollateralBalance from "@/hooks/use-collateral-balance"
 import useCollaterals from "@/hooks/use-collaterals"
@@ -237,7 +237,7 @@ export default function VaultCollateral({ vault }: { vault: VaultInfo }) {
                       abi: vaultFactoryAbi.abi,
                       address: vaultFactoryAbi.address,
                       chainId: chainId,
-                      functionName: "removeCollateralNative",
+                      functionName: "removeCollateral",
                       args: [
                         vault.address,
                         parseUnits(amount, decimals),
@@ -311,10 +311,7 @@ export default function VaultCollateral({ vault }: { vault: VaultInfo }) {
                         address: collateral,
                         chainId: chainId,
                         functionName: "approve",
-                        args: [
-                          vaultFactoryAbi.address,
-                          parseUnits(amount, decimals),
-                        ],
+                        args: [vaultFactoryAbi.address, MAX_ALLOWANCE],
                       })
                     }
                   }

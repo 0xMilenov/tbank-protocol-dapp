@@ -6,6 +6,7 @@ import { Check } from "lucide-react"
 import { erc20Abi, formatUnits } from "viem"
 import { useAccount, useReadContract, useWriteContract } from "wagmi"
 
+import { MAX_ALLOWANCE } from "@/config/blockchain"
 import { txHashLink } from "@/lib/utils"
 import useAbi from "@/hooks/use-abi"
 import useCollateralBalance from "@/hooks/use-collateral-balance"
@@ -147,7 +148,7 @@ export default function RedeemVault({
         address: stableAbi.address,
         chainId: chainId,
         functionName: "approve",
-        args: [vaultFactoryAbi.address, payAmount],
+        args: [vaultFactoryAbi.address, MAX_ALLOWANCE],
       })
     }
   }
@@ -182,8 +183,8 @@ export default function RedeemVault({
                           <Label>You pay</Label>
                           <div className="flex items-center space-x-1 align-middle">
                             <code>{formatUnits(payAmount, 18)}</code>
-                            <div> TUSD</div>
-                            <TokenIcon symbol={"TUSD"} />
+                            <div> taoUSD</div>
+                            <TokenIcon symbol={"taoUSD"} />
                           </div>
                         </div>
                       </>
@@ -249,7 +250,7 @@ export default function RedeemVault({
           <TransactionWrapper txHash={txHash}>
             <DialogFooter>
               <Button type="submit">
-                {isApproved ? <>Redeem</> : <>Approve TUSD</>}
+                {isApproved ? <>Redeem</> : <>Approve taoUSD</>}
               </Button>
             </DialogFooter>
           </TransactionWrapper>

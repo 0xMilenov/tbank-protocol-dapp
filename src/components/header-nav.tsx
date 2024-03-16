@@ -7,45 +7,52 @@
 import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import TbankLogo from "@/assets/logo-primary.svg"
+import TbankLogo from "@/assets/logo.png"
 import { Menu } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 
+import SidebarDesktop from "./layout/sidebar-desktop"
 import SidebarMobile from "./layout/sidebar-mobile"
 
 export function HeaderNav() {
   const [isOpen, setIsOpen] = useState(false)
 
   return (
-    <header className="w-full border-b py-4">
-      <div className="container flex items-center justify-between px-4">
-        <div className="mr-5 flex-none items-center md:hidden">
-          <div className="flex items-center">
-            <a
-              className="block cursor-pointer"
-              onClick={(e) => {
-                e.preventDefault()
-                setIsOpen(!isOpen)
-              }}
-              href="#"
-            >
-              <Menu />
-            </a>
+    <div className="header-wrappeer bg-gradient-to-r from-taolime to-transparent pb-px shadow-2xl">
+      <header className="w-full border-b bg-deepblue py-4">
+        <div className="container flex items-center justify-evenly px-4">
+          <div className="mr-5 flex-none items-center md:hidden">
+            <div className="flex items-center">
+              <a
+                className="block cursor-pointer"
+                onClick={(e) => {
+                  e.preventDefault()
+                  setIsOpen(!isOpen)
+                }}
+                href="#"
+              >
+                <Menu />
+              </a>
+            </div>
+          </div>
+          <div className="flex flex-1 items-center space-x-4 md:flex-initial">
+            <Link className="flex items-center space-x-2 font-bold" href="/">
+              <Image src={TbankLogo} alt="TaoBank" width={128} height={60} />
+            </Link>
+          </div>
+          <div className="hidden grow items-center justify-center md:flex">
+            <div className="flex lg:absolute lg:left-[50%] lg:translate-x-[-50%]">
+              <SidebarDesktop />
+            </div>
+          </div>
+          <div className="flex items-center space-x-4">
+            <w3m-button />
           </div>
         </div>
-        <div className="hidden flex-1 items-center space-x-4 md:flex">
-          <Link className="flex items-center space-x-2 font-bold" href="/">
-            <Image src={TbankLogo} alt="TaoBank" width={128} height={60} />
-          </Link>
-        </div>
-        <div className="flex items-center space-x-4">
-          <w3m-button />
-          <w3m-network-button />
-        </div>
-      </div>
-      <SidebarMobile open={isOpen} setIsOpen={setIsOpen} />
-    </header>
+        <SidebarMobile open={isOpen} setIsOpen={setIsOpen} />
+      </header>
+    </div>
   )
 }
 

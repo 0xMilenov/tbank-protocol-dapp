@@ -7,7 +7,7 @@ export default function GradientSeparator({ className = "" }) {
     <Separator
       className={cn(
         className,
-        "mb-4 bg-gradient-to-l from-transparent to-lime-500 opacity-30"
+        "to-taolime mb-4 bg-gradient-to-l from-transparent opacity-30"
       )}
     />
   )

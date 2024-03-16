@@ -9,7 +9,7 @@ import {
 } from "viem"
 import { useAccount, useWriteContract } from "wagmi"
 
-import { nativeWrappedTokens } from "@/config/blockchain"
+import { MAX_ALLOWANCE, nativeWrappedTokens } from "@/config/blockchain"
 import useAbi from "@/hooks/use-abi"
 import useCollateralBalance from "@/hooks/use-collateral-balance"
 import useCollaterals from "@/hooks/use-collaterals"
@@ -255,10 +255,7 @@ export default function VaultBorrowRepay({ vault }: { vault: VaultInfo }) {
                       address: collateral,
                       chainId: chainId,
                       functionName: "approve",
-                      args: [
-                        vaultFactoryAbi.address,
-                        parseUnits(amount, decimals),
-                      ],
+                      args: [vaultFactoryAbi.address, MAX_ALLOWANCE],
                     })
                   }
                 }

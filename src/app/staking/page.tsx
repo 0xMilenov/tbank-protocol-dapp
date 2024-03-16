@@ -43,8 +43,8 @@ export default function StakingPage() {
             >
               <div className="flex items-center space-x-2">
                 <Coins />
-                <div className="hidden sm:flex">Stake TUSD</div>
-                <div className="sm:hidden">Stake TUSD</div>
+                <div className="hidden sm:flex">Stake taoUSD</div>
+                <div className="sm:hidden">Stake taoUSD</div>
               </div>
             </TabsTrigger>
             <TabsTrigger

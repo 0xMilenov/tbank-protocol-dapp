@@ -12,8 +12,11 @@ export default function StatisticsCard({
   className = "",
 }: StatisticsCardProps) {
   return (
-    <div className={`h-full grow ${className}`} onClick={onClick}>
-      <div className="flex h-full flex-col justify-between rounded-lg border border-lime-700/10 border-opacity-100 bg-gradient-to-bl from-secondary via-lime-500/10 to-secondary transition-all duration-200 ease-out hover:border-lime-700">
+    <div
+      className={`h-full grow ${className} from-taolime rounded-lg bg-gradient-to-tr to-transparent p-px`}
+      onClick={onClick}
+    >
+      <div className="bg-deepblue flex h-full flex-col justify-between rounded-lg">
         {title && (
           <div className="p-3 font-semibold">
             <div className="flex items-center justify-center text-pretty">

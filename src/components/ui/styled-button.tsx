@@ -28,7 +28,7 @@ export default function StyledButton({
       }}
       href={link ?? "#"}
       className={cn(
-        `inline-flex items-center rounded-lg border-l border-r bg-lime-600 p-3 text-center transition-all duration-200 hover:bg-lime-700`,
+        `bg-taolime text-deepblue inline-flex items-center rounded-lg border-l border-r p-3 text-center transition-all duration-200`,
         className,
         isLoading && "cursor-not-allowed",
         disabled && "cursor-not-allowed",

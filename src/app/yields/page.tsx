@@ -167,7 +167,7 @@ export default function Yields() {
         </div>
 
         <div className="mt-10 text-center">
-          <StyledButton link="/swap">Buy TUSD</StyledButton>
+          <StyledButton link="/swap">Buy taoUSD</StyledButton>
 
           <div className="mt-10 text-left text-xs">
             <div className="font-semibold">DISCLAIMER</div>

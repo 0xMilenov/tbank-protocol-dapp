@@ -35,7 +35,7 @@ export default function StabilityPool() {
       <StatisticsCard title="Stake / Unstake" className="mt-4 sm:mt-0">
         <StabilityPoolStake className="mt-0 text-sm" />
       </StatisticsCard>
-      <StatisticsCard title="TUSD Stake Statistics">
+      <StatisticsCard title="taoUSD Stake Statistics">
         <div className="flex flex-wrap items-center justify-between space-x-4">
           <div>APR</div>
           <div>
@@ -44,13 +44,13 @@ export default function StabilityPool() {
         </div>
         <GradientSeparator className="mt-4" />
         <div className="mt-4 flex flex-wrap items-center justify-between space-x-4 text-base">
-          <div>TUSD Staked</div>
+          <div>taoUSD Staked</div>
           <div className="flex space-x-4">
             <FloatToPrettyNumber>
               {data.stabilityPoolOverview?.totalTusdStakedHuman}
             </FloatToPrettyNumber>
             <div>
-              <TokenIcon symbol="TUSD" />
+              <TokenIcon symbol="taoUSD" />
             </div>
           </div>
         </div>
@@ -73,7 +73,7 @@ export default function StabilityPool() {
           <div className="flex space-x-4">
             <div>{formatEther(stake ?? BigInt(0))}</div>
             <div>
-              <TokenIcon symbol="TUSD" />
+              <TokenIcon symbol="taoUSD" />
             </div>
           </div>
           <div className="flex space-x-4">

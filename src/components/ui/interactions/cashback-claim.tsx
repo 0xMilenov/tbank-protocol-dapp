@@ -73,7 +73,7 @@ export default function CashbackClaim({
       vault.name +
       " - " +
       parseFloat(formatEther(vault.debt ?? BigInt(0))).toFixed(3) +
-      " TUSD"
+      " taoUSD"
     return {
       value: vault.address || "",
       label: fullName,
@@ -100,7 +100,7 @@ export default function CashbackClaim({
                   <DialogDescription>
                     You have no vaults open with at least
                     <br />
-                    {formatEther(rewards ?? BigInt(0))} TUSD in debt.
+                    {formatEther(rewards ?? BigInt(0))} taoUSD in debt.
                   </DialogDescription>
                 )}
                 {availableVaults && availableVaults.length > 0 && (
@@ -108,7 +108,7 @@ export default function CashbackClaim({
                     <p className="mb-4 mt-4 text-pretty">
                       You have accumulated{" "}
                       <span className="font-semibold">
-                        {formatEther(rewards)} TUSD
+                        {formatEther(rewards)} taoUSD
                       </span>{" "}
                       <br />
                       Please select a vault to claim your cashback.

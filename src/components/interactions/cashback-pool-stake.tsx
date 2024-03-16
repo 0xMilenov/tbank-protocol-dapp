@@ -9,7 +9,7 @@ import {
 } from "viem"
 import { useAccount, useWriteContract } from "wagmi"
 
-import { nativeWrappedTokens } from "@/config/blockchain"
+import { MAX_ALLOWANCE, nativeWrappedTokens } from "@/config/blockchain"
 import { cn } from "@/lib/utils"
 import useAbi from "@/hooks/use-abi"
 import useCashBackPoolRealTime from "@/hooks/use-cashback-pool-realtime"
@@ -253,10 +253,7 @@ export default function CashbackPoolStake({
                       address: collateral,
                       chainId: chainId,
                       functionName: "approve",
-                      args: [
-                        tbankStakingAbi.address,
-                        parseUnits(amount, decimals),
-                      ],
+                      args: [tbankStakingAbi.address, MAX_ALLOWANCE],
                     })
                   }
                 }

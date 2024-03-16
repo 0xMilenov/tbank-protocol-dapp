@@ -33,8 +33,10 @@ export default function Statistics() {
         {statistics && (
           <>
             <div className="grid auto-rows-max grid-cols-2 gap-4 lg:grid-cols-4	">
-              <StatisticsCard title="TUSD in Circulation">
-                <FloatToCurrency>{statistics.circulatingTUSD}</FloatToCurrency>
+              <StatisticsCard title="taoUSD in Circulation">
+                <FloatToCurrency>
+                  {statistics.circulatingtaoUSD}
+                </FloatToCurrency>
               </StatisticsCard>
               <StatisticsCard title="Total Value Locked">
                 <FloatToCurrency>{statistics.tvl}</FloatToCurrency>
@@ -60,7 +62,7 @@ export default function Statistics() {
               <StatisticsCard title="Avg Debt Per Vault">
                 <FloatToCurrency>{statistics.avgDebtPerVault}</FloatToCurrency>
               </StatisticsCard>
-              <StatisticsCard title="Tot. Collateral Value Per 1 TUSD">
+              <StatisticsCard title="Tot. Collateral Value Per 1 taoUSD">
                 <FloatToCurrency>
                   {statistics.collateralBackingPerTusd}
                 </FloatToCurrency>
@@ -69,19 +71,19 @@ export default function Statistics() {
             <div className="mt-4 grid auto-rows-max gap-4 md:grid-cols-2">
               <div>
                 <div className="grid auto-rows-max gap-4 md:grid-cols-2">
-                  <StatisticsCard title="Max TUSD/H Borrow">
+                  <StatisticsCard title="Max taoUSD/H Borrow">
                     <FloatToCurrency>
                       {statistics.maxDebtPerHour}
                     </FloatToCurrency>
                   </StatisticsCard>
-                  <StatisticsCard title="Total TUSD/H Left To Borrow">
+                  <StatisticsCard title="Total taoUSD/H Left To Borrow">
                     <FloatToCurrency>
                       {statistics.tusdLeftToBorrowInCurrentHour}
                     </FloatToCurrency>
                   </StatisticsCard>
                 </div>
                 <div className="mt-4">
-                  <StatisticsCard title="TUSD Hardcap">
+                  <StatisticsCard title="taoUSD Hardcap">
                     <FloatToCurrency>{statistics.tusdHardCap}</FloatToCurrency>
 
                     <div className="mt-4">

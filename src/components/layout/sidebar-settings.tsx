@@ -41,11 +41,6 @@ export const SidebarLinks = [
     icon: <Activity />,
   },
   {
-    title: "Swap",
-    href: "/swap",
-    icon: <ArrowRightLeft />,
-  },
-  {
     title: "Docs",
     href: "https://docs.taobank.ai",
     icon: <FileText />,
@@ -99,7 +94,6 @@ export default function SidebarSettings({
         {SidebarLinks.map((link, index) => (
           <SidebarButton
             key={index}
-            icon={link.icon}
             onClick={() => {
               if (Array.isArray(link.href)) {
                 router.push(link.href[0])

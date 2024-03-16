@@ -9,7 +9,7 @@ import {
 } from "viem"
 import { useAccount, useWriteContract } from "wagmi"
 
-import { nativeWrappedTokens } from "@/config/blockchain"
+import { MAX_ALLOWANCE, nativeWrappedTokens } from "@/config/blockchain"
 import { cn } from "@/lib/utils"
 import useAbi from "@/hooks/use-abi"
 import useCollateralBalance from "@/hooks/use-collateral-balance"
@@ -256,10 +256,7 @@ export default function StabilityPoolStake({
                       address: collateral,
                       chainId: chainId,
                       functionName: "approve",
-                      args: [
-                        stabilityPoolAbi.address,
-                        parseUnits(amount, decimals),
-                      ],
+                      args: [stabilityPoolAbi.address, MAX_ALLOWANCE],
                     })
                   }
                 }

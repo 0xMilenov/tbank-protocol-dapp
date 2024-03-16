@@ -75,8 +75,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
             <div className="flex min-h-screen flex-col">
               <Header />
               <div className="flex flex-1">
-                <SidebarDesktop />
-                <div className="min-h-full flex-1 bg-background bg-opacity-10">
+                <div className="main-content min-h-full flex-1 bg-background">
                   {children}
                 </div>
               </div>
