@@ -15,7 +15,6 @@ type SidebarButtonProps = {
 export default function SidebarButton({
   onClick,
   children,
-  icon,
   selected,
   link,
 }: SidebarButtonProps) {
