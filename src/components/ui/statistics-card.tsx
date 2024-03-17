@@ -13,12 +13,12 @@ export default function StatisticsCard({
 }: StatisticsCardProps) {
   return (
     <div
-      className={`h-full grow ${className} from-taolime rounded-lg bg-gradient-to-tr to-transparent p-px`}
+      className={`h-full grow ${className} rounded-lg bg-gradient-to-tr from-taolime to-transparent p-px`}
       onClick={onClick}
     >
-      <div className="bg-deepblue flex h-full flex-col justify-between rounded-lg">
+      <div className="flex h-full flex-col justify-between rounded-lg bg-deepblue shadow-2xl">
         {title && (
-          <div className="p-3 font-semibold">
+          <div className="p-3 font-semibold text-taolime">
             <div className="flex items-center justify-center text-pretty">
               <div className="md:text-md flex-1 lg:text-lg">{title}</div>
             </div>

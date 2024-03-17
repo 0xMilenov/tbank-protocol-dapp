@@ -35,9 +35,9 @@ export default function StabilityPool() {
       <StatisticsCard title="Stake / Unstake" className="mt-4 sm:mt-0">
         <StabilityPoolStake className="mt-0 text-sm" />
       </StatisticsCard>
-      <StatisticsCard title="taoUSD Stake Statistics">
+      <StatisticsCard title="Statistics">
         <div className="flex flex-wrap items-center justify-between space-x-4">
-          <div>APR</div>
+          <div className="font-semibold">Est. APR</div>
           <div>
             <Apr>{data.stabilityPoolOverview?.APR}</Apr>
           </div>
@@ -46,9 +46,11 @@ export default function StabilityPool() {
         <div className="mt-4 flex flex-wrap items-center justify-between space-x-4 text-base">
           <div>taoUSD Staked</div>
           <div className="flex space-x-4">
-            <FloatToPrettyNumber>
-              {data.stabilityPoolOverview?.totalTusdStakedHuman}
-            </FloatToPrettyNumber>
+            <div>
+              <FloatToPrettyNumber>
+                {data.stabilityPoolOverview?.totalTusdStakedHuman}
+              </FloatToPrettyNumber>
+            </div>
             <div>
               <TokenIcon symbol="taoUSD" />
             </div>
@@ -57,9 +59,11 @@ export default function StabilityPool() {
         <div className="mt-4 flex flex-wrap items-center justify-between space-x-4 text-base">
           <div>Total TBANK Rewards</div>
           <div className="flex space-x-4">
-            <FloatToPrettyNumber>
-              {data.stabilityPoolOverview?.totalTBANKRewardsHuman}
-            </FloatToPrettyNumber>
+            <div>
+              <FloatToPrettyNumber>
+                {data.stabilityPoolOverview?.totalTBANKRewardsHuman}
+              </FloatToPrettyNumber>
+            </div>
             <div>
               <TokenIcon symbol="TBANK" />
             </div>
@@ -67,17 +71,27 @@ export default function StabilityPool() {
         </div>
         <GradientSeparator className="mt-4" />
         <div className="mt-4 flex flex-wrap items-center justify-between space-x-4 text-base font-semibold">
-          Your Stake
+          Position
         </div>
         <div className="mt-4 flex flex-wrap items-center justify-between text-base md:space-x-4">
-          <div className="flex space-x-4">
-            <div>{formatEther(stake ?? BigInt(0))}</div>
+          <div className="flex space-x-2">
+            <div className="text-muted-foreground">Staked taoUSD:</div>
+            <div>
+              <FloatToPrettyNumber>
+                {formatEther(stake ?? BigInt(0))}
+              </FloatToPrettyNumber>
+            </div>
             <div>
               <TokenIcon symbol="taoUSD" />
             </div>
           </div>
-          <div className="flex space-x-4">
-            <div>{formatEther(rewards ?? BigInt(0))}</div>
+          <div className="flex space-x-2">
+            <div className="text-muted-foreground">Rewards:</div>
+            <div>
+              <FloatToPrettyNumber>
+                {formatEther(rewards ?? BigInt(0))}
+              </FloatToPrettyNumber>
+            </div>
             <div>
               <TokenIcon symbol="TBANK" />
             </div>
@@ -98,7 +112,12 @@ export default function StabilityPool() {
                 }
               }}
             >
-              Claim
+              <div className="flex items-center space-x-2">
+                <div>
+                  <TokenIcon symbol="TBANK" invert={true} />
+                </div>
+                <div>Harvest</div>
+              </div>
             </StyledButton>
 
             {txHash && (

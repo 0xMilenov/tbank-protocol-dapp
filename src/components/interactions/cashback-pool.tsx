@@ -21,21 +21,28 @@ import CashbackPoolStake from "./cashback-pool-stake"
 import StabilityPoolStake from "./stability-pool-stake"
 
 export default function CashbackPool() {
+  const tbankStakingAbi = useAbi("TBANKStaking")
+
+  const { data: hash, writeContract, isPending } = useWriteContract()
+
   const data = useCashBackPool()
   const { isLoading, stake, rewards } = useCashBackPoolRealTime()
+  const [txHash, setTxHash] = useState<`0x${string}` | undefined>(undefined)
 
   return (
     <div className="flex flex-wrap-reverse items-end justify-between md:space-x-2 lg:space-x-4">
       <StatisticsCard title="Stake / Unstake" className="mt-4 sm:mt-0">
         <CashbackPoolStake className="mt-0 text-sm" />
       </StatisticsCard>
-      <StatisticsCard title="TBANK Stake Statistics">
+      <StatisticsCard title="Statistics">
         <div className="flex flex-wrap items-center justify-between space-x-4 text-base">
           <div>TBANK Staked</div>
           <div className="flex space-x-4">
-            <FloatToPrettyNumber>
-              {data.cashBackPoolOverview?.totalTBANKStakedHuman}
-            </FloatToPrettyNumber>
+            <div>
+              <FloatToPrettyNumber>
+                {data.cashBackPoolOverview?.totalTBANKStakedHuman}
+              </FloatToPrettyNumber>
+            </div>
             <div>
               <TokenIcon symbol="TBANK" />
             </div>
@@ -44,9 +51,11 @@ export default function CashbackPool() {
         <div className="mt-4 flex flex-wrap items-center justify-between space-x-4 text-base">
           <div>taoUSD Rewards Paid</div>
           <div className="flex space-x-4">
-            <FloatToPrettyNumber>
-              {data.cashBackPoolOverview?.totalTusdRewardsHuman}
-            </FloatToPrettyNumber>
+            <div>
+              <FloatToPrettyNumber>
+                {data.cashBackPoolOverview?.totalTusdRewardsHuman}
+              </FloatToPrettyNumber>
+            </div>
             <div>
               <TokenIcon symbol="taoUSD" />
             </div>
@@ -54,25 +63,67 @@ export default function CashbackPool() {
         </div>
         <GradientSeparator className="mt-4" />
         <div className="mt-4 flex flex-wrap items-center justify-between space-x-4 text-base font-semibold">
-          Your Stake
+          Position
         </div>
         <div className="mt-4 flex flex-wrap items-center justify-between text-base md:space-x-4">
-          <div className="flex space-x-4">
-            <div>{formatEther(stake ?? BigInt(0))}</div>
+          <div className="flex space-x-2">
+            <div className="text-muted-foreground">Staked TBANK:</div>
+            <div>
+              <FloatToPrettyNumber>
+                {formatEther(stake ?? BigInt(0))}
+              </FloatToPrettyNumber>
+            </div>
             <div>
               <TokenIcon symbol="TBANK" />
             </div>
           </div>
-          <div className="flex space-x-4">
-            <div>{formatEther(rewards ?? BigInt(0))}</div>
+          <div className="flex space-x-2">
+            <div className="text-muted-foreground">taoUSD Rewards:</div>
+            <div>
+              <FloatToPrettyNumber>
+                {formatEther(rewards ?? BigInt(0))}
+              </FloatToPrettyNumber>
+            </div>
             <div>
               <TokenIcon symbol="taoUSD" />
             </div>
           </div>
           <div className="flex space-x-4 text-sm">
-            <CashbackClaim>
-              <StyledButton disabled={rewards == BigInt(0)}>Claim</StyledButton>
-            </CashbackClaim>
+            <div className="flex space-x-4 text-sm">
+              <StyledButton
+                isLoading={isPending === true}
+                className="flex flex-1"
+                disabled={txHash !== undefined || rewards === BigInt(0)}
+                onClick={() => {
+                  if (tbankStakingAbi.abi && tbankStakingAbi.address) {
+                    writeContract({
+                      abi: tbankStakingAbi.abi,
+                      address: tbankStakingAbi.address,
+                      chainId: chainId,
+                      functionName: "redeemReward",
+                      args: [rewards],
+                    })
+                  }
+                }}
+              >
+                <div className="flex items-center space-x-2">
+                  <div>
+                    <TokenIcon symbol="taoUSD" invert={true} />
+                  </div>
+                  <div>Harvest</div>
+                </div>
+              </StyledButton>
+
+              {txHash && (
+                <TransactionDialog
+                  open={true}
+                  hash={txHash}
+                  onOpenChange={() => {
+                    setTxHash(undefined)
+                  }}
+                />
+              )}
+            </div>
           </div>
         </div>
       </StatisticsCard>

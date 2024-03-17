@@ -22,6 +22,7 @@ import { VaultInfo } from "@/hooks/use-vault"
 import useVaultRealTime from "@/hooks/use-vault-real-time"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
+import FloatToPrettyNumber from "../ui/floatToPrettyNumber"
 import { Input } from "../ui/input"
 import TransactionDialog from "../ui/interactions/transaction-dialog"
 import { Label } from "../ui/label"
@@ -29,6 +30,7 @@ import ScrollableCollaterals from "../ui/scrollable-collaterals"
 import { Separator } from "../ui/separator"
 import SpinnerLoader from "../ui/spinner-loader"
 import StyledButton from "../ui/styled-button"
+import TokenIcon from "../ui/token-icon"
 
 function setCollateralInputValue(
   ref: React.RefObject<HTMLInputElement>,
@@ -117,6 +119,11 @@ export default function CashbackPoolStake({
   return (
     <div>
       <div className={cn("mt-4", className)}>
+        <div className="mb-4 text-pretty text-xs text-muted-foreground">
+          Stake <span className="text-taolime">TBANK</span> and start collecting{" "}
+          <span className="text-taolime">taoUSD</span> rewards, accrued from the
+          protocol fees and distributed to the stakers.
+        </div>
         <Label htmlFor="stakeAdd" className="text-muted-foreground">
           Stake
         </Label>
@@ -158,11 +165,14 @@ export default function CashbackPoolStake({
                 }
               }}
             >
-              <PlusSquare className="h-6 w-6" />
+              <TokenIcon symbol="TBANK" />
               <div>
-                Max Deposit:{" "}
+                Balance:{" "}
                 <code>
-                  {formatUnits(balance ?? BigInt(0), decimals ?? 18)} {symbol}
+                  <FloatToPrettyNumber>
+                    {formatUnits(balance ?? BigInt(0), decimals ?? 18)}
+                  </FloatToPrettyNumber>{" "}
+                  {symbol}
                 </code>
               </div>
             </div>
@@ -209,11 +219,12 @@ export default function CashbackPoolStake({
                   }
                 }}
               >
-                <PlusSquare className="h-6 w-6" />
+                <TokenIcon symbol="TBANK" />
                 <div>
-                  Max Withdraw:{" "}
+                  Staked Balance:{" "}
                   <code>
-                    {maxWithdrawable} {symbol}
+                    <FloatToPrettyNumber>{maxWithdrawable}</FloatToPrettyNumber>{" "}
+                    {symbol}
                   </code>
                 </div>
               </div>
@@ -222,7 +233,7 @@ export default function CashbackPoolStake({
         </div>
         <div className="mt-4 flex items-center justify-center">
           <StyledButton
-            icon={<SendHorizonal />}
+            icon={<TokenIcon symbol="TBANK" invert={true} />}
             isLoading={isPending === true}
             className="flex flex-1"
             disabled={txHash !== undefined}

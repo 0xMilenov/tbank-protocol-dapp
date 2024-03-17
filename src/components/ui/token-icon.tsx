@@ -5,11 +5,12 @@ import DAI from "@/assets/icons/dai.svg"
 import WETH from "@/assets/icons/eth.svg"
 import LINK from "@/assets/icons/link.svg"
 import MATIC from "@/assets/icons/matic.svg"
+import METAMASK from "@/assets/icons/metamask.svg"
 import PAXG from "@/assets/icons/paxg.svg"
 import QNT from "@/assets/icons/qnt.svg"
 import SUSHI from "@/assets/icons/sushi.svg"
-import TBANK from "@/assets/icons/tbank.webp"
-import taoUSD from "@/assets/icons/tusd.svg"
+import TBANK from "@/assets/icons/taobank-white.png"
+import taoUSD from "@/assets/icons/taousd-white.svg"
 import UNI from "@/assets/icons/uniswap.svg"
 import USDC from "@/assets/icons/usdc.svg"
 import USDT from "@/assets/icons/usdt.svg"
@@ -18,12 +19,14 @@ type TokenIconProps = {
   symbol: string | undefined
   width?: number
   height?: number
+  invert?: boolean
 }
 
 export default function TokenIcon({
   symbol,
   width = 24,
   height = 24,
+  invert = false,
 }: TokenIconProps) {
   const icons: { [key: string]: string | StaticImageData } = {
     QNT: QNT,
@@ -43,6 +46,7 @@ export default function TokenIcon({
     "USDT.e": USDT,
     taoUSD: taoUSD,
     TBANK: TBANK,
+    metamask: METAMASK,
   }
 
   if (!symbol) {
@@ -51,7 +55,13 @@ export default function TokenIcon({
 
   if (icons[symbol]) {
     return (
-      <Image src={icons[symbol]} alt={symbol} width={width} height={height} />
+      <Image
+        src={icons[symbol]}
+        alt={symbol}
+        width={width}
+        height={height}
+        className={`${invert === true ? "invert" : ""}`}
+      />
     )
   }
 

@@ -1,4 +1,4 @@
-import { cookieStorage, createStorage } from 'wagmi'
+import { cookieStorage, createStorage, http } from 'wagmi'
 
 import { defaultWagmiConfig } from '@web3modal/wagmi/react/config'
 
@@ -28,6 +28,11 @@ export const config = defaultWagmiConfig({
     enableInjected: true, // Optional - true by default
     enableEIP6963: true, // Optional - true by default
     enableCoinbase: true, // Optional - true by default
+    transports: {
+        [arbitrumSepolia.id]: http("https://wandering-morning-lambo.arbitrum-sepolia.quiknode.pro/d901fbe22a04cf75b435866da543e9a153fa4d0d/", {
+            batch: true
+        })
+    }
 })
 
 export const apiUrls = {

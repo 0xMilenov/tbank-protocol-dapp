@@ -97,3 +97,7 @@
 * {
   scrollbar-color: hsl(98, 95%, 53%) transparent;
 }
+
+button[data-state="active"] img {
+  filter: invert(100%);
+}

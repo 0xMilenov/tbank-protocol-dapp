@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react"
+import Image from "next/image"
+import taobankWhite from "@/assets/icons/taobank-white.svg"
 import { Forward, PlusSquare, SendHorizonal } from "lucide-react"
 import {
   erc20Abi,
@@ -21,6 +23,9 @@ import { VaultInfo } from "@/hooks/use-vault"
 import useVaultRealTime from "@/hooks/use-vault-real-time"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
+import FloatToCurrency from "../ui/floatToCurrency"
+import FloatToPrettyNumber from "../ui/floatToPrettyNumber"
+import GradientSeparator from "../ui/gradient-separator"
 import { Input } from "../ui/input"
 import TransactionDialog from "../ui/interactions/transaction-dialog"
 import { Label } from "../ui/label"
@@ -28,6 +33,7 @@ import ScrollableCollaterals from "../ui/scrollable-collaterals"
 import { Separator } from "../ui/separator"
 import SpinnerLoader from "../ui/spinner-loader"
 import StyledButton from "../ui/styled-button"
+import TokenIcon from "../ui/token-icon"
 
 function setCollateralInputValue(
   ref: React.RefObject<HTMLInputElement>,
@@ -116,7 +122,20 @@ export default function StabilityPoolStake({
   return (
     <div>
       <div className={cn("mt-4", className)}>
-        <Label htmlFor="stakeAdd" className="text-muted-foreground">
+        <div className="mb-4 text-pretty text-xs text-muted-foreground">
+          Stake <span className="text-taolime">taoUSD</span> to protect the
+          protocol via automated liquidations and earn rewards in{" "}
+          <span className="text-taolime"> TBANK </span>
+        </div>
+
+        <div className="mb-4 text-pretty text-xs text-muted-foreground">
+          *Stake/Unstake will automatically claim any pending{" "}
+          <span className="text-taolime"> TBANK </span>
+        </div>
+
+        <GradientSeparator />
+
+        <Label htmlFor="stakeAdd" className="mt-4 text-muted-foreground">
           Stake
         </Label>
         <Input
@@ -157,11 +176,14 @@ export default function StabilityPoolStake({
                 }
               }}
             >
-              <PlusSquare className="h-6 w-6" />
+              <Image src={taobankWhite} alt="" />
               <div>
-                Max Deposit:{" "}
+                Balance:{" "}
                 <code>
-                  {formatUnits(balance ?? BigInt(0), decimals ?? 18)} {symbol}
+                  <FloatToPrettyNumber>
+                    {formatUnits(balance ?? BigInt(0), decimals ?? 18)}
+                  </FloatToPrettyNumber>{" "}
+                  {symbol}
                 </code>
               </div>
             </div>
@@ -208,11 +230,12 @@ export default function StabilityPoolStake({
                   }
                 }}
               >
-                <PlusSquare className="h-6 w-6" />
+                <Image src={taobankWhite} alt="" />
                 <div>
-                  Max Withdraw:{" "}
+                  Staked Balance:{" "}
                   <code>
-                    {maxWithdrawable} {symbol}
+                    <FloatToPrettyNumber>{maxWithdrawable}</FloatToPrettyNumber>{" "}
+                    {symbol}
                   </code>
                 </div>
               </div>
@@ -221,7 +244,7 @@ export default function StabilityPoolStake({
         </div>
         <div className="mt-4 flex items-center justify-center">
           <StyledButton
-            icon={<SendHorizonal />}
+            icon={<TokenIcon symbol="TBANK" invert={true} />}
             isLoading={isPending === true}
             className="flex flex-1"
             disabled={txHash !== undefined}

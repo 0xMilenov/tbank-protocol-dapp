@@ -1,7 +1,10 @@
 "use client"
 
 import React, { useState } from "react"
+import Image from "next/image"
 import Link from "next/link"
+import taobankIcon from "@/assets/icons/taobank-white.svg"
+import taousdIcon from "@/assets/icons/taousd-white.svg"
 import {
   Coins,
   CreditCard,
@@ -36,30 +39,29 @@ export default function StakingPage() {
       <PageTopNav>Staking</PageTopNav>
       <div className="container items-center p-10 text-center text-sm">
         <Tabs defaultValue="stability_pool">
-          <TabsList className="bg-gradient-to-br from-lime-900/40">
+          <TabsList className="space-x-4 bg-transparent">
             <TabsTrigger
               value="stability_pool"
-              className="data-[state=active]:bg-lime-800"
+              className="rounded-full font-bold data-[state=active]:bg-taolime data-[state=active]:text-deepblue"
             >
               <div className="flex items-center space-x-2">
-                <Coins />
+                <Image src={taousdIcon} alt="" />
                 <div className="hidden sm:flex">Stake taoUSD</div>
                 <div className="sm:hidden">Stake taoUSD</div>
               </div>
             </TabsTrigger>
             <TabsTrigger
               value="cashbacks"
-              className="data-[state=active]:bg-lime-800"
+              className="rounded-full font-bold data-[state=active]:bg-taolime data-[state=active]:text-deepblue"
             >
               <div className="flex items-center space-x-2">
-                <CreditCard />
+                <Image src={taobankIcon} alt="" />
                 <div className="hidden sm:flex">Stake TBANK</div>
                 <div className="sm:hidden">Stake TBANK</div>
               </div>
             </TabsTrigger>
           </TabsList>
           <div className="mt-4 text-sm transition-all duration-200 ease-in-out">
-            <GradientSeparator />
             <TabsContent value="stability_pool" className="text-left">
               <StabilityPool />
             </TabsContent>

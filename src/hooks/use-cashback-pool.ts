@@ -25,7 +25,7 @@ export default function useCashBackPool() {
     const [cashBackPoolOverview, setCashBackPoolOverview] = useState<CashbackPoolStakingOverview | undefined>(undefined);
 
     useEffect(() => {
-        fetch(`${apiUrl}/a3a_staking/overview`)
+        fetch(`${apiUrl}/tbank_staking/overview`)
             .then((res) => res.json())
             .then((data) => setCashBackPoolOverview(data));
     }, [apiUrl, address, chainId]);

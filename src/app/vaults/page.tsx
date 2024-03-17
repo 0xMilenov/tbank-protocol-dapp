@@ -3,11 +3,19 @@
 import React, { useEffect } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { ChevronRight, PlusSquare, Search, User, Vault } from "lucide-react"
+import {
+  ChevronRight,
+  CircleFadingPlusIcon,
+  PlusSquare,
+  Search,
+  User,
+  Vault,
+} from "lucide-react"
 import { NextIntlClientProvider } from "next-intl"
 import { useAccount } from "wagmi"
 
 import { shortAddress } from "@/lib/utils"
+import useAbi from "@/hooks/use-abi"
 import useCollaterals, { Collateral } from "@/hooks/use-collaterals"
 import useStatistics from "@/hooks/use-statistics"
 import useVaultsList, { VaultList } from "@/hooks/use-vaults-list"
@@ -27,6 +35,9 @@ export default function Vaults() {
   const { collaterals, isLoading: isLoadingCollaterals } = useCollaterals()
   const [filteredCollateral, setFilteredCollateral] = React.useState<string>("")
   const [hideZeroDebt, setHideZeroDebt] = React.useState<boolean>(true)
+
+  const tbankAbi = useAbi("TBANK")
+  const tusdAbi = useAbi("MintableToken")
 
   const { address } = useAccount()
 
@@ -122,7 +133,7 @@ export default function Vaults() {
     <NextIntlClientProvider locale="en">
       <div className="container items-center p-2 text-sm sm:p-10">
         <div className="flex flex-wrap items-center justify-start">
-          <div className="mb-4 mr-4">
+          <div className="mb-4 mr-4 hidden">
             <ComboBox
               values={users}
               placeholder="Search by owner"
@@ -132,7 +143,7 @@ export default function Vaults() {
               defaultValue={selectedUser}
             />
           </div>
-          <div className="mb-4 mr-4">
+          <div className="mb-4 mr-4 hidden">
             <ScrollableCollaterals
               className="w-[280px]"
               collaterals={collaterals}
@@ -150,7 +161,7 @@ export default function Vaults() {
             />
           </div>
 
-          <div className="mb-4 mr-4 flex items-center justify-end space-x-2">
+          <div className="mb-4 mr-4 flex hidden items-center justify-end space-x-2">
             <Checkbox
               defaultChecked={hideZeroDebt}
               onCheckedChange={(checked) => {
@@ -160,11 +171,49 @@ export default function Vaults() {
             <div className="text-muted-foreground">Hide zero Debt</div>
           </div>
           {address && (
-            <div className="mb-4 flex flex-1 items-center justify-end">
+            <div className="mb-4 flex flex-1 items-center justify-end space-x-2">
               <StyledButton link="/vaults/create">
                 <div className="flex items-center space-x-1">
-                  <PlusSquare />
+                  <CircleFadingPlusIcon />
                   <div>Create new Vault</div>
+                </div>
+              </StyledButton>
+              <StyledButton
+                onClick={async () => {
+                  await window.ethereum?.request({
+                    method: "wallet_watchAsset",
+                    params: {
+                      type: "ERC20",
+                      options: {
+                        address: tbankAbi.address,
+                        decimals: "18",
+                      },
+                    },
+                  })
+                }}
+              >
+                <div className="flex items-center space-x-1">
+                  <TokenIcon symbol="metamask" />
+                  <div>Add TBANK</div>
+                </div>
+              </StyledButton>
+              <StyledButton
+                onClick={async () => {
+                  await window.ethereum?.request({
+                    method: "wallet_watchAsset",
+                    params: {
+                      type: "ERC20",
+                      options: {
+                        address: tusdAbi.address,
+                        decimals: "18",
+                      },
+                    },
+                  })
+                }}
+              >
+                <div className="flex items-center space-x-1">
+                  <TokenIcon symbol="metamask" />
+                  <div>Add taoUSD</div>
                 </div>
               </StyledButton>
             </div>
@@ -172,15 +221,18 @@ export default function Vaults() {
         </div>
         <div className="mt-4 space-y-4">
           {sortedVaults && sortedVaults.length === 0 && (
-            <div className="min-h-[200px] rounded-lg border p-20 text-center text-lg text-slate-300">
-              Oops, no Vaults found
-              <div className="mt-4 flex items-center justify-center space-x-4 text-sm">
+            <StatisticsCard>
+              <div className="mb-8 mt-8 text-center">
+                Seems like you don't have any vaults yet. <br />
+              </div>
+              <div className="mb-4 mt-4 flex items-center justify-center space-x-4 text-sm">
                 <StyledButton link="/vaults/create">
                   <div className="flex items-center space-x-1">
-                    <PlusSquare />
-                    <div>Create a Vault</div>
+                    <CircleFadingPlusIcon />
+                    <div>Create your first Vault</div>
                   </div>
                 </StyledButton>
+                {/*
                 <StyledButton
                   onClick={() => {
                     setSelectedUser("")
@@ -188,13 +240,15 @@ export default function Vaults() {
                     setHideZeroDebt(true)
                   }}
                 >
+
                   <div className="flex items-center space-x-1">
                     <Search />
                     <div>Explore all vaults</div>
                   </div>
                 </StyledButton>
+                */}
               </div>
-            </div>
+            </StatisticsCard>
           )}
           {statistics &&
             sortedVaults &&
