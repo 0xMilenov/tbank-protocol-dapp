@@ -29,6 +29,8 @@ export default function CashbackPool() {
   const { isLoading, stake, rewards } = useCashBackPoolRealTime()
   const [txHash, setTxHash] = useState<`0x${string}` | undefined>(undefined)
 
+  const chainId = useInternalChainId()
+
   return (
     <div className="flex flex-wrap-reverse items-end justify-between md:space-x-2 lg:space-x-4">
       <StatisticsCard title="Stake / Unstake" className="mt-4 sm:mt-0">

@@ -223,7 +223,7 @@ export default function Vaults() {
           {sortedVaults && sortedVaults.length === 0 && (
             <StatisticsCard>
               <div className="mb-8 mt-8 text-center">
-                Seems like you don't have any vaults yet. <br />
+                Seems like you do not have any vaults yet. <br />
               </div>
               <div className="mb-4 mt-4 flex items-center justify-center space-x-4 text-sm">
                 <StyledButton link="/vaults/create">
