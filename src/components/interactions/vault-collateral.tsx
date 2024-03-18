@@ -240,6 +240,7 @@ export default function VaultCollateral({ vault }: { vault: VaultInfo }) {
                       functionName: "removeCollateral",
                       args: [
                         vault.address,
+                        collateral,
                         parseUnits(amount, decimals),
                         address,
                       ],
