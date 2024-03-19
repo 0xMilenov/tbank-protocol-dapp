@@ -127,7 +127,16 @@ export default function StabilityPoolStake({
           protocol via automated liquidations and earn rewards in{" "}
           <span className="text-taolime"> TBANK </span>
         </div>
-
+        <div className="mb-4 text-pretty text-xs text-muted-foreground">
+          <StyledButton link="https://app.camelot.exchange/?token2=0x966570A84709D693463CDD69dCadb0121b2C9d26">
+            <div className="flex items-center space-x-1">
+              <div>
+                <TokenIcon symbol="taoUSD" invert={true}></TokenIcon>
+              </div>
+              <div>Buy taoUSD</div>
+            </div>
+          </StyledButton>
+        </div>
         <div className="mb-4 text-pretty text-xs text-muted-foreground">
           *Stake/Unstake will automatically claim any pending{" "}
           <span className="text-taolime"> TBANK </span>

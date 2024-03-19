@@ -43,12 +43,6 @@ export default function CollateralStatistics({
   return (
     <div className="flex flex-col space-y-4 text-sm">
       <div className="w-full">
-        <SearchBar
-          onSearch={(query) => {
-            setSearchValue(query)
-          }}
-        />
-
         <div className="mt-6 hidden max-h-[300px] grid-cols-8 items-center gap-4 overflow-y-auto text-pretty text-xs md:grid">
           <div className="font-semibold">Collateral</div>
           <div className="font-semibold">
@@ -61,19 +55,17 @@ export default function CollateralStatistics({
             <br />
             <span className="text-muted-foreground">($ value)</span>
           </div>
-          <div className="font-semibold">MCR</div>
-          <div className="font-semibold">MLR</div>
+          <div className="font-semibold">Collateralization Ratio</div>
+          <div className="font-semibold">Liquidation Ratio</div>
           <div className="font-semibold">
             Borrowing Capacity
             <br />
             <span className="text-muted-foreground">(tokens)</span>
           </div>
           <div className="font-semibold">
-            Borrowing Capacity
-            <br />
             <span className="text-muted-foreground">(used)</span>
           </div>
-          <div className="font-semibold">Issuance Fee</div>
+          <div className="font-semibold">Borrowing Fee</div>
 
           {filteredCollateralData.map((collateral, index) => (
             <Fragment key={index}>
@@ -99,8 +91,8 @@ export default function CollateralStatistics({
                   <FloatToCurrency>{collateral.capUsageInUsd}</FloatToCurrency>
                 )}
               </div>
-              <div>{collateral.mcr}</div>
-              <div>{collateral.mlr}</div>
+              <div>{collateral.mcr}%</div>
+              <div>{collateral.mlr}%</div>
               <div>
                 {" "}
                 <FloatToPrettyNumber style="decimal">
@@ -170,12 +162,12 @@ export default function CollateralStatistics({
                   </div>
                 </div>
                 <div>
-                  <div className="font-semibold">MCR</div>
-                  <div>{collateral.mcr}</div>
+                  <div className="font-semibold">Collateralization Ratio</div>
+                  <div>{collateral.mcr}%</div>
                 </div>
                 <div>
-                  <div className="font-semibold">MLR</div>
-                  <div>{collateral.mlr}</div>
+                  <div className="font-semibold">Liquidation Ratio</div>
+                  <div>{collateral.mlr}%</div>
                 </div>
                 <div>
                   <div className="font-semibold">
@@ -209,7 +201,7 @@ export default function CollateralStatistics({
                   </div>
                 </div>
                 <div>
-                  <div className="font-semibold">Issuance Fee</div>
+                  <div className="font-semibold">Borrowing Fee</div>
                   <div>{collateral.borrowRate * 100}%</div>
                 </div>
               </div>

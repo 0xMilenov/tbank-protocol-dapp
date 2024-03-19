@@ -14,6 +14,7 @@ import taoUSD from "@/assets/icons/taousd-white.svg"
 import UNI from "@/assets/icons/uniswap.svg"
 import USDC from "@/assets/icons/usdc.svg"
 import USDT from "@/assets/icons/usdt.svg"
+import WTAO from "@/assets/icons/wtao.svg"
 
 type TokenIconProps = {
   symbol: string | undefined
@@ -47,6 +48,8 @@ export default function TokenIcon({
     taoUSD: taoUSD,
     TBANK: TBANK,
     metamask: METAMASK,
+    wTAO: WTAO,
+    WTAO: WTAO,
   }
 
   if (!symbol) {

@@ -172,6 +172,14 @@ export default function Vaults() {
           </div>
           {address && (
             <div className="mb-4 flex flex-1 items-center justify-end space-x-2">
+              <StyledButton link="https://app.camelot.exchange/?token2=0x966570A84709D693463CDD69dCadb0121b2C9d26">
+                <div className="flex items-center space-x-1">
+                  <div>
+                    <TokenIcon symbol="taoUSD" invert={true}></TokenIcon>
+                  </div>
+                  <div>Buy taoUSD</div>
+                </div>
+              </StyledButton>
               <StyledButton link="/vaults/create">
                 <div className="flex items-center space-x-1">
                   <CircleFadingPlusIcon />

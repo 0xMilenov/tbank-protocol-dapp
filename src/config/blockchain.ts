@@ -17,7 +17,7 @@ const metadata = {
 
 
 export const config = defaultWagmiConfig({
-    chains: [arbitrumSepolia], // required
+    chains: [arbitrum, arbitrumSepolia], // required
     projectId, // required
     metadata, // required
     ssr: true,
@@ -31,7 +31,10 @@ export const config = defaultWagmiConfig({
     transports: {
         [arbitrumSepolia.id]: http("https://wandering-morning-lambo.arbitrum-sepolia.quiknode.pro/d901fbe22a04cf75b435866da543e9a153fa4d0d/", {
             batch: true
-        })
+        }),
+        [arbitrum.id]: http("https://empty-twilight-dawn.arbitrum-mainnet.quiknode.pro/f69148e5b8c6fbde270da870d988439d9662e928/", {
+            batch: true
+        }),
     }
 })
 
