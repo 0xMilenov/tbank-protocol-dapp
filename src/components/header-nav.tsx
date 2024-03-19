@@ -9,7 +9,11 @@ import Image from "next/image"
 import Link from "next/link"
 import TbankLogo from "@/assets/logo.png"
 import { Menu } from "lucide-react"
+import { erc20Abi } from "viem"
+import { useAccount, useReadContract } from "wagmi"
 
+import useAbi from "@/hooks/use-abi"
+import useInternalChainId from "@/hooks/use-internal-chain-id"
 import { Button } from "@/components/ui/button"
 
 import SidebarDesktop from "./layout/sidebar-desktop"
@@ -17,6 +21,18 @@ import SidebarMobile from "./layout/sidebar-mobile"
 
 export function HeaderNav() {
   const [isOpen, setIsOpen] = useState(false)
+
+  const { address } = useAccount()
+  const mintableTokenAbi = useAbi("MintableToken")
+  const chainId = useInternalChainId()
+
+  const balance = useReadContract({
+    abi: erc20Abi,
+    address: mintableTokenAbi.address,
+    chainId: chainId,
+    functionName: "balanceOf",
+    args: [address ?? "0x"],
+  })
 
   return (
     <div className="header-wrappeer bg-gradient-to-r from-taolime to-transparent pb-px shadow-2xl">
@@ -46,7 +62,7 @@ export function HeaderNav() {
               <SidebarDesktop />
             </div>
           </div>
-          <div className="flex items-center space-x-4">
+          <div className="flex items-center space-x-4" key={balance.toString()}>
             <w3m-button />
           </div>
         </div>

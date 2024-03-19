@@ -3,6 +3,7 @@
 import React, { useEffect } from "react"
 import Image from "next/image"
 import Link from "next/link"
+import { motion } from "framer-motion"
 import {
   ChevronRight,
   CircleFadingPlusIcon,
@@ -14,7 +15,7 @@ import {
 import { NextIntlClientProvider } from "next-intl"
 import { useAccount } from "wagmi"
 
-import { shortAddress } from "@/lib/utils"
+import { cn, shortAddress } from "@/lib/utils"
 import useAbi from "@/hooks/use-abi"
 import useCollaterals, { Collateral } from "@/hooks/use-collaterals"
 import useStatistics from "@/hooks/use-statistics"
@@ -25,6 +26,7 @@ import FloatToCurrency from "@/components/ui/floatToCurrency"
 import HealthFactor from "@/components/ui/health-factor"
 import ProgressBar from "@/components/ui/progress-bar"
 import ScrollableCollaterals from "@/components/ui/scrollable-collaterals"
+import Spinner from "@/components/ui/spinner"
 import StatisticsCard from "@/components/ui/statistics-card"
 import StyledButton from "@/components/ui/styled-button"
 import TokenIcon from "@/components/ui/token-icon"
@@ -53,7 +55,7 @@ export default function Vaults() {
   if (isLoading || isLoadingCollaterals || isLoadingStatistics) {
     return (
       <div className="container mt-20 items-center p-10 text-center text-sm">
-        <ProgressBar />
+        <Spinner />
       </div>
     )
   }
@@ -171,13 +173,16 @@ export default function Vaults() {
             <div className="text-muted-foreground">Hide zero Debt</div>
           </div>
           {address && (
-            <div className="mb-4 flex flex-1 items-center justify-end space-x-2">
-              <StyledButton link="https://app.camelot.exchange/?token2=0x966570A84709D693463CDD69dCadb0121b2C9d26">
+            <div className="mb-4 mt-4 grid w-full auto-cols-auto grid-cols-2 items-center justify-between gap-2 gap-y-4 md:flex md:flex-1 md:flex-wrap md:justify-center">
+              <StyledButton
+                className="shadow-2xl"
+                link="https://app.camelot.exchange/?token2=0x966570A84709D693463CDD69dCadb0121b2C9d26"
+              >
                 <div className="flex items-center space-x-1">
                   <div>
-                    <TokenIcon symbol="taoUSD" invert={true}></TokenIcon>
+                    <TokenIcon symbol="camelot" invert={false}></TokenIcon>
                   </div>
-                  <div>Buy taoUSD</div>
+                  <div className="font-semibold">Buy taoUSD</div>
                 </div>
               </StyledButton>
               <StyledButton link="/vaults/create">
@@ -227,7 +232,12 @@ export default function Vaults() {
             </div>
           )}
         </div>
-        <div className="mt-4 space-y-4">
+        <div
+          className={cn(
+            "mt-4 grid auto-cols-max grid-cols-1 gap-4 gap-y-4 md:grid-cols-2",
+            sortedVaults && sortedVaults.length === 1 ? "!grid-cols-1" : ""
+          )}
+        >
           {sortedVaults && sortedVaults.length === 0 && (
             <StatisticsCard>
               <div className="mb-8 mt-8 text-center">
@@ -275,8 +285,8 @@ export default function Vaults() {
                     <div>
                       <Vault />
                     </div>
-                    <div>{shortTitle}</div>
                     <div className="text-foreground">{vaultItem.name}</div>
+                    <div>{shortTitle}</div>
                   </Link>
 
                   <Link
@@ -284,75 +294,93 @@ export default function Vaults() {
                     href={`https://debank.com/profile/${vaultItem.vaultOwner}`}
                     className="flex items-center space-x-2 transition-all duration-200 hover:text-lime-500"
                   >
-                    <div>
+                    <div className="text-taolime">
                       <User />
                     </div>
-                    <div>{shortOwner}</div>
+                    <div className="text-white">{shortOwner}</div>
                   </Link>
                 </div>
               )
 
               return (
-                <StatisticsCard title={title} key={vaultItem.address}>
-                  <div className="flex flex-wrap text-sm">
-                    <div className="mr-2 flex space-x-4">
-                      <div className="mr-2 text-slate-300">TVL:</div>
-                      <div className="bg-gradient-to-r from-lime-900 to-lime-600 bg-clip-text font-semibold text-transparent">
-                        <FloatToCurrency>{vaultItem.tvl}</FloatToCurrency>
+                <motion.div
+                  key={vaultItem.address}
+                  layout
+                  initial={{ opacity: 0, y: -20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3, ease: "easeInOut" }}
+                >
+                  <StatisticsCard title={title}>
+                    <div className="flex flex-wrap justify-center text-sm">
+                      <div className="mr-2 flex space-x-4">
+                        <div className="mr-2 text-slate-300">TVL:</div>
+                        <div className="bg-gradient-to-r from-taolime to-lime-600 bg-clip-text font-semibold text-transparent">
+                          <FloatToCurrency>{vaultItem.tvl}</FloatToCurrency>
+                        </div>
                       </div>
-                    </div>
-                    <hr className="from:bg-lime-900 bg-gradient-from-t ml-2 mr-2 h-6 w-[1px] bg-gradient-to-b" />
-                    <div className="mr-2 flex space-x-4">
-                      <div className="text-slate-300">Debt:</div>
-                      <div>
-                        <FloatToCurrency>{vaultItem.debtHuman}</FloatToCurrency>
+                      <hr className="from:bg-lime-900 bg-gradient-from-t ml-2 mr-2 h-6 w-[1px] bg-gradient-to-b" />
+                      <div className="mr-2 flex space-x-4">
+                        <div className="text-slate-300">Debt:</div>
+                        <div>
+                          <FloatToCurrency>
+                            {vaultItem.debtHuman}
+                          </FloatToCurrency>
+                        </div>
                       </div>
-                    </div>
-                    <hr className="from:bg-lime-900 bg-gradient-from-t ml-2 mr-2 h-6 w-[1px] bg-gradient-to-b" />
+                      <hr className="from:bg-lime-900 bg-gradient-from-t ml-2 mr-2 h-6 w-[1px] bg-gradient-to-b" />
 
-                    <div className="basis-full sm:hidden"></div>
-                    <div className="flex space-x-2">
-                      <div className="text-slate-300">Health Factor:</div>
-                      <HealthFactor
-                        threshold={parseFloat(
-                          statistics.healthFactor.redemptionLimit
+                      <div className="basis-full sm:hidden"></div>
+                      <div className="flex space-x-2">
+                        <div className="text-slate-300">Health Factor:</div>
+                        <HealthFactor
+                          threshold={parseFloat(
+                            statistics.healthFactor.redemptionLimit
+                          )}
+                          value={parseFloat(vaultItem.healthFactor)}
+                        />
+                      </div>
+                    </div>
+                    <div className="mt-2 flex items-center justify-center gap-4">
+                      {collaterals &&
+                        vaultItem.collaterals &&
+                        vaultItem.collaterals.map(
+                          (collateral: string, index) => {
+                            const tokenName = collaterals.find((c) => {
+                              return (
+                                c.address.toLowerCase() ===
+                                collateral.toLowerCase()
+                              )
+                            })?.tokenName
+
+                            return (
+                              <div key={collateral}>
+                                <TokenIcon
+                                  symbol={tokenName}
+                                  width={24}
+                                  height={24}
+                                ></TokenIcon>
+                              </div>
+                            )
+                          }
                         )}
-                        value={parseFloat(vaultItem.healthFactor)}
-                      />
                     </div>
-                  </div>
-                  <div className="mt-2 flex items-center space-x-4">
-                    {collaterals &&
-                      vaultItem.collaterals &&
-                      vaultItem.collaterals.map((collateral: string, index) => {
-                        const tokenName = collaterals.find((c) => {
-                          return (
-                            c.address.toLowerCase() === collateral.toLowerCase()
-                          )
-                        })?.tokenName
-
-                        return (
-                          <div key={collateral}>
-                            <TokenIcon
-                              symbol={tokenName}
-                              width={24}
-                              height={24}
-                            ></TokenIcon>
-                          </div>
-                        )
-                      })}
-                    <div className="flex flex-1 flex-row-reverse">
-                      <div className="text-sm">
-                        <StyledButton link={`/vault/${vaultItem.address}`}>
-                          <div className="flex items-center space-x-1">
-                            <div>Explore</div>
-                            <ChevronRight width={16} height={16} />
-                          </div>
-                        </StyledButton>
+                    <div>
+                      <div className="flex flex-row-reverse">
+                        <div className="flex-1 text-sm">
+                          <StyledButton
+                            className="mt-4 w-full"
+                            link={`/vault/${vaultItem.address}`}
+                          >
+                            <div className="flex items-center space-x-1">
+                              <div>View</div>
+                              <ChevronRight width={16} height={16} />
+                            </div>
+                          </StyledButton>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </StatisticsCard>
+                  </StatisticsCard>
+                </motion.div>
               )
             })}
         </div>

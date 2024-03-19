@@ -4,6 +4,7 @@ import React, { ReactNode } from "react"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { createWeb3Modal } from "@web3modal/wagmi/react"
 import { State, WagmiProvider } from "wagmi"
+import { arbitrum } from "wagmi/chains"
 
 import { config, projectId } from "@/config/blockchain"
 
@@ -21,6 +22,12 @@ createWeb3Modal({
     "--w3m-color-mix": "#80b300",
     "--w3m-color-mix-strength": 20,
     "--w3m-accent": "#80b300",
+  },
+  tokens: {
+    42161: {
+      address: "0x966570A84709D693463CDD69dCadb0121b2C9d26",
+      image: "https://app.taobank.ai/logo.png",
+    },
   },
 })
 

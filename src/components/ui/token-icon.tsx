@@ -3,6 +3,7 @@
 import Image, { StaticImageData } from "next/image"
 import DAI from "@/assets/icons/dai.svg"
 import WETH from "@/assets/icons/eth.svg"
+import CAMELOT from "@/assets/icons/grail.svg"
 import LINK from "@/assets/icons/link.svg"
 import MATIC from "@/assets/icons/matic.svg"
 import METAMASK from "@/assets/icons/metamask.svg"
@@ -50,6 +51,7 @@ export default function TokenIcon({
     metamask: METAMASK,
     wTAO: WTAO,
     WTAO: WTAO,
+    camelot: CAMELOT,
   }
 
   if (!symbol) {

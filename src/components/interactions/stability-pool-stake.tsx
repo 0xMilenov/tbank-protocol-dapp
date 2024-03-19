@@ -101,7 +101,11 @@ export default function StabilityPoolStake({
           chainId as keyof typeof nativeWrappedTokens
         ].toLowerCase()
     ) {
-      setSubmitLabel("Approve")
+      if (amount !== undefined && amount !== "") {
+        setSubmitLabel("Approve")
+      } else {
+        setSubmitLabel("Select action")
+      }
     } else {
       if (!addDisabled) setSubmitLabel("Stake")
       else if (!removeDisabled) setSubmitLabel("Withdraw")

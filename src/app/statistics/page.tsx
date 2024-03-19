@@ -17,6 +17,7 @@ import FloatToCurrency from "@/components/ui/floatToCurrency"
 import GradientSeparator from "@/components/ui/gradient-separator"
 import HealthFactor from "@/components/ui/health-factor"
 import ProgressBar from "@/components/ui/progress-bar"
+import Spinner from "@/components/ui/spinner"
 import StatisticsCard from "@/components/ui/statistics-card"
 import CollateralStatistics from "@/components/layout/collateral-statistics"
 
@@ -37,7 +38,7 @@ export default function Statistics() {
   if (isLoading) {
     return (
       <div className="container mt-20 items-center p-10 text-center text-sm">
-        <ProgressBar />
+        <Spinner />
       </div>
     )
   }
