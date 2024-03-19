@@ -34,44 +34,49 @@ export default function ScrollableCollaterals({
     return <></>
   }
   return (
-    <Select
-      onValueChange={onValueChange}
-      defaultValue={defaultValue}
-      value={value}
-    >
-      <SelectTrigger className={cn(className)}>
-        <SelectValue placeholder={placeholder} />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectGroup>
-          <SelectLabel>Collaterals</SelectLabel>
-          {emptyText && (
-            <SelectItem value="1" key={"empty"}>
-              <div className="flex items-center space-x-2">
-                <div>
-                  <X />
-                </div>
-                <div>{emptyText}</div>
-              </div>
-            </SelectItem>
-          )}
-          {collaterals &&
-            collaterals.map((collateral: Collateral, index) => {
-              return (
-                <SelectItem key={collateral.address} value={collateral.address}>
-                  <div className="flex items-center space-x-2">
-                    <TokenIcon
-                      symbol={collateral.tokenName}
-                      width={24}
-                      height={24}
-                    ></TokenIcon>
-                    <div>{collateral.tokenName}</div>
+    <div className="rounded-lg bg-gradient-to-tr from-taolime to-transparent p-px">
+      <Select
+        onValueChange={onValueChange}
+        defaultValue={defaultValue}
+        value={value}
+      >
+        <SelectTrigger className={cn(className, "rounded-lg")}>
+          <SelectValue placeholder={placeholder} />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectGroup>
+            <SelectLabel>Available Collaterals</SelectLabel>
+            {emptyText && (
+              <SelectItem value="1" key={"empty"}>
+                <div className="flex items-center space-x-2">
+                  <div>
+                    <X />
                   </div>
-                </SelectItem>
-              )
-            })}
-        </SelectGroup>
-      </SelectContent>
-    </Select>
+                  <div>{emptyText}</div>
+                </div>
+              </SelectItem>
+            )}
+            {collaterals &&
+              collaterals.map((collateral: Collateral, index) => {
+                return (
+                  <SelectItem
+                    key={collateral.address}
+                    value={collateral.address}
+                  >
+                    <div className="flex items-center space-x-2">
+                      <TokenIcon
+                        symbol={collateral.tokenName}
+                        width={24}
+                        height={24}
+                      ></TokenIcon>
+                      <div>{collateral.tokenName}</div>
+                    </div>
+                  </SelectItem>
+                )
+              })}
+          </SelectGroup>
+        </SelectContent>
+      </Select>
+    </div>
   )
 }
