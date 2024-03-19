@@ -48,15 +48,15 @@ export default function Statistics() {
         {statistics && (
           <>
             <div className="grid auto-rows-max grid-cols-2 gap-4 lg:grid-cols-4	">
-              <StatisticsCard title="taoUSD in Circulation">
+              <StatisticsCard title="Circulating taoUSD">
                 <FloatToCurrency>
                   {formatEther(totalSupply.data ?? BigInt(0))}
                 </FloatToCurrency>
               </StatisticsCard>
-              <StatisticsCard title="Total Value Locked">
+              <StatisticsCard title="TVL">
                 <FloatToCurrency>{statistics.tvl}</FloatToCurrency>
               </StatisticsCard>
-              <StatisticsCard title="Stability Pool (staked)">
+              <StatisticsCard title="Staked taoUSD">
                 <FloatToCurrency>
                   {statistics.tusdInStabilityPool}
                 </FloatToCurrency>
@@ -77,7 +77,7 @@ export default function Statistics() {
               <StatisticsCard title="Avg Debt Per Vault">
                 <FloatToCurrency>{statistics.avgDebtPerVault}</FloatToCurrency>
               </StatisticsCard>
-              <StatisticsCard title="Tot. Collateral Value Per 1 taoUSD">
+              <StatisticsCard title="Backing per taoUSD">
                 <FloatToCurrency>
                   {statistics.collateralBackingPerTusd}
                 </FloatToCurrency>
