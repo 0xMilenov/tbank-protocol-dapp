@@ -9,7 +9,7 @@ export default function useInternalChainId() {
     // must be one of the keys in apiUrls, otherwise revert to 137
 
     if (!(chainId in apiUrls)) {
-        internalChainId = 137;
+        internalChainId = 42161;
     }
 
     return internalChainId;
