@@ -17,7 +17,7 @@ const metadata = {
 
 
 export const config = defaultWagmiConfig({
-    chains: [arbitrum, arbitrumSepolia], // required
+    chains: [arbitrum], // required
     projectId, // required
     metadata, // required
     ssr: true,
