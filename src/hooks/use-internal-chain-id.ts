@@ -6,8 +6,6 @@ export default function useInternalChainId() {
 
     let internalChainId = chainId;
 
-    // must be one of the keys in apiUrls, otherwise revert to 137
-
     if (!(chainId in apiUrls)) {
         internalChainId = 42161;
     }
