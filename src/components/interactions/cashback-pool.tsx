@@ -37,6 +37,18 @@ export default function CashbackPool() {
         <CashbackPoolStake className="mt-0 text-sm" />
       </StatisticsCard>
       <StatisticsCard title="Statistics">
+        <div className="flex flex-wrap items-center justify-between space-x-4">
+          <div className="font-semibold">Est. APR</div>
+          <div>
+            <Apr>{data.cashBackPoolOverview?.APR}</Apr>
+          </div>
+        </div>
+        <div className="mt-4 text-pretty text-xs text-muted-foreground">
+          * <span className="text-taolime">APR</span> is a projection based on
+          the protocol fees generated
+          <br /> and distributed to the stakers since inception.
+        </div>
+        <GradientSeparator className="mt-4" />
         <div className="flex flex-wrap items-center justify-between space-x-4 text-base">
           <div>TBANK Staked</div>
           <div className="flex space-x-4">
