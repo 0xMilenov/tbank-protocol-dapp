@@ -8,6 +8,7 @@ import useCashBackPoolRealTime from "@/hooks/use-cashback-pool-realtime"
 import useInternalChainId from "@/hooks/use-internal-chain-id"
 import useStabilityPool from "@/hooks/use-stability-pool"
 import useStabilityPoolRealTime from "@/hooks/use-stability-pool-realtime"
+import useStatistics from "@/hooks/use-statistics"
 
 import Apr from "../ui/apr"
 import FloatToPrettyNumber from "../ui/floatToPrettyNumber"
@@ -26,6 +27,7 @@ export default function CashbackPool() {
   const { data: hash, writeContract, isPending } = useWriteContract()
 
   const data = useCashBackPool()
+  const statistics = useStatistics()
   const { isLoading, stake, rewards } = useCashBackPoolRealTime()
   const [txHash, setTxHash] = useState<`0x${string}` | undefined>(undefined)
 
@@ -66,9 +68,13 @@ export default function CashbackPool() {
           <div>taoUSD Rewards Paid</div>
           <div className="flex space-x-4">
             <div>
-              <FloatToPrettyNumber>
-                {data.cashBackPoolOverview?.totalTusdRewardsHuman}
-              </FloatToPrettyNumber>
+              {!statistics?.isLoading ? (
+                <FloatToPrettyNumber>
+                  {statistics?.statistics?.totalProtocolFees}
+                </FloatToPrettyNumber>
+              ) : (
+                <div className="animate-pulse">Loading...</div>
+              )}
             </div>
             <div>
               <TokenIcon symbol="taoUSD" />
