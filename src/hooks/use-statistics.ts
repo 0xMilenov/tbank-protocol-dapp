@@ -13,7 +13,7 @@ export type VaultsUnderHealthFactorLimit = {
 
 export type Statistics = {
     tvl: string;
-    circulatingtaoUSD: string;
+    circulatingTUSD: string;
     tusdInStabilityPool: string;
     TBANKinCashbackPool: string;
     totalProtocolFees: string;

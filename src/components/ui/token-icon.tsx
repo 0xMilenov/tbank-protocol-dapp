@@ -9,9 +9,11 @@ import MATIC from "@/assets/icons/matic.svg"
 import METAMASK from "@/assets/icons/metamask.svg"
 import PAXG from "@/assets/icons/paxg.svg"
 import QNT from "@/assets/icons/qnt.svg"
+import RAM from "@/assets/icons/ram.png"
 import SUSHI from "@/assets/icons/sushi.svg"
 import TBANK from "@/assets/icons/taobank-white.png"
 import taoUSD from "@/assets/icons/taousd-white.svg"
+import TPAD from "@/assets/icons/tpad.webp"
 import UNI from "@/assets/icons/uniswap.svg"
 import USDC from "@/assets/icons/usdc.svg"
 import USDT from "@/assets/icons/usdt.svg"
@@ -52,6 +54,8 @@ export default function TokenIcon({
     wTAO: WTAO,
     WTAO: WTAO,
     camelot: CAMELOT,
+    TPAD: TPAD,
+    RAM: RAM,
   }
 
   if (!symbol) {

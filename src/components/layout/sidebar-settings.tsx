@@ -25,10 +25,15 @@ export type SidebarLink = {
 
 export const SidebarLinks = [
   {
+    title: "Home",
+    href: ["/home"],
+    icon: <Vault />,
+    isHome: true,
+  },
+  {
     title: "Vaults",
     href: ["/vaults", "/vaults/create", "/vault/"],
     icon: <Vault />,
-    isHome: true,
   },
   {
     title: "Staking",
