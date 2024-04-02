@@ -40,7 +40,7 @@ export default function Yields() {
         ? "text-red"
         : "text-yellow"
 
-  const isDisabled = color === "text-taolime" ? true : false
+  const isDisabled = color === ("text-taolime" || "text-yellow") ? true : false
 
   const { redeemableVaults, isLoading } = useRedeemableVaults()
   const [vault, setVault] = useState<RedeemableVault | undefined>(undefined)
