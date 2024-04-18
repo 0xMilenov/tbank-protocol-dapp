@@ -14,7 +14,7 @@ export default function VaultActionsTab({ vault }: { vault: VaultInfo }) {
       <TabsList className="bg-gradient-to-br from-lime-900/40">
         <TabsTrigger
           value="collateral"
-          className="data-[state=active]:bg-lime-800"
+          className="data-[state=active]:bg-taolime data-[state=active]:text-deepblue"
         >
           <div className="flex items-center space-x-2">
             <Wallet />
@@ -23,7 +23,7 @@ export default function VaultActionsTab({ vault }: { vault: VaultInfo }) {
         </TabsTrigger>
         <TabsTrigger
           value="borrow_repay"
-          className="data-[state=active]:bg-lime-800"
+          className="data-[state=active]:bg-taolime data-[state=active]:text-deepblue"
         >
           <div className="flex items-center space-x-2">
             <CreditCard />

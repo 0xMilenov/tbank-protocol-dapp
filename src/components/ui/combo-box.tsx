@@ -51,7 +51,7 @@ export function ComboBox({
           variant="outline"
           role="combobox"
           aria-expanded={open}
-          className={cn("w-[200px] justify-between", className)}
+          className={cn("w-[200px] justify-between text-muted-foreground", className)}
         >
           {value && values
             ? values.find(
