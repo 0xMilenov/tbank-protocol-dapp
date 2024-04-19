@@ -191,7 +191,7 @@ export default function Home() {
                     <div>Health Factor Stats</div>
                   </div>
                   <div className="text-sm">
-                    <div>Protection treshold</div>
+                    <div>Protection threshold</div>
                     <div>
                       <GradientText>
                         {statistics?.healthFactor.redemptionLimit}
@@ -257,7 +257,7 @@ export default function Home() {
                 <p>
                   Provide liquidity on{" "}
                   <span className="text-taolime">RAMSES</span> and earn up to{" "}
-                  <GradientText>600% APR</GradientText>
+                  <GradientText>100% APR</GradientText>
                   <br />
                   <span className="text-muted-foreground">
                     No impermanent loss, perfect for stablecoin farmers

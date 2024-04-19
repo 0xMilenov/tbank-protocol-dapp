@@ -13,6 +13,7 @@ import useVaultRealTime from "@/hooks/use-vault-real-time"
 import useVaultsByUser from "@/hooks/use-vaults-by-user"
 import { ComboBox } from "@/components/ui/combo-box"
 import FloatToCurrency from "@/components/ui/floatToCurrency"
+import FloatToPrettyNumber from "@/components/ui/floatToPrettyNumber"
 import FormatBorrowRate from "@/components/ui/format-borrow-rate"
 import HealthFactor from "@/components/ui/health-factor"
 import ChangeVaultName from "@/components/ui/interactions/change-vault-name"
@@ -108,16 +109,22 @@ export default function Vault({ params }: { params: { slug: string } }) {
                       return (
                         <div
                           key={collateral}
-                          className="mb-2 mr-2 flex items-center space-x-2 text-sm"
+                          className="flex items-center space-x-2"
                         >
                           <div>
                             <TokenIcon
                               symbol={tokenName}
-                              width={24}
-                              height={24}
+                              width={30}
+                              height={30}
                             ></TokenIcon>
                           </div>
                           <div>
+                            <FloatToPrettyNumber>
+                              {vault.collateralInfo[index].amount}
+                            </FloatToPrettyNumber>
+                          </div>
+                          <div className="text-sm text-muted-foreground">
+                            ~
                             <FloatToCurrency>
                               {vault.collateralInfo[index].valueInUsd}
                             </FloatToCurrency>
