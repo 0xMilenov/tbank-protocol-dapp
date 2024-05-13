@@ -297,17 +297,30 @@ export default function Home() {
                   <br />
                   <GradientText>Time to put your TBANK to work</GradientText>
                 </p>
-                <StyledButton
-                  link="https://www.taobridge.io/tbank"
-                  className="mt-4"
-                >
-                  <div className="flex space-x-2">
-                    <div>
-                      <ExternalLink />
+                <div className="flex items-center space-x-1">
+                  <StyledButton
+                    link="https://www.taobridge.io/tbank"
+                    className="mr-2 mt-4"
+                  >
+                    <div className="flex space-x-2">
+                      <div>
+                        <ExternalLink />
+                      </div>
+                      <div>Bridge TBANK</div>
                     </div>
-                    <div>Bridge TBANK</div>
-                  </div>
-                </StyledButton>
+                  </StyledButton>
+                  <StyledButton
+                    link="https://staking.taobank.ai/"
+                    className="mt-4"
+                  >
+                    <div className="flex space-x-2">
+                      <div>
+                        <ExternalLink />
+                      </div>
+                      <div>Stake TAO</div>
+                    </div>
+                  </StyledButton>
+                </div>
               </div>
 
               <div className="mt-8">
