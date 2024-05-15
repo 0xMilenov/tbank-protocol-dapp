@@ -95,7 +95,7 @@
 }
 
 * {
-  scrollbar-color: hsl(98, 95%, 53%) transparent;
+  scrollbar-color: #3feac1 transparent;
 }
 
 button[data-state="active"] img {
