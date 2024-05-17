@@ -78,7 +78,7 @@
 }
 @media (min-width: 640px) {
   body {
-    background-color: #2b2d42;
+    background-color: #060e0e;
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center center;
@@ -87,7 +87,11 @@
 }
 
 .main-content {
-  background-image: url("/assets/bg.png");
+  background: radial-gradient(
+    circle at center,
+    #148a9045 1px,
+    transparent 300px
+  );
   background-position: center center;
   background-repeat: no-repeat;
   background-attachment: cover;
@@ -100,4 +104,13 @@
 
 button[data-state="active"] img {
   filter: invert(100%);
+}
+
+.web3modal-modal {
+  color: #000;
+}
+
+.web3modal-button {
+  background-color: #3feac1;
+  color: #000;
 }

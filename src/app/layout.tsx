@@ -72,6 +72,13 @@ export default function RootLayout({ children }: RootLayoutProps) {
           disableTransitionOnChange
         >
           <ContextProvider>
+            <div
+              className="absolute inset-0 bg-center bg-repeat opacity-[5%]"
+              style={{
+                backgroundImage: "url('/assets/bg-tile.png')",
+                backgroundSize: "10px 10px",
+              }}
+            ></div>
             <div className="flex min-h-screen flex-col">
               <Header />
               <div className="flex flex-1">

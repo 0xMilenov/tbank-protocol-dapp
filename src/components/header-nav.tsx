@@ -7,7 +7,7 @@
 import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import TbankLogo from "@/assets/logo.png"
+import TbankLogo from "@/assets/logo.svg"
 import { Menu } from "lucide-react"
 import { erc20Abi } from "viem"
 import { useAccount, useReadContract } from "wagmi"
@@ -35,8 +35,8 @@ export function HeaderNav() {
   })
 
   return (
-    <div className="header-wrappeer bg-gradient-to-r from-taolime to-transparent pb-px shadow-2xl">
-      <header className="w-full border-b bg-deepblue py-4">
+    <div className="header-wrappeer bg-transparent pb-px shadow-2xl">
+      <header className="w-full border-b bg-transparent py-4">
         <div className="container flex items-center justify-evenly px-4">
           <div className="mr-5 flex-none items-center md:hidden">
             <div className="flex items-center">
@@ -58,11 +58,17 @@ export function HeaderNav() {
             </Link>
           </div>
           <div className="hidden grow items-center justify-center md:flex">
-            <div className="flex lg:absolute lg:left-[50%] lg:translate-x-[-50%]">
+            <div
+              className="flex rounded-xl border-[0.5px] border-[#3FEAC1]
+						bg-opacity-50 px-2 backdrop-blur-sm lg:absolute lg:left-[50%] lg:translate-x-[-50%]"
+            >
               <SidebarDesktop />
             </div>
           </div>
-          <div className="flex items-center space-x-4" key={balance.toString()}>
+          <div
+            className="flex items-center space-x-4 text-black"
+            key={balance.toString()}
+          >
             <w3m-button />
           </div>
         </div>

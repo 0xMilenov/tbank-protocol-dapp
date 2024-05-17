@@ -17,12 +17,14 @@ if (!projectId) throw new Error("Project ID is not defined")
 createWeb3Modal({
   wagmiConfig: config,
   projectId,
-  enableAnalytics: true, // Optional - defaults to your Cloud configuration,
+  enableAnalytics: false, // Optional - defaults to your Cloud configuration,
   themeVariables: {
-    "--w3m-color-mix": "#80b300",
-    "--w3m-color-mix-strength": 20,
-    "--w3m-accent": "#80b300",
+    "--w3m-color-mix": "#000000",
+    "--w3m-accent": "#3FEAC1",
+    "--w3m-border-radius-master": "1px",
+    "--w3m-font-family": "Inter, sans-serif",
   },
+  themeMode: "dark",
   tokens: {
     42161: {
       address: "0x966570A84709D693463CDD69dCadb0121b2C9d26",
