@@ -309,7 +309,7 @@ export default function Home() {
 
                 <p className="pb-2 pt-4 text-[#BAF7E9]">
                   <p className="text-lg">Got your TBANK on Ethereum?</p>
-                  <p className="pt-1 opacity-70">
+                  <p className="opacity-70">
                     Bridge your TBANK to{" "}
                     <span className="text-taolime">Arbitrum</span>, Stake it and
                     earn up to <GradientText>90% APR</GradientText>
@@ -363,7 +363,7 @@ export default function Home() {
                   <span className="text-taolime">RAMSES</span> and earn up to{" "}
                   <GradientText>100% APR</GradientText>
                   <br />
-                  <span className="text-sm opacity-50">
+                  <span className="text-sm opacity-70">
                     No impermanent loss, perfect for stablecoin farmers
                   </span>
                 </p>
@@ -384,26 +384,25 @@ export default function Home() {
             </StatisticsCard>
 
             <StatisticsCard title="" className="mt-4 w-full text-sm md:mt-0">
-              <div className="mt-8">
-                <div className="font-semibold">
-                  <div className="flex items-center space-x-2">
-                    <TokenIcon symbol="camelot"></TokenIcon>
-                    <div>Buy TBANK or taoUSD</div>
-                  </div>
-                </div>
-                <GradientSeparator className="mt-2" />
-                <p>
-                  Under invested in <span className="text-taolime">TBANK</span>?
-                  <br />
-                  Need to repeay your loans with{" "}
-                  <span className="text-taolime">taoUSD</span>?
-                  <br />
-                  <GradientText>We got you covered</GradientText>
+              <div className="pb-2 pt-2 text-sm">
+                <Image src={TaoNew} alt="ramses-new" width={40} height={40} />
+                <p className="pb-2 pt-4 text-[#BAF7E9]">
+                  <p className="pb-1 text-lg">
+                    Under invested in{" "}
+                    <span className="text-taolime">TBANK</span>?
+                  </p>
+                  <p className="opacity-70">
+                    Need to repeay your loans with{" "}
+                    <span className="text-taolime">taoUSD</span>? - We got you
+                    covered
+                  </p>
                 </p>
-                <div className="flex items-center space-x-2">
+                <GradientSeparator className="mb-2 mt-2" />
+
+                <div className="flex items-center space-x-2 font-semibold">
                   <StyledButton
                     link="https://app.uniswap.org/swap?outputCurrency=0x05cBeF357CB14F9861C01F90AC7d5C90CE0ef05e&chain=arbitrum"
-                    className="mt-4"
+                    className="px-4"
                   >
                     <div className="flex items-center space-x-2">
                       <div>
@@ -414,7 +413,7 @@ export default function Home() {
                   </StyledButton>
                   <StyledButton
                     link="https://app.camelot.exchange/?token2=0x966570A84709D693463CDD69dCadb0121b2C9d26"
-                    className="mt-4"
+                    className="px-4"
                   >
                     <div className="flex items-center space-x-2">
                       <div>
