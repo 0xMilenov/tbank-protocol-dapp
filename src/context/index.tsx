@@ -17,7 +17,7 @@ if (!projectId) throw new Error("Project ID is not defined")
 createWeb3Modal({
   wagmiConfig: config,
   projectId,
-  enableAnalytics: false, // Optional - defaults to your Cloud configuration,
+  enableAnalytics: false,
   themeVariables: {
     "--w3m-color-mix": "#000000",
     "--w3m-accent": "#3FEAC1",
