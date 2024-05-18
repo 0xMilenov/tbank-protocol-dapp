@@ -214,7 +214,7 @@ export default function Home() {
               </div>
             </StatisticsCard>
             <StatisticsCard title="Health Factor Stats" className="w-full">
-              <GradientSeparator className="mt-2" />
+              <GradientSeparator className="" />
               <div className="flex flex-col items-center gap-4 pb-4">
                 <div className="flex w-full flex-row items-center justify-between gap-2 px-4 pt-1 text-sm">
                   <div className="flex flex-col items-center justify-start gap-1">
