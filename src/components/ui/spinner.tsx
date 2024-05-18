@@ -14,7 +14,13 @@ export default function Spinner() {
         layout
         className=""
       >
-        <Image src={loader} alt="" />
+        <Image
+          src={loader}
+          alt=""
+          className="
+				grayscale
+				"
+        />
       </motion.div>
     </div>
   )
