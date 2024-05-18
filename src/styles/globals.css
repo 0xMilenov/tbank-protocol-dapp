@@ -125,10 +125,11 @@ button[data-state="active"] img {
 }
 
 .glow-circle {
-  background: radial-gradient(circle at center, #3feac1 1px, transparent 35px);
+  background: radial-gradient(circle at center, #3feac1 2px, transparent 30px);
   /* background-color: #3feac1; */
   background-position: center center;
   background-repeat: no-repeat;
   background-attachment: cover;
   background-size: 90%;
+  border: none;
 }
