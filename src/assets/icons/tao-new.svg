@@ -1,0 +1,20 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_b_410_110)">
+<rect width="40" height="40" rx="20" fill="#E2FFF8" fill-opacity="0.01"/>
+<rect width="40" height="40" rx="20" fill="url(#paint0_radial_410_110)"/>
+<rect x="0.555556" y="0.555556" width="38.8889" height="38.8889" rx="19.4444" stroke="#3FEAC1" stroke-opacity="0.1" stroke-width="1.11111"/>
+</g>
+<path d="M25.5334 24.5744C23.0668 24.5744 21.0645 22.5296 21.0645 20C21.0645 17.4704 23.0668 15.4256 25.5334 15.4256C28 15.4256 27.2966 15.704 28 16.1888L20 8L12 16.1888C12.7081 15.7088 13.5569 15.4256 14.4666 15.4256C16.9332 15.4256 18.9355 17.4752 18.9355 20C18.9355 22.5248 16.9332 24.5744 14.4666 24.5744C12 24.5744 12.7034 24.296 12 23.8112L20 32L28 23.8112C27.2919 24.2912 26.4431 24.5744 25.5334 24.5744Z" fill="#AFF6E5"/>
+<defs>
+<filter id="filter0_b_410_110" x="-166.667" y="-166.667" width="373.333" height="373.333" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feGaussianBlur in="BackgroundImageFix" stdDeviation="83.3333"/>
+<feComposite in2="SourceAlpha" operator="in" result="effect1_backgroundBlur_410_110"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_backgroundBlur_410_110" result="shape"/>
+</filter>
+<radialGradient id="paint0_radial_410_110" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(20 20) rotate(45) scale(28.2843)">
+<stop offset="0.496666" stop-color="#3FEAC1" stop-opacity="0"/>
+<stop offset="1" stop-color="#3FEAC1" stop-opacity="0.03"/>
+</radialGradient>
+</defs>
+</svg>

@@ -2,7 +2,9 @@
 
 import Image from "next/image"
 import ArcsChart from "@/assets/icons/arcs-chart.svg"
+import RamsesNew from "@/assets/icons/ramses-new.svg"
 import StopWatch from "@/assets/icons/stopwatch.svg"
+import TaoNew from "@/assets/icons/tao-new.svg"
 import WorldShield from "@/assets/icons/world-shield.svg"
 import {
   Activity,
@@ -107,7 +109,7 @@ export default function Home() {
                 </div>
               </div>
               <GradientSeparator className="mt-2" />
-              <div className="grid grid-cols-2 justify-between gap-4 pt-1">
+              <div className="grid grid-cols-2 justify-between gap-4 pb-2 pt-1">
                 <div className="flex items-center space-x-2">
                   <div>
                     <div className="glow-circle absolute z-[100] h-16 w-16 translate-x-[-0.75rem] translate-y-[-0.95rem] opacity-30" />
@@ -158,7 +160,7 @@ export default function Home() {
             </StatisticsCard>
             <StatisticsCard title="Redemptions Status" className="w-full">
               <GradientSeparator className="" />
-              <div className="justify-between gap-4 md:grid md:grid-cols-2">
+              <div className="justify-between gap-4 pb-2 md:grid md:grid-cols-2">
                 <div className="mb-4 md:mb-0">
                   <div className="flex flex-col items-start gap-3 space-x-2 pt-2">
                     <div className="pl-3">
@@ -213,7 +215,7 @@ export default function Home() {
             </StatisticsCard>
             <StatisticsCard title="Health Factor Stats" className="w-full">
               <GradientSeparator className="mt-2" />
-              <div className="flex flex-col items-center gap-4">
+              <div className="flex flex-col items-center gap-4 pb-4">
                 <div className="flex w-full flex-row items-center justify-between gap-2 px-4 pt-1 text-sm">
                   <div className="flex flex-col items-center justify-start gap-1">
                     <div className="glow-circle absolute z-[100] h-16 w-16 translate-x-[-0.05rem] translate-y-[-0.9rem] opacity-30" />
@@ -296,140 +298,131 @@ export default function Home() {
               </div>
             </StatisticsCard>
           </div>
-          <div className="flex w-[50%] flex-col items-center justify-start gap-4 text-base">
+          <div className="flex w-[50%] flex-col items-center justify-start gap-2 text-base">
             <StatisticsCard
               title="Quick Actions"
-              className="mt-4 w-full md:mt-0"
-            >
-              <div className="text-sm">
-                <div>
-                  <div className="font-semibold">
-                    <div className="flex items-center space-x-2">
-                      <div>
-                        <TokenIcon symbol="RAM"></TokenIcon>
-                      </div>
-                      <div>Provide Liquidity on Ramses</div>
-                    </div>
-                  </div>
-                  <GradientSeparator className="mt-2" />
-                  <p>
-                    Provide liquidity on{" "}
-                    <span className="text-taolime">RAMSES</span> and earn up to{" "}
-                    <GradientText>100% APR</GradientText>
-                    <br />
-                    <span className="text-muted-foreground">
-                      No impermanent loss, perfect for stablecoin farmers
-                    </span>
+              className="mt-4 w-full pb-0 text-sm md:mt-0"
+            ></StatisticsCard>
+            <StatisticsCard title="" className="mt-4 w-full text-sm md:mt-0">
+              <div className="pb-2 pt-2 text-sm">
+                <Image src={TaoNew} alt="ramses-new" width={40} height={40} />
+
+                <p className="pb-2 pt-4 text-[#BAF7E9]">
+                  <p className="text-lg">Got your TBANK on Ethereum?</p>
+                  <p className="pt-1 opacity-70">
+                    Bridge your TBANK to{" "}
+                    <span className="text-taolime">Arbitrum</span>, Stake it and
+                    earn up to <GradientText>90% APR</GradientText>
                   </p>
+                </p>
+                <GradientSeparator className="mb-2 mt-2" />
+                <div className="flex items-center space-x-2 font-semibold">
                   <StyledButton
-                    link="https://app.ramses.exchange/manage/v1/0xe23e87fe9266779aa3bec589a0c9f365d09926d9"
-                    className="mt-4"
+                    link="https://www.taobridge.io/tbank"
+                    className=" px-4"
                   >
                     <div className="flex items-center space-x-2">
                       <div>
                         <ExternalLink />
                       </div>
-                      <div>Provide Liquidity</div>
+                      <div>Bridge TBANK</div>
+                    </div>
+                  </StyledButton>
+                  <StyledButton link="https://taobridge.xyz" className="px-4">
+                    <div className="flex items-center space-x-2">
+                      <div>
+                        <ExternalLink />
+                      </div>
+                      <div>Bridge TAO</div>
+                    </div>
+                  </StyledButton>
+                  <StyledButton
+                    link="https://staking.taobank.ai/"
+                    className="px-4"
+                  >
+                    <div className="flex items-center space-x-2">
+                      <div>
+                        <ExternalLink />
+                      </div>
+                      <div>Stake WTAO</div>
                     </div>
                   </StyledButton>
                 </div>
+              </div>
+            </StatisticsCard>
+            <StatisticsCard title="" className="mt-4 w-full text-sm md:mt-0">
+              <div className="pb-2 pt-2 text-sm">
+                <Image
+                  src={RamsesNew}
+                  alt="ramses-new"
+                  width={40}
+                  height={40}
+                />
+                <p className="py-2 text-lg text-[#BAF7E9]">
+                  Provide liquidity on{" "}
+                  <span className="text-taolime">RAMSES</span> and earn up to{" "}
+                  <GradientText>100% APR</GradientText>
+                  <br />
+                  <span className="text-sm opacity-50">
+                    No impermanent loss, perfect for stablecoin farmers
+                  </span>
+                </p>
+                <GradientSeparator className="mt-2" />
 
-                <div className="mt-8">
-                  <div className="font-semibold">
-                    <div className="flex items-center space-x-2">
-                      <div>
-                        <TokenIcon symbol="TPAD"></TokenIcon>
-                      </div>
-                      <div>Bridge TBANK using TaoPad</div>
+                <StyledButton
+                  link="https://app.ramses.exchange/manage/v1/0xe23e87fe9266779aa3bec589a0c9f365d09926d9"
+                  className=""
+                >
+                  <div className="flex items-center space-x-2 px-4 font-semibold">
+                    <div>
+                      <ExternalLink />
                     </div>
+                    <div>Provide Liquidity</div>
                   </div>
-                  <GradientSeparator className="mt-2" />
-                  <p className="text-pretty">
-                    Got your TBANK on Ethereum?
-                    <br />
-                    <br />
-                    Bridge your TBANK to{" "}
-                    <span className="text-taolime">Arbitrum</span>,<br />
-                    Stake it and earn up to <GradientText>90% APR</GradientText>
-                    <br />
-                    <br />
-                    <GradientText>Time to put your TBANK to work</GradientText>
-                  </p>
+                </StyledButton>
+              </div>
+            </StatisticsCard>
+
+            <StatisticsCard title="" className="mt-4 w-full text-sm md:mt-0">
+              <div className="mt-8">
+                <div className="font-semibold">
                   <div className="flex items-center space-x-2">
-                    <StyledButton
-                      link="https://www.taobridge.io/tbank"
-                      className="mt-4"
-                    >
-                      <div className="flex items-center space-x-2">
-                        <div>
-                          <ExternalLink />
-                        </div>
-                        <div>Bridge TBANK</div>
-                      </div>
-                    </StyledButton>
-                    <StyledButton link="https://taobridge.xyz" className="mt-4">
-                      <div className="flex items-center space-x-2">
-                        <div>
-                          <ExternalLink />
-                        </div>
-                        <div>Bridge TAO</div>
-                      </div>
-                    </StyledButton>
-                    <StyledButton
-                      link="https://staking.taobank.ai/"
-                      className="mt-4"
-                    >
-                      <div className="flex items-center space-x-2">
-                        <div>
-                          <ExternalLink />
-                        </div>
-                        <div>Stake WTAO</div>
-                      </div>
-                    </StyledButton>
+                    <TokenIcon symbol="camelot"></TokenIcon>
+                    <div>Buy TBANK or taoUSD</div>
                   </div>
                 </div>
-
-                <div className="mt-8">
-                  <div className="font-semibold">
+                <GradientSeparator className="mt-2" />
+                <p>
+                  Under invested in <span className="text-taolime">TBANK</span>?
+                  <br />
+                  Need to repeay your loans with{" "}
+                  <span className="text-taolime">taoUSD</span>?
+                  <br />
+                  <GradientText>We got you covered</GradientText>
+                </p>
+                <div className="flex items-center space-x-2">
+                  <StyledButton
+                    link="https://app.uniswap.org/swap?outputCurrency=0x05cBeF357CB14F9861C01F90AC7d5C90CE0ef05e&chain=arbitrum"
+                    className="mt-4"
+                  >
                     <div className="flex items-center space-x-2">
-                      <TokenIcon symbol="camelot"></TokenIcon>
-                      <div>Buy TBANK or taoUSD</div>
+                      <div>
+                        <TokenIcon symbol="TBANK" invert={true}></TokenIcon>
+                      </div>
+                      <div>Buy TBANK</div>
                     </div>
-                  </div>
-                  <GradientSeparator className="mt-2" />
-                  <p>
-                    Under invested in{" "}
-                    <span className="text-taolime">TBANK</span>?
-                    <br />
-                    Need to repeay your loans with{" "}
-                    <span className="text-taolime">taoUSD</span>?
-                    <br />
-                    <GradientText>We got you covered</GradientText>
-                  </p>
-                  <div className="flex items-center space-x-2">
-                    <StyledButton
-                      link="https://app.uniswap.org/swap?outputCurrency=0x05cBeF357CB14F9861C01F90AC7d5C90CE0ef05e&chain=arbitrum"
-                      className="mt-4"
-                    >
-                      <div className="flex items-center space-x-2">
-                        <div>
-                          <TokenIcon symbol="TBANK" invert={true}></TokenIcon>
-                        </div>
-                        <div>Buy TBANK</div>
+                  </StyledButton>
+                  <StyledButton
+                    link="https://app.camelot.exchange/?token2=0x966570A84709D693463CDD69dCadb0121b2C9d26"
+                    className="mt-4"
+                  >
+                    <div className="flex items-center space-x-2">
+                      <div>
+                        <TokenIcon symbol="taoUSD" invert={true}></TokenIcon>
                       </div>
-                    </StyledButton>
-                    <StyledButton
-                      link="https://app.camelot.exchange/?token2=0x966570A84709D693463CDD69dCadb0121b2C9d26"
-                      className="mt-4"
-                    >
-                      <div className="flex items-center space-x-2">
-                        <div>
-                          <TokenIcon symbol="taoUSD" invert={true}></TokenIcon>
-                        </div>
-                        <div>Buy taoUSD</div>
-                      </div>
-                    </StyledButton>
-                  </div>
+                      <div>Buy taoUSD</div>
+                    </div>
+                  </StyledButton>
                 </div>
               </div>
             </StatisticsCard>
