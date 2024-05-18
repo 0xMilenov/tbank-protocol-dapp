@@ -52,9 +52,9 @@ export default function Home() {
   return (
     <NextIntlClientProvider locale="en">
       {/* <PageTopNav>Home</PageTopNav> */}
-      <div className="container items-center text-sm">
+      <div className="container items-center overflow-hidden text-sm">
         <div className="mt-10 flex flex-col items-start justify-center gap-4 md:flex-row">
-          <div className="flex w-[50%] flex-col items-center justify-start gap-4 text-base">
+          <div className="flex flex-col items-center justify-start gap-4 text-base md:w-[50%]">
             <StatisticsCard title="Quick Stats" className="w-full">
               <GradientSeparator className="" />
               <div className="grid grid-cols-2 justify-between gap-4 ">
@@ -298,7 +298,7 @@ export default function Home() {
               </div>
             </StatisticsCard>
           </div>
-          <div className="flex w-[50%] flex-col items-center justify-start gap-2 text-base">
+          <div className="flex flex-col items-center justify-start gap-2 text-base md:w-[50%]">
             <StatisticsCard
               title="Quick Actions"
               className="mt-4 w-full pb-0 text-sm md:mt-0"
@@ -307,14 +307,14 @@ export default function Home() {
               <div className="pb-2 pt-2 text-sm">
                 <Image src={TaoNew} alt="ramses-new" width={40} height={40} />
 
-                <p className="pb-2 pt-4 text-[#BAF7E9]">
+                <div className="pb-2 pt-4 text-[#BAF7E9]">
                   <p className="text-lg">Got your TBANK on Ethereum?</p>
-                  <p className="opacity-70">
+                  <div className="opacity-70">
                     Bridge your TBANK to{" "}
                     <span className="text-taolime">Arbitrum</span>, Stake it and
                     earn up to <GradientText>90% APR</GradientText>
-                  </p>
-                </p>
+                  </div>
+                </div>
                 <GradientSeparator className="mb-2 mt-2" />
                 <div className="flex items-center space-x-2 font-semibold">
                   <StyledButton
@@ -358,7 +358,7 @@ export default function Home() {
                   width={40}
                   height={40}
                 />
-                <p className="py-2 text-lg text-[#BAF7E9]">
+                <div className="py-2 text-lg text-[#BAF7E9]">
                   Provide liquidity on{" "}
                   <span className="text-taolime">RAMSES</span> and earn up to{" "}
                   <GradientText>100% APR</GradientText>
@@ -366,7 +366,7 @@ export default function Home() {
                   <span className="text-sm opacity-70">
                     No impermanent loss, perfect for stablecoin farmers
                   </span>
-                </p>
+                </div>
                 <GradientSeparator className="mt-2" />
 
                 <StyledButton
@@ -386,17 +386,17 @@ export default function Home() {
             <StatisticsCard title="" className="mt-4 w-full text-sm md:mt-0">
               <div className="pb-2 pt-2 text-sm">
                 <Image src={TaoNew} alt="ramses-new" width={40} height={40} />
-                <p className="pb-2 pt-4 text-[#BAF7E9]">
-                  <p className="pb-1 text-lg">
+                <div className="pb-2 pt-4 text-[#BAF7E9]">
+                  <div className="pb-1 text-lg">
                     Under invested in{" "}
                     <span className="text-taolime">TBANK</span>?
-                  </p>
-                  <p className="opacity-70">
+                  </div>
+                  <div className="opacity-70">
                     Need to repeay your loans with{" "}
                     <span className="text-taolime">taoUSD</span>? - We got you
                     covered
-                  </p>
-                </p>
+                  </div>
+                </div>
                 <GradientSeparator className="mb-2 mt-2" />
 
                 <div className="flex items-center space-x-2 font-semibold">

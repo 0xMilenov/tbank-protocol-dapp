@@ -74,6 +74,11 @@
   }
   body {
     @apply bg-background text-foreground;
+    background-color: #060e0e;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-attachment: fixed;
   }
 }
 @media (min-width: 640px) {
