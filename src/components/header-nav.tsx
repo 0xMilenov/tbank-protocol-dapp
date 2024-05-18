@@ -35,8 +35,9 @@ export function HeaderNav() {
   })
 
   return (
-    <div className="header-wrappeer bg-transparent pb-px shadow-2xl">
-      <header className="w-full border-b bg-transparent py-4">
+    <div className="header-wrappeer bg-transparent pb-px pt-1 shadow-2xl">
+      <div className="absolute top-[5rem] h-[1px] w-full bg-[#3FEAC1] opacity-20"></div>
+      <header className="w-full bg-transparent py-4">
         <div className="container flex items-center justify-evenly px-4">
           <div className="mr-5 flex-none items-center md:hidden">
             <div className="flex items-center">
@@ -60,7 +61,7 @@ export function HeaderNav() {
           <div className="hidden grow items-center justify-center md:flex">
             <div
               className="flex rounded-xl border-[0.5px] border-[#3FEAC1]
-						bg-opacity-50 px-2 backdrop-blur-sm lg:absolute lg:left-[50%] lg:translate-x-[-50%]"
+						border-opacity-20 bg-opacity-20 px-2 backdrop-blur-sm lg:absolute lg:left-[50%] lg:translate-x-[-50%]"
             >
               <SidebarDesktop />
             </div>

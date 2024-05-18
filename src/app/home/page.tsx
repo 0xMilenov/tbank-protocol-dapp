@@ -45,13 +45,13 @@ export default function Home() {
 
   return (
     <NextIntlClientProvider locale="en">
-      <PageTopNav>Home</PageTopNav>
+      {/* <PageTopNav>Home</PageTopNav> */}
       <div className="container items-center text-sm">
-        <div className="mt-10 flex-wrap  gap-4 md:flex">
+        <div className="mt-10 flex-wrap gap-4 md:flex">
           <StatisticsCard title="Quick Stats">
             <div className="text-base">
               <div className="font-semibold">
-                <div className="flex space-x-2">
+                <div className="flex items-center space-x-2">
                   <div>
                     <BarChart4Icon />
                   </div>
@@ -60,7 +60,7 @@ export default function Home() {
               </div>
               <GradientSeparator className="mt-2" />
               <div className="mt-2 grid grid-cols-2 justify-between gap-4">
-                <div className="flex space-x-2">
+                <div className="flex items-center space-x-2">
                   <div>
                     <TokenIcon symbol="taoUSD"></TokenIcon>
                   </div>
@@ -97,7 +97,7 @@ export default function Home() {
               </div>
               <GradientSeparator className="mt-2" />
               <div className="mt-2 grid grid-cols-2 justify-between gap-4">
-                <div className="flex space-x-2">
+                <div className="flex items-center space-x-2">
                   <div>
                     <TokenIcon symbol="TBANK"></TokenIcon>
                   </div>
@@ -137,7 +137,7 @@ export default function Home() {
               </div>
               <div className="mt-2">
                 <div className="mt-6 font-semibold">
-                  <div className="flex space-x-2">
+                  <div className="flex items-center space-x-2">
                     <div>
                       <Vault></Vault>
                     </div>
@@ -147,7 +147,7 @@ export default function Home() {
                 <GradientSeparator className="mt-2" />
                 <div className="justify-between gap-4 md:grid md:grid-cols-2">
                   <div className="mb-4 md:mb-0">
-                    <div className="flex space-x-2">
+                    <div className="flex items-center space-x-2">
                       <div>
                         <Umbrella />
                       </div>
@@ -184,7 +184,7 @@ export default function Home() {
                 </div>
                 <GradientSeparator className="mt-2" />
                 <div className="justify-between gap-4 md:grid md:grid-cols-2">
-                  <div className="mb-4 flex space-x-2 md:mb-0">
+                  <div className="mb-4 flex items-center space-x-2 md:mb-0">
                     <div>
                       <Activity />
                     </div>
@@ -230,7 +230,7 @@ export default function Home() {
                     </div>
 
                     <StyledButton link="/redemptions" className="mt-4 text-sm">
-                      <div className="flex space-x-2">
+                      <div className="flex items-center space-x-2">
                         <div>
                           <ExternalLink />
                         </div>
@@ -246,7 +246,7 @@ export default function Home() {
             <div className="text-sm">
               <div>
                 <div className="font-semibold">
-                  <div className="flex space-x-2">
+                  <div className="flex items-center space-x-2">
                     <div>
                       <TokenIcon symbol="RAM"></TokenIcon>
                     </div>
@@ -267,7 +267,7 @@ export default function Home() {
                   link="https://app.ramses.exchange/manage/v1/0xe23e87fe9266779aa3bec589a0c9f365d09926d9"
                   className="mt-4"
                 >
-                  <div className="flex space-x-2">
+                  <div className="flex items-center space-x-2">
                     <div>
                       <ExternalLink />
                     </div>
@@ -278,7 +278,7 @@ export default function Home() {
 
               <div className="mt-8">
                 <div className="font-semibold">
-                  <div className="flex space-x-2">
+                  <div className="flex items-center space-x-2">
                     <div>
                       <TokenIcon symbol="TPAD"></TokenIcon>
                     </div>
@@ -302,7 +302,7 @@ export default function Home() {
                     link="https://www.taobridge.io/tbank"
                     className="mt-4"
                   >
-                    <div className="flex space-x-2">
+                    <div className="flex items-center space-x-2">
                       <div>
                         <ExternalLink />
                       </div>
@@ -310,7 +310,7 @@ export default function Home() {
                     </div>
                   </StyledButton>
                   <StyledButton link="https://taobridge.xyz" className="mt-4">
-                    <div className="flex space-x-2">
+                    <div className="flex items-center space-x-2">
                       <div>
                         <ExternalLink />
                       </div>
@@ -321,7 +321,7 @@ export default function Home() {
                     link="https://staking.taobank.ai/"
                     className="mt-4"
                   >
-                    <div className="flex space-x-2">
+                    <div className="flex items-center space-x-2">
                       <div>
                         <ExternalLink />
                       </div>
@@ -333,7 +333,7 @@ export default function Home() {
 
               <div className="mt-8">
                 <div className="font-semibold">
-                  <div className="flex space-x-2">
+                  <div className="flex items-center space-x-2">
                     <TokenIcon symbol="camelot"></TokenIcon>
                     <div>Buy TBANK or taoUSD</div>
                   </div>
@@ -347,12 +347,12 @@ export default function Home() {
                   <br />
                   <GradientText>We got you covered</GradientText>
                 </p>
-                <div className="flex space-x-2">
+                <div className="flex items-center space-x-2">
                   <StyledButton
                     link="https://app.uniswap.org/swap?outputCurrency=0x05cBeF357CB14F9861C01F90AC7d5C90CE0ef05e&chain=arbitrum"
                     className="mt-4"
                   >
-                    <div className="flex space-x-2">
+                    <div className="flex items-center space-x-2">
                       <div>
                         <TokenIcon symbol="TBANK" invert={true}></TokenIcon>
                       </div>
@@ -363,7 +363,7 @@ export default function Home() {
                     link="https://app.camelot.exchange/?token2=0x966570A84709D693463CDD69dCadb0121b2C9d26"
                     className="mt-4"
                   >
-                    <div className="flex space-x-2">
+                    <div className="flex items-center space-x-2">
                       <div>
                         <TokenIcon symbol="taoUSD" invert={true}></TokenIcon>
                       </div>

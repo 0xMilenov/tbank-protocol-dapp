@@ -16,11 +16,17 @@ export default function StatisticsCard({
       className={`h-full grow ${className} rounded-lg p-px`}
       onClick={onClick}
     >
-      <div className="flex h-full flex-col justify-between rounded-lg border-[0.5px] border-[#3FEAC1] bg-gray-800 bg-opacity-[20%] text-[#BAF7E9] shadow-2xl backdrop-blur-sm">
+      <div
+        className="gradient-bg border-opcaity-50 flex h-full flex-col justify-between
+				rounded-lg border-[0.5px] border-[#3FEAC1] border-opacity-20"
+      >
         {title && (
-          <div className="p-3 font-semibold text-taolime">
-            <div className="flex items-center justify-center text-pretty">
-              <div className="md:text-md flex-1 lg:text-lg">{title}</div>
+          <div className="p-5 text-[#BAF7E9]">
+            <div className="flex flex-col items-start justify-center">
+              <div className="flex-1 md:text-lg lg:text-xl">{title}</div>
+              <p className="text-sm opacity-50">
+                Track your stats in easiest way
+              </p>
             </div>
           </div>
         )}

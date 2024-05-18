@@ -114,3 +114,12 @@ button[data-state="active"] img {
   background-color: #3feac1;
   color: #000;
 }
+
+.gradient-bg {
+  background: radial-gradient(
+    circle at center,
+    transparent 12px,
+    #148a9011 300px
+  );
+  backdrop-filter: blur(2px);
+}
