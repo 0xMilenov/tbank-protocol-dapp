@@ -28,7 +28,7 @@ export default function StyledButton({
       }}
       href={link ?? "#"}
       className={cn(
-        `bg-taolime text-deepblue inline-flex items-center rounded-lg border-l border-r p-3 text-center transition-all duration-200`,
+        `inline-flex items-center rounded-lg border-l border-r bg-taolime px-3 py-2 text-center text-deepblue transition-all duration-200`,
         className,
         isLoading && "cursor-not-allowed",
         disabled && "cursor-not-allowed",
