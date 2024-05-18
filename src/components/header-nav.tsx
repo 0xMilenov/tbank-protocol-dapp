@@ -42,7 +42,7 @@ export function HeaderNav() {
           <div className="mr-5 flex-none items-center md:hidden">
             <div className="flex items-center">
               <a
-                className="block cursor-pointer"
+                className="z-40 block cursor-pointer"
                 onClick={(e) => {
                   e.preventDefault()
                   setIsOpen(!isOpen)

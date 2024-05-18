@@ -24,7 +24,7 @@ export default function SidebarButtonMobile({
     <a
       onClick={onClick}
       href={link}
-      className={`flex cursor-pointer items-center rounded-full text-center font-extrabold transition-all duration-200  hover:border-opacity-100 lg:space-x-3 ${selected ? `bg-taolime text-deepblue` : `border-transparent hover:text-taolime`} p-2 lg:p-5`}
+      className={`flex cursor-pointer items-center rounded-md text-center font-extrabold transition-all duration-200  hover:border-opacity-100 lg:space-x-3 ${selected ? `bg-taolime text-deepblue` : `border-transparent hover:text-taolime`} p-2 lg:p-5`}
     >
       <span className="inline flex-1 text-center">{children}</span>
     </a>
