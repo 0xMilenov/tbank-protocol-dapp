@@ -54,7 +54,7 @@ export default function Home() {
       {/* <PageTopNav>Home</PageTopNav> */}
       <div className="container items-center overflow-hidden text-sm">
         <div className="mt-10 flex flex-col items-start justify-center gap-4 md:flex-row">
-          <div className="flex flex-col items-center justify-start gap-4 text-base md:w-[50%]">
+          <div className="flex w-[20rem] flex-col items-center justify-start gap-4 text-base md:w-[50%]">
             <StatisticsCard title="Quick Stats" className="w-full">
               <GradientSeparator className="" />
               <div className="grid grid-cols-2 justify-between gap-4 ">
@@ -298,7 +298,7 @@ export default function Home() {
               </div>
             </StatisticsCard>
           </div>
-          <div className="flex flex-col items-center justify-start gap-2 text-base md:w-[50%]">
+          <div className="flex w-[20rem] flex-col items-center justify-start gap-2  text-base md:w-[50%]">
             <StatisticsCard
               title="Quick Actions"
               className="mt-4 w-full pb-0 text-sm md:mt-0"
@@ -316,10 +316,10 @@ export default function Home() {
                   </div>
                 </div>
                 <GradientSeparator className="mb-2 mt-2" />
-                <div className="flex items-center space-x-2 font-semibold">
+                <div className="flex flex-col items-start gap-2 font-semibold md:flex-row md:items-center md:gap-0 md:space-x-2">
                   <StyledButton
                     link="https://www.taobridge.io/tbank"
-                    className=" px-4"
+                    className="w-[10.5rem] px-4 md:w-auto"
                   >
                     <div className="flex items-center space-x-2">
                       <div>
@@ -328,7 +328,10 @@ export default function Home() {
                       <div>Bridge TBANK</div>
                     </div>
                   </StyledButton>
-                  <StyledButton link="https://taobridge.xyz" className="px-4">
+                  <StyledButton
+                    link="https://taobridge.xyz"
+                    className="w-[10.5rem] px-4 md:w-auto"
+                  >
                     <div className="flex items-center space-x-2">
                       <div>
                         <ExternalLink />
@@ -338,7 +341,7 @@ export default function Home() {
                   </StyledButton>
                   <StyledButton
                     link="https://staking.taobank.ai/"
-                    className="px-4"
+                    className="w-[10.5rem] px-4 md:w-auto"
                   >
                     <div className="flex items-center space-x-2">
                       <div>
