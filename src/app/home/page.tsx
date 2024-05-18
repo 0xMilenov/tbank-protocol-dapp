@@ -1,5 +1,7 @@
 "use client"
 
+import Image from "next/image"
+import WorldShield from "@/assets/icons/world-shield.svg"
 import {
   Activity,
   BarChart4Icon,
@@ -62,7 +64,7 @@ export default function Home() {
                     ></TokenIcon>
                   </div>
                   <div className="flex flex-col items-start py-1 pl-2 text-[#BAF7E9]">
-                    <p className="text-xl">{"$TAOUSD"}</p>
+                    <p className="text-lg">{"$TAOUSD"}</p>
                     <div className="flex items-center justify-start space-x-2 text-xs">
                       <div className="text-lg font-semibold">
                         <FloatToCurrency>{prices?.TUSD}</FloatToCurrency>
@@ -114,7 +116,7 @@ export default function Home() {
                     ></TokenIcon>
                   </div>
                   <div className="flex flex-col items-center py-1 pl-2 text-[#BAF7E9]">
-                    <p className="text-xl">{"$TBANK"}</p>
+                    <p className="text-lg">{"$TBANK"}</p>
                     <div className="flex w-full items-center justify-start space-x-2 pl-1 text-xs">
                       <div className="text-lg font-semibold">
                         <FloatToCurrency>{prices?.TBANK}</FloatToCurrency>
@@ -153,37 +155,42 @@ export default function Home() {
               </div>
             </StatisticsCard>
             <StatisticsCard title="Redemptions Status" className="w-full">
-              <div className="mt-2">
-                <div className="mt-6 font-semibold">
-                  <div className="flex items-center space-x-2">
-                    <div>
-                      <Vault></Vault>
+              <GradientSeparator className="" />
+              <div className="justify-between gap-4 md:grid md:grid-cols-2">
+                <div className="mb-4 md:mb-0">
+                  <div className="flex flex-col items-start gap-3 space-x-2 pt-2">
+                    <div className="pl-3">
+                      <div className="glow-circle absolute z-[100] h-16 w-16 translate-x-[-1rem] translate-y-[-0.9rem] opacity-30" />
+
+                      <Image
+                        src={WorldShield}
+                        alt="world-shield"
+                        width={34}
+                        height={34}
+                      />
                     </div>
-                    <div>Redemptions Status</div>
+                    <div
+                      className="
+											text-lg text-[#BAF7E9]
+										"
+                    >
+                      Redemptions Risk
+                    </div>
                   </div>
                 </div>
-                <GradientSeparator className="mt-2" />
-                <div className="justify-between gap-4 md:grid md:grid-cols-2">
-                  <div className="mb-4 md:mb-0">
-                    <div className="flex items-center space-x-2">
-                      <div>
-                        <Umbrella />
-                      </div>
-                      <div>Redemptions Risk</div>
-                    </div>
+                <div className="text-md flex flex-col items-end pt-3">
+                  <div className="mb-2 w-fit rounded-md border-[0.5px] border-[#BAF7E9] border-opacity-50 px-3 py-1 text-sm text-[#BAF7E9]">
+                    {color === "text-red" ? (
+                      <div className="text-red">High</div>
+                    ) : color === "text-yellow" ? (
+                      <div className="text-yellow">Medium</div>
+                    ) : (
+                      <div className="text-taolime">No risk</div>
+                    )}
                   </div>
-                  <div>
-                    <div>
-                      {color === "text-red" ? (
-                        <div className="text-red">High</div>
-                      ) : color === "text-yellow" ? (
-                        <div className="text-yellow">Medium</div>
-                      ) : (
-                        <div className="text-taolime">No risk</div>
-                      )}
-                    </div>
-                    <div className="mt-2 text-sm">Peg Status</div>
-                    <div className="font-semibold">
+                  <div className="flex items-center gap-2 text-[#BAF7E9]">
+                    <div className="text-sm">Peg Status:</div>
+                    <div className="text-sm">
                       {color === "text-red" ? (
                         <div className="text-red">Under peg</div>
                       ) : color === "text-yellow" ? (
@@ -200,62 +207,64 @@ export default function Home() {
                     </div>
                   </div>
                 </div>
-                <GradientSeparator className="mt-2" />
-                <div className="justify-between gap-4 md:grid md:grid-cols-2">
-                  <div className="mb-4 flex items-center space-x-2 md:mb-0">
-                    <div>
-                      <Activity />
-                    </div>
-                    <div>Health Factor Stats</div>
+              </div>
+            </StatisticsCard>
+            <StatisticsCard title="Health Factor Stats" className="w-full">
+              <GradientSeparator className="mt-2" />
+              <div className="justify-between gap-4 md:grid md:grid-cols-2">
+                <div className="mb-4 flex items-center space-x-2 md:mb-0">
+                  <div>
+                    <Activity />
                   </div>
-                  <div className="text-sm">
-                    <div>Protection threshold</div>
-                    <div>
-                      <GradientText>
-                        {statistics?.healthFactor.redemptionLimit}
-                      </GradientText>
-                    </div>
-                    <div className="text-xs text-muted-foreground">
-                      <sup>*</sup> Vaults above this limit are never at risk of
-                      redemptions
-                    </div>
+                  <div>Health Factor Stats</div>
+                </div>
+                <div className="text-sm">
+                  <div>Protection threshold</div>
+                  <div>
+                    <GradientText>
+                      {statistics?.healthFactor.redemptionLimit}
+                    </GradientText>
+                  </div>
+                  <div className="text-xs text-muted-foreground">
+                    <sup>*</sup> Vaults above this limit are never at risk of
+                    redemptions
+                  </div>
 
-                    <div className="mt-2 text-sm">Average Protocol HF</div>
-                    <div>
-                      {statistics && !statisticsLoading ? (
-                        <HealthFactor
-                          value={statistics.healthFactor.avg}
-                          threshold={parseFloat(
-                            statistics.healthFactor.redemptionLimit
-                          )}
-                        />
-                      ) : (
-                        <div className="animate-pulse">Loading...</div>
-                      )}
-                    </div>
-                    <div className="mt-2 text-sm">Lowest Vault HF</div>
-                    <div>
-                      {statistics && !statisticsLoading ? (
-                        <HealthFactor
-                          value={statistics.healthFactor.min}
-                          threshold={parseFloat(
-                            statistics.healthFactor.redemptionLimit
-                          )}
-                        />
-                      ) : (
-                        <div className="animate-pulse">Loading...</div>
-                      )}
-                    </div>
+                  <div className="mt-2 text-sm">Average Protocol HF</div>
+                  <div>
+                    {statistics && !statisticsLoading ? (
+                      <HealthFactor
+                        value={statistics.healthFactor.avg}
+                        threshold={parseFloat(
+                          statistics.healthFactor.redemptionLimit
+                        )}
+                      />
+                    ) : (
+                      <div className="animate-pulse">Loading...</div>
+                    )}
+                  </div>
+                  <div className="mt-2 text-sm">Lowest Vault HF</div>
+                  <div>
+                    {statistics && !statisticsLoading ? (
+                      <HealthFactor
+                        value={statistics.healthFactor.min}
+                        threshold={parseFloat(
+                          statistics.healthFactor.redemptionLimit
+                        )}
+                      />
+                    ) : (
+                      <div className="animate-pulse">Loading...</div>
+                    )}
+                  </div>
 
-                    <StyledButton link="/redemptions" className="mt-4 text-sm">
-                      <div className="flex items-center space-x-2">
-                        <div>
-                          <ExternalLink />
-                        </div>
-                        <div>Check Redeemable Vaults</div>
+                  <StyledButton link="/redemptions" className="mt-4 text-sm">
+                    <div className="flex items-center space-x-2">
+                      <div>
+                        <ExternalLink />
                       </div>
-                    </StyledButton>
-                  </div>
+                      <div>Check Redeemable Vaults</div>
+                    </div>
+                  </StyledButton>
                 </div>
               </div>
             </StatisticsCard>
