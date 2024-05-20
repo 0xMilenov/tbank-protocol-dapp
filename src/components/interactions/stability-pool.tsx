@@ -38,13 +38,13 @@ export default function StabilityPool() {
           <div className="flex w-full flex-row items-center justify-between py-1">
             <div className="flex flex-col items-start">
               <div className="text-xl text-[#BAF7E9]">Statistics</div>
-              <div className="text-pretty text-xs text-[#BAF7E9]">
+              <div className="text-pretty text-xs text-[#BAF7E9] opacity-60">
                 Track your stats in easiest way
               </div>
             </div>
 
             <div className="flex flex-col items-start justify-between text-[#BAF7E9]">
-              <div className="opcaity-60 text-sm">Est. APR</div>
+              <div className="text-sm opacity-60">Est. APR</div>
               <div>{data.stabilityPoolOverview?.APR}%</div>
             </div>
           </div>
