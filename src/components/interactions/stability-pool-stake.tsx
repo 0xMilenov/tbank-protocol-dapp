@@ -126,7 +126,7 @@ export default function StabilityPoolStake({
   }, [currentStake, txHash])
 
   return (
-    <div className="flex w-auto flex-col items-center gap-4 md:w-[50%]">
+    <div className="flex w-[20rem] flex-col items-center gap-4 md:w-[50%]">
       <StatisticsCard title="" className="mt-4 w-full sm:mt-0">
         <Image
           src={RamsesNew}

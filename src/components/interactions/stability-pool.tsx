@@ -31,105 +31,116 @@ export default function StabilityPool() {
   }, [hash])
 
   return (
-    <div className="flex items-end justify-between md:space-x-2 lg:space-x-4">
+    <div className="flex flex-col items-start justify-between md:flex-row md:space-x-2 lg:space-x-4">
       <StabilityPoolStake />
-      <StatisticsCard title="Statistics">
-        <div className="flex flex-wrap items-center justify-between space-x-4">
-          <div className="font-semibold">Est. APR</div>
-          <div>
-            <Apr>{data.stabilityPoolOverview?.APR}</Apr>
-          </div>
-        </div>
-        <GradientSeparator className="mt-4" />
-        <div className="mt-4 flex flex-wrap items-center justify-between space-x-4 text-base">
-          <div>taoUSD Staked</div>
-          <div className="flex space-x-4">
-            <div>
-              <FloatToPrettyNumber>
-                {data.stabilityPoolOverview?.totalTusdStakedHuman}
-              </FloatToPrettyNumber>
-            </div>
-            <div>
-              <TokenIcon symbol="taoUSD" />
-            </div>
-          </div>
-        </div>
-        <div className="mt-4 flex flex-wrap items-center justify-between space-x-4 text-base">
-          <div>Total TBANK Rewards</div>
-          <div className="flex space-x-4">
-            <div>
-              <FloatToPrettyNumber>
-                {data.stabilityPoolOverview?.totalTBANKRewardsHuman}
-              </FloatToPrettyNumber>
-            </div>
-            <div>
-              <TokenIcon symbol="TBANK" />
-            </div>
-          </div>
-        </div>
-        <GradientSeparator className="mt-4" />
-        <div className="mt-4 flex flex-wrap items-center justify-between space-x-4 text-base font-semibold">
-          Position
-        </div>
-        <div className="mt-4 flex flex-wrap items-center justify-between text-base md:space-x-4">
-          <div className="flex space-x-2">
-            <div className="text-muted-foreground">Staked taoUSD:</div>
-            <div>
-              <FloatToPrettyNumber>
-                {formatEther(stake ?? BigInt(0))}
-              </FloatToPrettyNumber>
-            </div>
-            <div>
-              <TokenIcon symbol="taoUSD" />
-            </div>
-          </div>
-          <div className="flex space-x-2">
-            <div className="text-muted-foreground">Rewards:</div>
-            <div>
-              <FloatToPrettyNumber>
-                {formatEther(rewards ?? BigInt(0))}
-              </FloatToPrettyNumber>
-            </div>
-            <div>
-              <TokenIcon symbol="TBANK" />
-            </div>
-          </div>
-          <div className="flex space-x-4 text-sm">
-            <StyledButton
-              isLoading={isPending === true}
-              className="flex flex-1"
-              disabled={txHash !== undefined || rewards === BigInt(0)}
-              onClick={() => {
-                if (stabilityPoolAbi.abi && stabilityPoolAbi.address) {
-                  writeContract({
-                    abi: stabilityPoolAbi.abi,
-                    address: stabilityPoolAbi.address,
-                    chainId: chainId,
-                    functionName: "redeemReward",
-                  })
-                }
-              }}
-            >
-              <div className="flex items-center space-x-2">
-                <div>
-                  <TokenIcon symbol="TBANK" invert={true} />
-                </div>
-                <div>Harvest</div>
+      <div className="flex w-[20rem] flex-col items-center justify-start gap-4 pt-4 text-base md:w-1/2 md:pt-0">
+        <StatisticsCard className="w-full">
+          <div className="flex w-full flex-row items-center justify-between py-1">
+            <div className="flex flex-col items-start">
+              <div className="text-xl text-[#BAF7E9]">Statistics</div>
+              <div className="text-pretty text-xs text-[#BAF7E9]">
+                Track your stats in easiest way
               </div>
-            </StyledButton>
+            </div>
 
-            {txHash && (
-              <TransactionDialog
-                open={true}
-                hash={txHash}
-                onOpenChange={() => {
-                  setTxHash(undefined)
-                }}
-              />
-            )}
+            <div className="flex flex-col items-start justify-between text-[#BAF7E9]">
+              <div className="opcaity-60 text-sm">Est. APR</div>
+              <div>{data.stabilityPoolOverview?.APR}%</div>
+            </div>
           </div>
-        </div>
-      </StatisticsCard>
+        </StatisticsCard>
+        <StatisticsCard title="" className="w-full">
+          <div className="mt-4 flex flex-wrap items-center justify-between space-x-4 text-base text-[#BAF7E9]">
+            <div>taoUSD Staked</div>
+            <div className="flex space-x-4">
+              <div>
+                <FloatToPrettyNumber>
+                  {data.stabilityPoolOverview?.totalTusdStakedHuman}
+                </FloatToPrettyNumber>
+              </div>
+              <div>
+                <TokenIcon symbol="taoUSD" />
+              </div>
+            </div>
+          </div>
+          <GradientSeparator className="mt-4" />
+          <div className="mt-4 flex flex-wrap items-center justify-between space-x-4 text-base text-[#BAF7E9]">
+            <div>Total TBANK Rewards</div>
+            <div className="flex space-x-4">
+              <div>
+                <FloatToPrettyNumber>
+                  {data.stabilityPoolOverview?.totalTBANKRewardsHuman}
+                </FloatToPrettyNumber>
+              </div>
+              <div>
+                <TokenIcon symbol="TBANK" />
+              </div>
+            </div>
+          </div>
+          <GradientSeparator className="mt-4" />
+          <div className="mt-4 flex flex-wrap items-center justify-between space-x-4 text-base font-semibold text-[#BAF7E9]">
+            Position
+          </div>
+          <div className="mt-4 flex flex-wrap items-center justify-between pb-2 text-base text-[#BAF7E9] md:space-x-4">
+            <div className="flex space-x-2">
+              <div className="text-muted-foreground">Staked taoUSD:</div>
+              <div>
+                <FloatToPrettyNumber>
+                  {formatEther(stake ?? BigInt(0))}
+                </FloatToPrettyNumber>
+              </div>
+              <div>
+                <TokenIcon symbol="taoUSD" />
+              </div>
+            </div>
+            <div className="flex space-x-2">
+              <div className="text-muted-foreground">Rewards:</div>
+              <div>
+                <FloatToPrettyNumber>
+                  {formatEther(rewards ?? BigInt(0))}
+                </FloatToPrettyNumber>
+              </div>
+              <div>
+                <TokenIcon symbol="TBANK" />
+              </div>
+            </div>
+            <div className="flex space-x-4 text-sm">
+              <StyledButton
+                isLoading={isPending === true}
+                className="flex flex-1 font-semibold"
+                disabled={txHash !== undefined || rewards === BigInt(0)}
+                onClick={() => {
+                  if (stabilityPoolAbi.abi && stabilityPoolAbi.address) {
+                    writeContract({
+                      abi: stabilityPoolAbi.abi,
+                      address: stabilityPoolAbi.address,
+                      chainId: chainId,
+                      functionName: "redeemReward",
+                    })
+                  }
+                }}
+              >
+                <div className="flex items-center space-x-2">
+                  <div>
+                    <TokenIcon symbol="TBANK" invert={true} />
+                  </div>
+                  <div>Harvest</div>
+                </div>
+              </StyledButton>
+
+              {txHash && (
+                <TransactionDialog
+                  open={true}
+                  hash={txHash}
+                  onOpenChange={() => {
+                    setTxHash(undefined)
+                  }}
+                />
+              )}
+            </div>
+          </div>
+        </StatisticsCard>
+      </div>
     </div>
   )
 }
