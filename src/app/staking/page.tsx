@@ -36,10 +36,9 @@ import StabilityPool from "@/components/interactions/stability-pool"
 export default function StakingPage() {
   return (
     <NextIntlClientProvider locale="en">
-      <PageTopNav>Staking</PageTopNav>
-      <div className="container items-center p-10 text-center text-sm">
+      <div className="container items-center pb-10 pt-6 text-center text-sm">
         <Tabs defaultValue="stability_pool">
-          <TabsList className="space-x-4 bg-transparent">
+          {/* <TabsList className="space-x-4 bg-transparent">
             <TabsTrigger
               value="stability_pool"
               className="rounded-full font-bold data-[state=active]:bg-taolime data-[state=active]:text-deepblue"
@@ -60,7 +59,7 @@ export default function StakingPage() {
                 <div className="sm:hidden">Stake TBANK</div>
               </div>
             </TabsTrigger>
-          </TabsList>
+          </TabsList> */}
           <div className="mt-4 text-sm transition-all duration-200 ease-in-out">
             <TabsContent value="stability_pool" className="text-left">
               <StabilityPool />

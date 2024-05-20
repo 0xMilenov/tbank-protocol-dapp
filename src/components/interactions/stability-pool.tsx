@@ -31,10 +31,8 @@ export default function StabilityPool() {
   }, [hash])
 
   return (
-    <div className="flex flex-wrap-reverse items-end justify-between md:space-x-2 lg:space-x-4">
-      <StatisticsCard title="Stake / Unstake" className="mt-4 sm:mt-0">
-        <StabilityPoolStake className="mt-0 text-sm" />
-      </StatisticsCard>
+    <div className="flex items-end justify-between md:space-x-2 lg:space-x-4">
+      <StabilityPoolStake />
       <StatisticsCard title="Statistics">
         <div className="flex flex-wrap items-center justify-between space-x-4">
           <div className="font-semibold">Est. APR</div>
