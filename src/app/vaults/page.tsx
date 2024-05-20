@@ -279,7 +279,7 @@ export default function Vaults() {
               const shortOwner = shortAddress(vaultItem.vaultOwner)
 
               const title = (
-                <div className="flex w-[80vw] flex-row items-center justify-between py-3 md:w-[37vw]">
+                <div className="flex w-full flex-row items-center justify-between py-3">
                   <div className="flex flex-wrap items-center justify-between space-x-4">
                     <div className="rounded-full border-[1px] border-[#3FEAC1] border-opacity-20 p-3">
                       <Vault />

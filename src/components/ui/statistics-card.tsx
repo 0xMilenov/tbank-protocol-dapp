@@ -25,7 +25,7 @@ export default function StatisticsCard({
         {title && (
           <div className="px-3 pt-5 text-[#BAF7E9]">
             <div className="flex flex-col items-start justify-center">
-              <div className="flex-1 md:text-lg lg:text-xl">{title}</div>
+              <div className="w-full flex-1 md:text-lg lg:text-xl">{title}</div>
               <p className="text-sm opacity-50">{description}</p>
             </div>
           </div>
