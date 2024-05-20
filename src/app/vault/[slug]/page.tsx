@@ -67,7 +67,7 @@ export default function Vault({ params }: { params: { slug: string } }) {
 
   return (
     <NextIntlClientProvider locale="en">
-      <PageTopNav>
+      {/* <PageTopNav>
         <div className="flex items-center space-x-2">
           <User size={16} />
           {vaults && (
@@ -87,7 +87,7 @@ export default function Vault({ params }: { params: { slug: string } }) {
             </ChangeVaultName>
           )}
         </div>
-      </PageTopNav>
+      </PageTopNav> */}
       <div className="container items-center p-10 text-sm">
         {vault && (
           <>
