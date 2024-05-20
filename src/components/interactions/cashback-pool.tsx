@@ -39,9 +39,9 @@ export default function CashbackPool({
 
   return (
     <div className="flex flex-wrap-reverse items-end justify-between md:space-x-2 lg:space-x-4">
-      <div className="absolute top-[6rem] z-50 flex w-full flex-col items-center justify-center gap-6 py-1 text-center">
+      <div className="absolute left-0 top-[6rem]  z-50 flex w-full flex-col items-center justify-center gap-6 py-1 text-center">
         <div
-          className="flex translate-x-[-12%] items-center justify-center
+          className="flex items-center justify-center
 					rounded-xl border-[0.5px] border-[#3FEAC1] border-opacity-20 bg-opacity-20 px-2 backdrop-blur-sm"
         >
           <button
