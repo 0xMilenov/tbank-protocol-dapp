@@ -159,6 +159,16 @@ button[data-state="active"] img {
   border: none;
 }
 
+.glow-circle-green {
+  background: radial-gradient(circle at center, #22c54d 2px, transparent 22px);
+  /* background-color: #3feac1; */
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: cover;
+  background-size: 90%;
+  border: none;
+}
+
 .click-through {
   pointer-events: none;
 }
