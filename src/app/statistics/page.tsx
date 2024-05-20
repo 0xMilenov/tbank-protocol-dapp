@@ -49,43 +49,61 @@ export default function Statistics() {
         {statistics && (
           <>
             <div className="grid auto-rows-max grid-cols-2 gap-4 lg:grid-cols-4	">
-              <StatisticsCard title="Circulating taoUSD">
+              <StatisticsCard
+                title="Circulating taoUSD"
+                className="text-[#BAF7E9]"
+              >
                 <FloatToCurrency>
                   {formatEther(totalSupply.data ?? BigInt(0))}
                 </FloatToCurrency>
               </StatisticsCard>
-              <StatisticsCard title="TVL">
+              <StatisticsCard title="TVL" className="text-[#BAF7E9]">
                 <FloatToCurrency>{statistics.tvl}</FloatToCurrency>
               </StatisticsCard>
-              <StatisticsCard title="Staked taoUSD">
+              <StatisticsCard title="Staked taoUSD" className="text-[#BAF7E9]">
                 <FloatToCurrency>
                   {statistics.tusdInStabilityPool}
                 </FloatToCurrency>
               </StatisticsCard>
-              <StatisticsCard title="Total Protocol Fees">
+              <StatisticsCard
+                title="Total Protocol Fees"
+                className="text-[#BAF7E9]"
+              >
                 <FloatToCurrency>
                   {statistics.totalProtocolFees}
                 </FloatToCurrency>
               </StatisticsCard>
-              <StatisticsCard title="Vaults Created">
+              <StatisticsCard title="Vaults Created" className="text-[#BAF7E9]">
                 {statistics.totalVaultsCreated}
               </StatisticsCard>
-              <StatisticsCard title="Avg Collateral Per Vault">
+              <StatisticsCard
+                title="Avg Collateral Per Vault"
+                className="text-[#BAF7E9]"
+              >
                 <FloatToCurrency>
                   {statistics.avgCollateralPerVault}
                 </FloatToCurrency>
               </StatisticsCard>
-              <StatisticsCard title="Avg Debt Per Vault">
+              <StatisticsCard
+                title="Avg Debt Per Vault"
+                className="text-[#BAF7E9]"
+              >
                 <FloatToCurrency>{statistics.avgDebtPerVault}</FloatToCurrency>
               </StatisticsCard>
-              <StatisticsCard title="Backing per taoUSD">
+              <StatisticsCard
+                title="Backing per taoUSD"
+                className="text-[#BAF7E9]"
+              >
                 <FloatToCurrency>
                   {statistics.collateralBackingPerTusd}
                 </FloatToCurrency>
               </StatisticsCard>
             </div>
             <div className="mt-4">
-              <StatisticsCard title="Collaterals Statistics">
+              <StatisticsCard
+                title="Collaterals Statistics"
+                className="text-[#BAF7E9]"
+              >
                 <CollateralStatistics
                   collateralData={statistics.collateralData}
                 ></CollateralStatistics>
