@@ -185,7 +185,7 @@ export default function StabilityPoolStake({
             }}
           />
           <div className="">
-            {maxWithdraw !== undefined && (
+            {balance !== undefined && (
               <div
                 className="flex cursor-pointer items-center px-4 text-base transition-all duration-200 ease-in  hover:opacity-50"
                 onClick={() => {
