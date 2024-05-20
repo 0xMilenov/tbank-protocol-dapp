@@ -34,10 +34,12 @@ import CashbackPool from "@/components/interactions/cashback-pool"
 import StabilityPool from "@/components/interactions/stability-pool"
 
 export default function StakingPage() {
+  const [tab, setTab] = useState("cashbacks")
+
   return (
     <NextIntlClientProvider locale="en">
       <div className="container items-center pb-10 pt-6 text-center text-sm">
-        <Tabs defaultValue="stability_pool">
+        <Tabs value={tab}>
           {/* <TabsList className="space-x-4 bg-transparent">
             <TabsTrigger
               value="stability_pool"

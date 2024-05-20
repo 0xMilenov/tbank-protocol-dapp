@@ -35,9 +35,7 @@ export default function CashbackPool() {
 
   return (
     <div className="flex flex-wrap-reverse items-end justify-between md:space-x-2 lg:space-x-4">
-      <StatisticsCard title="Stake / Unstake" className="mt-4 sm:mt-0">
-        <CashbackPoolStake className="mt-0 text-sm" />
-      </StatisticsCard>
+      <CashbackPoolStake className="mt-0 text-sm" />
       <StatisticsCard title="Statistics">
         <div className="flex flex-wrap items-center justify-between space-x-4">
           <div className="font-semibold">Est. APR</div>
