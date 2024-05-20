@@ -21,7 +21,11 @@ import TokenIcon from "../ui/token-icon"
 import CashbackPoolStake from "./cashback-pool-stake"
 import StabilityPoolStake from "./stability-pool-stake"
 
-export default function CashbackPool() {
+export default function CashbackPool({
+  setTab,
+}: {
+  setTab: (tab: string) => void
+}) {
   const tbankStakingAbi = useAbi("TBANKStaking")
 
   const { data: hash, writeContract, isPending } = useWriteContract()
@@ -35,6 +39,25 @@ export default function CashbackPool() {
 
   return (
     <div className="flex flex-wrap-reverse items-end justify-between md:space-x-2 lg:space-x-4">
+      <div className="absolute top-[6rem] z-50 flex w-full flex-col items-center justify-center gap-6 py-1 text-center">
+        <div
+          className="flex translate-x-[-12%] items-center justify-center
+					rounded-xl border-[0.5px] border-[#3FEAC1] border-opacity-20 bg-opacity-20 px-2 backdrop-blur-sm"
+        >
+          <button
+            className="z-50 rounded-lg p-2 text-[#BAF7E9] opacity-80"
+            onClick={() => setTab("stability_pool")}
+          >
+            Stake taoUSD
+          </button>
+          <button
+            className="z-50 rounded-lg p-2 text-[#BAF7E9] opacity-80"
+            onClick={() => setTab("cashbacks")}
+          >
+            Stake TBANK
+          </button>
+        </div>
+      </div>
       <CashbackPoolStake className="mt-0 text-sm" />
       <StatisticsCard title="Statistics">
         <div className="flex flex-wrap items-center justify-between space-x-4">
