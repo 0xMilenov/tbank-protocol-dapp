@@ -7,7 +7,7 @@
 import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import TbankLogo from "@/assets/logo.png"
+import TbankLogo from "@/assets/logo.svg"
 import { Menu } from "lucide-react"
 import { erc20Abi } from "viem"
 import { useAccount, useReadContract } from "wagmi"
@@ -35,13 +35,14 @@ export function HeaderNav() {
   })
 
   return (
-    <div className="header-wrappeer bg-gradient-to-r from-taolime to-transparent pb-px shadow-2xl">
-      <header className="w-full border-b bg-deepblue py-4">
+    <div className="header-wrappeer bg-transparent pb-px pt-1 shadow-2xl">
+      <div className="absolute top-[5rem] h-[1px] w-full bg-[#3FEAC1] opacity-20"></div>
+      <header className="w-full bg-transparent py-4">
         <div className="container flex items-center justify-evenly px-4">
           <div className="mr-5 flex-none items-center md:hidden">
             <div className="flex items-center">
               <a
-                className="block cursor-pointer"
+                className="z-40 block cursor-pointer"
                 onClick={(e) => {
                   e.preventDefault()
                   setIsOpen(!isOpen)
@@ -58,11 +59,25 @@ export function HeaderNav() {
             </Link>
           </div>
           <div className="hidden grow items-center justify-center md:flex">
-            <div className="flex lg:absolute lg:left-[50%] lg:translate-x-[-50%]">
+            <div
+              className="flex rounded-xl border-[0.5px] border-[#3FEAC1]
+						border-opacity-20 bg-opacity-20 px-2 backdrop-blur-sm lg:absolute lg:left-[50%] lg:translate-x-[-50%]"
+            >
               <SidebarDesktop />
             </div>
           </div>
-          <div className="flex items-center space-x-4" key={balance.toString()}>
+          <div
+            className="flex items-center space-x-4 text-black"
+            key={balance.toString()}
+          >
+            {!address && (
+              <p
+                className="click-through absolute z-30 translate-x-[1.8rem] text-sm font-semibold 
+						tracking-[-0.038rem] min-[500px]:translate-x-[2.04rem] min-[500px]:text-base min-[500px]:tracking-[-0.038rem]"
+              >
+                Connect Wallet
+              </p>
+            )}
             <w3m-button />
           </div>
         </div>

@@ -93,7 +93,7 @@ export default function VaultCollateral({ vault }: { vault: VaultInfo }) {
   }
 
   return (
-    <div>
+    <div className="py-3">
       <ScrollableCollaterals
         collaterals={collaterals}
         placeholder="Select a collateral"
@@ -123,7 +123,7 @@ export default function VaultCollateral({ vault }: { vault: VaultInfo }) {
           name="collateralAdd"
           min="0"
           placeholder="Enter the amount"
-          className="w-full"
+          className="w-full border-[0.5px] border-[#BAF7E9] border-opacity-20 bg-[#BAF7E9] bg-opacity-10"
           disabled={collateral === undefined || addDisabled}
           ref={collateralAddRef}
           onChange={(event) => {
@@ -177,7 +177,7 @@ export default function VaultCollateral({ vault }: { vault: VaultInfo }) {
             name="collateralRemove"
             min="0"
             placeholder="Enter the amount"
-            className="w-full"
+            className="w-full border-[0.5px] border-[#BAF7E9] border-opacity-20 bg-[#BAF7E9] bg-opacity-10"
             disabled={collateral === undefined || removeDisabled}
             ref={collateralRemoveRef}
             onChange={(event) => {
@@ -222,7 +222,7 @@ export default function VaultCollateral({ vault }: { vault: VaultInfo }) {
           <StyledButton
             icon={<SendHorizonal />}
             isLoading={isPending === true}
-            className="flex flex-1"
+            className="my-2 flex flex-1 text-lg font-semibold"
             disabled={txHash !== undefined}
             onClick={() => {
               if (vaultFactoryAbi.abi && vaultFactoryAbi.address && decimals) {

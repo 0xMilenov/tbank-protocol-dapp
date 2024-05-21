@@ -34,17 +34,18 @@ import CashbackPool from "@/components/interactions/cashback-pool"
 import StabilityPool from "@/components/interactions/stability-pool"
 
 export default function StakingPage() {
+  const [tab, setTab] = useState("stability_pool")
+
   return (
     <NextIntlClientProvider locale="en">
-      <PageTopNav>Staking</PageTopNav>
-      <div className="container items-center p-10 text-center text-sm">
-        <Tabs defaultValue="stability_pool">
-          <TabsList className="space-x-4 bg-transparent">
+      <div className="container items-center pb-10 pt-16 text-center text-sm">
+        <Tabs value={tab}>
+          {/* <TabsList className="space-x-4 bg-transparent">
             <TabsTrigger
               value="stability_pool"
               className="rounded-full font-bold data-[state=active]:bg-taolime data-[state=active]:text-deepblue"
             >
-              <div className="flex items-center space-x-2">
+              <div className="flex items-center space-x-2 hover:cursor-pointer">
                 <Image src={taousdIcon} alt="" />
                 <div className="hidden sm:flex">Stake taoUSD</div>
                 <div className="sm:hidden">Stake taoUSD</div>
@@ -54,19 +55,19 @@ export default function StakingPage() {
               value="cashbacks"
               className="rounded-full font-bold data-[state=active]:bg-taolime data-[state=active]:text-deepblue"
             >
-              <div className="flex items-center space-x-2">
+              <div className="flex items-center space-x-2 hover:cursor-pointer">
                 <Image src={taobankIcon} alt="" />
                 <div className="hidden sm:flex">Stake TBANK</div>
                 <div className="sm:hidden">Stake TBANK</div>
               </div>
             </TabsTrigger>
-          </TabsList>
+          </TabsList> */}
           <div className="mt-4 text-sm transition-all duration-200 ease-in-out">
             <TabsContent value="stability_pool" className="text-left">
-              <StabilityPool />
+              <StabilityPool setTab={setTab} />
             </TabsContent>
             <TabsContent value="cashbacks" className="text-left">
-              <CashbackPool />
+              <CashbackPool setTab={setTab} />
             </TabsContent>
           </div>
         </Tabs>

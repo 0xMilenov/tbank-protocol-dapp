@@ -1,0 +1,25 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_b_410_125)">
+<rect width="40" height="40" rx="20" fill="#E2FFF8" fill-opacity="0.01"/>
+<rect width="40" height="40" rx="20" fill="url(#paint0_radial_410_125)"/>
+<rect x="0.555556" y="0.555556" width="38.8889" height="38.8889" rx="19.4444" stroke="#3FEAC1" stroke-opacity="0.1" stroke-width="1.11111"/>
+</g>
+<g clip-path="url(#clip0_410_125)">
+<path d="M21.9008 31V21.958C24.0601 22.189 25.5253 23.179 25.5253 23.179L26.9023 21.628C24.644 20.022 21.2949 19.956 21.2949 19.956L20.7441 13.884C21.1076 13.642 21.35 13.235 21.35 12.762C21.35 12.025 20.7441 11.42 20.006 11.42C19.2679 11.42 18.662 12.025 18.662 12.762C18.662 13.235 18.9043 13.653 19.2679 13.884L18.7171 19.956C18.7171 19.956 15.368 20.011 13.1096 21.628L14.4867 23.179C14.4867 23.179 15.9519 22.189 18.1112 21.958V31C9.67249 24.752 8.97845 15.677 9.00049 12.663C9.00049 12.036 9.37505 11.464 9.94791 11.211C11.6334 10.463 15.4782 9 19.995 9C24.5118 9 28.3565 10.463 30.042 11.211C30.6149 11.464 30.9895 12.036 30.9895 12.663C31.0115 15.677 30.3175 24.752 21.9008 31Z" fill="#AFF6E5"/>
+</g>
+<defs>
+<filter id="filter0_b_410_125" x="-166.667" y="-166.667" width="373.333" height="373.333" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feGaussianBlur in="BackgroundImageFix" stdDeviation="83.3333"/>
+<feComposite in2="SourceAlpha" operator="in" result="effect1_backgroundBlur_410_125"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_backgroundBlur_410_125" result="shape"/>
+</filter>
+<radialGradient id="paint0_radial_410_125" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(20 20) rotate(45) scale(28.2843)">
+<stop offset="0.496666" stop-color="#3FEAC1" stop-opacity="0"/>
+<stop offset="1" stop-color="#3FEAC1" stop-opacity="0.03"/>
+</radialGradient>
+<clipPath id="clip0_410_125">
+<rect width="22" height="22" fill="white" transform="translate(9 9)"/>
+</clipPath>
+</defs>
+</svg>

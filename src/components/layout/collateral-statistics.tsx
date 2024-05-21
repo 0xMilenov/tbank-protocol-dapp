@@ -41,31 +41,43 @@ export default function CollateralStatistics({
   })
 
   return (
-    <div className="flex flex-col space-y-4 text-sm">
+    <div className="flex flex-col space-y-4 pb-2 text-sm">
       <div className="w-full">
-        <div className="mt-6 hidden max-h-[300px] grid-cols-8 items-center gap-4 overflow-y-auto text-pretty text-xs md:grid">
-          <div className="font-semibold">Collateral</div>
-          <div className="font-semibold">
+        <div className="z-20 mt-3 hidden max-h-[300px] grid-cols-8 items-center gap-4 overflow-y-auto text-pretty text-xs md:grid">
+          <div className="absolute z-10 h-[2.5rem] w-[97%] translate-x-[-0.9rem] translate-y-[-4.2rem] bg-[#BAF7E9] opacity-5" />
+
+          <div className="z-30 font-semibold opacity-60">Collateral</div>
+          <div className="z-30 font-semibold opacity-60">
             Deposited Tokens
             <br />
-            <span className="text-muted-foreground">(n. of tokens)</span>
+            <span className="z-30 text-muted-foreground opacity-60">
+              (n. of tokens)
+            </span>
           </div>
-          <div className="font-semibold">
+          <div className="z-30 font-semibold opacity-60">
             Deposited Tokens
             <br />
-            <span className="text-muted-foreground">($ value)</span>
+            <span className="z-30 text-muted-foreground opacity-60">
+              ($ value)
+            </span>
           </div>
-          <div className="font-semibold">Collateralization Ratio</div>
-          <div className="font-semibold">Liquidation Ratio</div>
-          <div className="font-semibold">
+          <div className="z-30 font-semibold opacity-60">
+            Collateralization Ratio
+          </div>
+          <div className="z-30 font-semibold opacity-60">Liquidation Ratio</div>
+          <div className="z-30 font-semibold opacity-60">
             Borrowing Capacity
             <br />
-            <span className="text-muted-foreground">(tokens)</span>
+            <span className="z-30 text-muted-foreground opacity-60">
+              (tokens)
+            </span>
           </div>
-          <div className="font-semibold">
-            <span className="text-muted-foreground">(used)</span>
+          <div className="z-30 font-semibold opacity-60">
+            <span className="z-30 text-muted-foreground opacity-60">
+              (used)
+            </span>
           </div>
-          <div className="font-semibold">Borrowing Fee</div>
+          <div className="z-30 font-semibold opacity-60">Borrowing Fee</div>
 
           {filteredCollateralData.map((collateral, index) => (
             <Fragment key={index}>

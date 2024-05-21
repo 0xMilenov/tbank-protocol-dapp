@@ -3,6 +3,7 @@ type StatisticsCardProps = {
   children?: React.ReactNode
   title?: string | React.ReactNode
   className?: string
+  description?: string
 }
 
 export default function StatisticsCard({
@@ -10,17 +11,22 @@ export default function StatisticsCard({
   children,
   title,
   className = "",
+  description = "Track your stats in easiest way",
 }: StatisticsCardProps) {
   return (
     <div
-      className={`h-full grow ${className} rounded-lg bg-gradient-to-tr from-taolime to-transparent p-px`}
+      className={`h-full grow ${className} rounded-lg p-px`}
       onClick={onClick}
     >
-      <div className="flex h-full flex-col justify-between rounded-lg bg-deepblue shadow-2xl">
+      <div
+        className="gradient-bg flex h-full w-full flex-col justify-between
+				rounded-lg border-[0.5px] border-[#3FEAC1] border-opacity-20 px-4"
+      >
         {title && (
-          <div className="p-3 font-semibold text-taolime">
-            <div className="flex items-center justify-center text-pretty">
-              <div className="md:text-md flex-1 lg:text-lg">{title}</div>
+          <div className="px-3 pt-5 text-[#BAF7E9]">
+            <div className="flex flex-col items-start justify-center">
+              <div className="w-full flex-1 md:text-lg lg:text-xl">{title}</div>
+              <p className="text-sm opacity-50">{description}</p>
             </div>
           </div>
         )}

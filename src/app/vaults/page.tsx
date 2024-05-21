@@ -3,10 +3,12 @@
 import React, { useEffect } from "react"
 import Image from "next/image"
 import Link from "next/link"
+import StopWatch from "@/assets/icons/stopwatch-green.svg"
 import { motion } from "framer-motion"
 import {
   ChevronRight,
   CircleFadingPlusIcon,
+  ExternalLink,
   PlusSquare,
   Search,
   User,
@@ -23,6 +25,7 @@ import useVaultsList, { VaultList } from "@/hooks/use-vaults-list"
 import { Checkbox } from "@/components/ui/checkbox"
 import { ComboBox } from "@/components/ui/combo-box"
 import FloatToCurrency from "@/components/ui/floatToCurrency"
+import GradientSeparator from "@/components/ui/gradient-separator"
 import HealthFactor from "@/components/ui/health-factor"
 import ProgressBar from "@/components/ui/progress-bar"
 import ScrollableCollaterals from "@/components/ui/scrollable-collaterals"
@@ -276,8 +279,20 @@ export default function Vaults() {
               const shortOwner = shortAddress(vaultItem.vaultOwner)
 
               const title = (
-                <div className="flex flex-wrap items-center justify-between space-x-4">
-                  <Link
+                <div className="flex w-full flex-row items-center justify-between py-3">
+                  <div className="flex flex-wrap items-center justify-between space-x-4">
+                    <div className="rounded-full border-[1px] border-[#3FEAC1] border-opacity-20 p-3">
+                      <Vault />
+                    </div>
+                    <div className="flex flex-col items-start">
+                      <div className="opcaity-50 text-base text-[#BAF7E9]">
+                        TVL
+                      </div>
+                      <div className="bg-clip-text text-lg font-semibold text-[#BAF7E9]">
+                        <FloatToCurrency>{vaultItem.tvl}</FloatToCurrency>
+                      </div>
+                    </div>
+                    {/* <Link
                     key={vaultItem.address}
                     href={`/vault/${vaultItem.address}`}
                     className="flex items-center space-x-2 transition-all duration-200 hover:text-lime-500"
@@ -298,7 +313,28 @@ export default function Vaults() {
                       <User />
                     </div>
                     <div className="text-white">{shortOwner}</div>
-                  </Link>
+                  </Link> */}
+                  </div>
+                  <div className="flex flex-col items-center gap-1">
+                    <div className="text-sm text-[#BAF7E9]">Health Factor</div>
+                    <div className="flex flex-row items-center gap-1 rounded-md px-2 text-sm">
+                      <div className="glow-circle-green absolute z-[100] h-16 w-16 translate-x-[-0.9rem] opacity-30" />
+                      <Image
+                        src={StopWatch}
+                        alt="world-shield"
+                        width={34}
+                        height={34}
+                      />
+                      <div className="rounded-lg border-[0.5px] border-[#22C54D] border-opacity-50 bg-[#22C54D] bg-opacity-10 px-2 py-1 text-sm">
+                        <HealthFactor
+                          threshold={parseFloat(
+                            statistics.healthFactor.redemptionLimit
+                          )}
+                          value={parseFloat(vaultItem.healthFactor)}
+                        />
+                      </div>
+                    </div>
+                  </div>
                 </div>
               )
 
@@ -310,37 +346,63 @@ export default function Vaults() {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3, ease: "easeInOut" }}
                 >
-                  <StatisticsCard title={title}>
-                    <div className="flex flex-wrap justify-center text-sm">
-                      <div className="mr-2 flex space-x-4">
-                        <div className="mr-2 text-slate-300">TVL:</div>
-                        <div className="bg-gradient-to-r from-taolime to-lime-600 bg-clip-text font-semibold text-transparent">
-                          <FloatToCurrency>{vaultItem.tvl}</FloatToCurrency>
-                        </div>
-                      </div>
-                      <hr className="from:bg-lime-900 bg-gradient-from-t ml-2 mr-2 h-6 w-[1px] bg-gradient-to-b" />
-                      <div className="mr-2 flex space-x-4">
-                        <div className="text-slate-300">Debt:</div>
-                        <div>
+                  <StatisticsCard title={title} description="">
+                    <div className="flex flex-col justify-center gap-2 text-sm">
+                      <GradientSeparator className="mr-2" />
+                      {/* <hr className="from:bg-lime-900 bg-gradient-from-t ml-2 mr-2 h-6 w-[1px] bg-gradient-to-b" /> */}
+
+                      <div className="mr-2 flex w-full items-center justify-between space-x-4 pb-4 text-[#BAF7E9]">
+                        <div className="text-base opacity-50">Debt</div>
+                        <div className="text-base text-[#BAF7E9]">
                           <FloatToCurrency>
                             {vaultItem.debtHuman}
                           </FloatToCurrency>
                         </div>
                       </div>
-                      <hr className="from:bg-lime-900 bg-gradient-from-t ml-2 mr-2 h-6 w-[1px] bg-gradient-to-b" />
+                      <GradientSeparator className="" />
+                      <div className="mr-2 flex w-full items-center justify-between space-x-4 pb-4 text-[#BAF7E9]">
+                        <div className="text-base opacity-50">Vault CA</div>
 
-                      <div className="basis-full sm:hidden"></div>
-                      <div className="flex space-x-2">
-                        <div className="text-slate-300">Health Factor:</div>
-                        <HealthFactor
-                          threshold={parseFloat(
-                            statistics.healthFactor.redemptionLimit
-                          )}
-                          value={parseFloat(vaultItem.healthFactor)}
-                        />
+                        <Link
+                          key={vaultItem.address}
+                          href={`/vault/${vaultItem.address}`}
+                          className="flex items-center space-x-2 text-base transition-all duration-200 hover:text-[#A3F5E1]"
+                        >
+                          <div>{shortTitle}</div>
+                        </Link>
                       </div>
+                      <GradientSeparator className="" />
+                      <div className="mr-2 flex w-full items-center justify-between space-x-4 pb-4 text-[#BAF7E9]">
+                        <div className="flex flex-row gap-2 text-base">
+                          <div className="opacity-50"> Owner: </div>
+                          <Link
+                            key={vaultItem.vaultOwner}
+                            href={`https://debank.com/profile/${vaultItem.vaultOwner}`}
+                            className="flex items-center space-x-2 transition-all duration-200 hover:text-[#A3F5E1]"
+                          >
+                            <div className="">{shortOwner}</div>
+                          </Link>
+                        </div>
+
+                        <div>
+                          <div className="flex flex-row-reverse">
+                            <div className="flex-1 text-sm">
+                              <StyledButton
+                                className="w-[7rem]"
+                                link={`/vault/${vaultItem.address}`}
+                              >
+                                <div className="flex items-center space-x-1 font-semibold">
+                                  <ExternalLink />
+                                  <div>View</div>
+                                </div>
+                              </StyledButton>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="basis-full sm:hidden"></div>
                     </div>
-                    <div className="mt-2 flex items-center justify-center gap-4">
+                    {/* <div className="mt-2 flex items-center justify-center gap-4">
                       {collaterals &&
                         vaultItem.collaterals &&
                         vaultItem.collaterals.map(
@@ -363,22 +425,7 @@ export default function Vaults() {
                             )
                           }
                         )}
-                    </div>
-                    <div>
-                      <div className="flex flex-row-reverse">
-                        <div className="flex-1 text-sm">
-                          <StyledButton
-                            className="mt-4 w-full"
-                            link={`/vault/${vaultItem.address}`}
-                          >
-                            <div className="flex items-center space-x-1">
-                              <div>View</div>
-                              <ChevronRight width={16} height={16} />
-                            </div>
-                          </StyledButton>
-                        </div>
-                      </div>
-                    </div>
+                    </div> */}
                   </StatisticsCard>
                 </motion.div>
               )

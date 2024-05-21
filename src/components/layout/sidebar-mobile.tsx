@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import TbankLogo from "@/assets/logo.png"
+import TbankLogo from "@/assets/logo.svg"
 import {
   Activity,
   BarChartBig,
@@ -30,9 +30,9 @@ export default function SidebarMobile({
   const openWidth = "w-full h-full opacity-100 z-30"
   return (
     <div
-      className={`fixed left-0 top-0 ${open ? openWidth : closedWidth} transition-all duration-200`}
+      className={`fixed left-0 top-0 ${open ? openWidth : closedWidth} z-50 transition-all duration-200`}
     >
-      <div className="h-screen border-r bg-deepblue  pt-4 transition-all duration-200 ease-out md:block md:w-64 lg:w-96">
+      <div className="h-screen border-r bg-deepblue pt-8 transition-all duration-200 ease-out md:block md:w-64 lg:w-96">
         <div className="container flex items-center justify-between px-4">
           <div className="flex flex-1 items-center space-x-4">
             <Link className="flex items-center space-x-2 font-bold" href="/">

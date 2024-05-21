@@ -67,7 +67,7 @@ export default function Vault({ params }: { params: { slug: string } }) {
 
   return (
     <NextIntlClientProvider locale="en">
-      <PageTopNav>
+      {/* <PageTopNav>
         <div className="flex items-center space-x-2">
           <User size={16} />
           {vaults && (
@@ -87,8 +87,8 @@ export default function Vault({ params }: { params: { slug: string } }) {
             </ChangeVaultName>
           )}
         </div>
-      </PageTopNav>
-      <div className="container items-center p-10 text-sm">
+      </PageTopNav> */}
+      <div className="container items-center p-10 text-sm text-taolime">
         {vault && (
           <>
             <div className="grid auto-rows-max grid-cols-2 gap-4 lg:grid-cols-4	">
@@ -172,9 +172,7 @@ export default function Vault({ params }: { params: { slug: string } }) {
               </StatisticsCard>
             </div>
             <div className="mt-4">
-              <StatisticsCard title="">
-                <VaultActionsTab vault={vault} />
-              </StatisticsCard>
+              <VaultActionsTab vault={vault} />
             </div>
           </>
         )}

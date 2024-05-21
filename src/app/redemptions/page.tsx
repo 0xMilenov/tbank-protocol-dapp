@@ -54,7 +54,6 @@ export default function Yields() {
 
   return (
     <NextIntlClientProvider locale="en">
-      <PageTopNav>Redeemable Vaults</PageTopNav>
       <div className="container items-center p-10 text-center text-sm">
         <div className="hidden lg:inline-flex">
           {!isLoading && redeemableVaults && redeemableVaults.length === 0 && (
