@@ -70,14 +70,14 @@ export function HeaderNav() {
             className="flex items-center space-x-4 text-black"
             key={balance.toString()}
           >
-            {!address && (
+            {/* {!address && (
               <p
                 className="click-through absolute z-30 translate-x-[1.8rem] text-sm font-semibold 
 						tracking-[-0.038rem] min-[500px]:translate-x-[2.04rem] min-[500px]:text-base min-[500px]:tracking-[-0.038rem]"
               >
                 Connect Wallet
               </p>
-            )}
+            )} */}
             <w3m-button />
           </div>
         </div>
