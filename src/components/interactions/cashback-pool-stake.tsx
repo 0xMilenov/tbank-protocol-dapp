@@ -121,7 +121,7 @@ export default function CashbackPoolStake({
   }, [currentStake, txHash])
 
   return (
-    <div className="flex w-[20rem] flex-col items-center gap-4 md:w-[50%]">
+    <div className="flex w-[20rem] flex-col items-center gap-4 md:w-full">
       <StatisticsCard title="" className="mt-4 w-full sm:mt-0">
         <Image
           src={RamsesNew}
