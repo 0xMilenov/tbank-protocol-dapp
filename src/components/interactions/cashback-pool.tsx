@@ -39,10 +39,10 @@ export default function CashbackPool({
 
   return (
     <div className="flex w-full flex-row items-start justify-center md:space-x-2 lg:space-x-4">
-      <div className="absolute left-0 top-[6rem]  z-50 flex w-full flex-col items-center justify-center gap-6 py-1 text-center">
+      <div className="absolute left-0 top-[5.75rem]  z-50 flex w-full flex-col items-center justify-center gap-6 py-1 text-center">
         <div
           className="flex items-center justify-center
-					rounded-xl border-[0.5px] border-[#3FEAC1] border-opacity-20 bg-opacity-20 px-2 backdrop-blur-sm"
+					rounded-xl border-[0.5px] border-[#3FEAC1] border-opacity-20 bg-opacity-20 px-2 py-[4px] backdrop-blur-sm"
         >
           <button
             className="z-50 rounded-lg p-2 text-[#BAF7E9] opacity-80"
@@ -51,7 +51,7 @@ export default function CashbackPool({
             Stake taoUSD
           </button>
           <button
-            className="z-50 rounded-lg p-2 text-[#BAF7E9] opacity-80"
+            className="z-50 rounded-lg bg-white bg-opacity-[10%] px-2 py-[5px] text-[#BAF7E9] opacity-80"
             onClick={() => setTab("cashbacks")}
           >
             Stake TBANK
