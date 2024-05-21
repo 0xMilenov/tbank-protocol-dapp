@@ -267,7 +267,7 @@ export default function Home() {
                       height={34}
                     />
                     <div className="font-semibold text-[#C52222]">
-                      ALowest Vault HF
+                      Lowest Vault HF
                     </div>
                     <div className="flex flex-col items-center rounded-md border-[0.5px] border-[#C52222] border-opacity-50 px-2">
                       {statistics && !statisticsLoading ? (
