@@ -56,6 +56,15 @@ export default function CashbackPool({
           >
             Stake TBANK
           </button>
+          <button
+            className="z-50 rounded-lg p-2 text-[#BAF7E9] opacity-80"
+            onClick={() => {
+              //open new tab with link
+              window.open("https://staking.taobank.ai/", "_blank")
+            }}
+          >
+            Stake WTAO
+          </button>
         </div>
       </div>
       <div className="flex w-1/2 flex-col items-center">
