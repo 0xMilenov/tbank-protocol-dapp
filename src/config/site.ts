@@ -9,5 +9,5 @@ export const siteConfig: SiteConfig = {
     base: env.NEXT_PUBLIC_APP_URL,
     author: "https://taobank.ai",
   },
-  ogImage: `${env.NEXT_PUBLIC_APP_URL}/og.png`,
+  ogImage: `${env.NEXT_PUBLIC_APP_URL}/og_new.png`,
 }
