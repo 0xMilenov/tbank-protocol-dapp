@@ -34,13 +34,18 @@ export default function ScrollableCollaterals({
     return <></>
   }
   return (
-    <div className="rounded-lg bg-taolime bg-opacity-50 p-px">
+    <div className="rounded-lg bg-taolime bg-opacity-10 p-px">
       <Select
         onValueChange={onValueChange}
         defaultValue={defaultValue}
         value={value}
       >
-        <SelectTrigger className={cn(className, "rounded-lg bg-gray-800")}>
+        <SelectTrigger
+          className={cn(
+            className,
+            "rounded-lg bg-gray-800 bg-opacity-10 text-white text-opacity-60"
+          )}
+        >
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>
         <SelectContent>

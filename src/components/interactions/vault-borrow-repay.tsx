@@ -114,7 +114,7 @@ export default function VaultBorrowRepay({ vault }: { vault: VaultInfo }) {
 
   return (
     <div>
-      <div className="mt-4">
+      <div className="">
         <Label htmlFor="debtAdd" className="text-muted-foreground">
           Repay
         </Label>
@@ -123,7 +123,7 @@ export default function VaultBorrowRepay({ vault }: { vault: VaultInfo }) {
           name="debtAdd"
           min="0"
           placeholder="Enter the amount"
-          className="w-full"
+          className="w-full border-[0.5px] border-[#BAF7E9] border-opacity-20 bg-[#BAF7E9] bg-opacity-10"
           disabled={collateral === undefined || addDisabled}
           ref={debtAddRef}
           onChange={(event) => {
@@ -139,7 +139,7 @@ export default function VaultBorrowRepay({ vault }: { vault: VaultInfo }) {
         <div className="mt-4">
           {maxRepay !== undefined && (
             <div
-              className="flex cursor-pointer items-center space-x-2 text-foreground transition-all duration-200 ease-in hover:text-lime-500"
+              className="flex cursor-pointer items-center space-x-2 text-sm text-foreground transition-all duration-200 ease-in hover:opacity-60"
               onClick={() => {
                 setCollateralInputValue(
                   debtAddRef,
@@ -177,7 +177,7 @@ export default function VaultBorrowRepay({ vault }: { vault: VaultInfo }) {
             name="debtRemove"
             min="0"
             placeholder="Enter the amount"
-            className="w-full"
+            className="w-full border-[0.5px] border-[#BAF7E9] border-opacity-20 bg-[#BAF7E9] bg-opacity-10"
             disabled={collateral === undefined || removeDisabled}
             ref={debtRemoveRef}
             onChange={(event) => {
@@ -218,11 +218,11 @@ export default function VaultBorrowRepay({ vault }: { vault: VaultInfo }) {
             )}
           </div>
         </div>
-        <div className="mt-4 flex items-center justify-center">
+        <div className="flex items-center justify-center">
           <StyledButton
             icon={<SendHorizonal />}
             isLoading={isPending === true}
-            className="flex flex-1"
+            className="my-4 flex flex-1 text-lg font-semibold"
             disabled={txHash !== undefined}
             onClick={() => {
               if (vaultFactoryAbi.abi && vaultFactoryAbi.address && decimals) {
