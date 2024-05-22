@@ -6,6 +6,7 @@ import RamsesNew from "@/assets/icons/ramses-new.svg"
 import StopWatch from "@/assets/icons/stopwatch.svg"
 import TaoNew from "@/assets/icons/tao-new.svg"
 import WorldShield from "@/assets/icons/world-shield.svg"
+import WtaoNew from "@/assets/icons/wtao-new.svg"
 import {
   Activity,
   BarChart4Icon,
@@ -16,6 +17,7 @@ import {
 import { NextIntlClientProvider } from "next-intl"
 
 import useCashBackPool from "@/hooks/use-cashback-pool"
+import useMultirewardsContract from "@/hooks/use-multirewards"
 import usePrices from "@/hooks/use-prices"
 import useStatistics from "@/hooks/use-statistics"
 import FloatToCurrency from "@/components/ui/floatToCurrency"
@@ -27,10 +29,17 @@ import StatisticsCard from "@/components/ui/statistics-card"
 import StyledButton from "@/components/ui/styled-button"
 import TokenIcon from "@/components/ui/token-icon"
 
+import Loading from "../vaults/loading"
+
 export default function Home() {
   const { prices, isLoading } = usePrices()
   const { statistics, isLoading: statisticsLoading } = useStatistics()
   const { cashBackPoolOverview, isLoading: cashbackLoading } = useCashBackPool()
+  const multirewards = useMultirewardsContract()
+
+  const TVL = multirewards.getTVL()
+
+  console.log("tvl", multirewards.getTVL())
 
   /*
 
@@ -57,6 +66,60 @@ export default function Home() {
           <div className="flex w-[20rem] flex-col items-center justify-start gap-4 text-base md:w-[50%]">
             <StatisticsCard title="Quick Stats" className="w-full">
               <GradientSeparator className="" />
+              <div className="grid grid-cols-2 justify-between gap-4 ">
+                <div className="flex items-center space-x-2">
+                  <div>
+                    <div className="glow-circle absolute z-[100] h-16 w-16 translate-x-[-0.75rem] translate-y-[-0.8rem] opacity-30" />
+                    <Image
+                      src={WtaoNew}
+                      alt="vault"
+                      width={40}
+                      height={40}
+                      className="invert"
+                    />
+                  </div>
+                  <div className="flex flex-col items-start py-1 pl-2 text-[#BAF7E9]">
+                    <p className="text-lg">{"$wTAO"}</p>
+                    <div className="flex items-center justify-start space-x-2 text-xs">
+                      <div className="text-lg font-semibold">
+                        <FloatToCurrency>{prices?.TUSD}</FloatToCurrency>
+                      </div>
+                      {/* <div
+                        className={
+                          priceDeviationPercentage > 0
+                            ? "rounded-md bg-green-900 bg-opacity-50 px-1 py-1 text-green-500"
+                            : "rounded-md bg-red-900 bg-opacity-50 px-1 py-1 text-red-500"
+                        }
+                      >
+                        {priceDeviationPercentage.toFixed(2)}%
+                      </div> */}
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  {!isLoading ? (
+                    <div className="pt-1 text-lg">
+                      <div className="font-semibold text-muted-foreground">
+                        TVL
+                      </div>
+                      <div>
+                        {statistics && !statisticsLoading ? (
+                          <GradientText>
+                            {TVL}
+                            {/* <FloatToCurrency>{
+															}</FloatToCurrency> */}
+                          </GradientText>
+                        ) : (
+                          <div className="animate-pulse">Loading...</div>
+                        )}
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="animate-pulse">Loading...</div>
+                  )}
+                </div>
+              </div>
+              <GradientSeparator className="mt-2" />
               <div className="grid grid-cols-2 justify-between gap-4 ">
                 <div className="flex items-center space-x-2">
                   <div>
@@ -132,7 +195,7 @@ export default function Home() {
                   {!isLoading ? (
                     <div className="text-lg">
                       <div>
-                        <div className="pt-1font-semibold text-muted-foreground">
+                        <div className="pt-1 font-semibold text-muted-foreground">
                           Total TBANK Staked
                         </div>
                         <div>
