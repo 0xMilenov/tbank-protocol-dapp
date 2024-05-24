@@ -90,7 +90,7 @@ export default function Statistics() {
               <StatisticsCard title="TVL" className="text-[#BAF7E9]">
                 <FloatToCurrency>{tvll}</FloatToCurrency>
               </StatisticsCard>
-              <StatisticsCard title="wTAO TVL" className="text-[#BAF7E9]">
+              <StatisticsCard title="Staked wTAO" className="text-[#BAF7E9]">
                 <FloatToCurrency>
                   {totalSupplyNew && taoPrice
                     ? (parseFloat(totalSupplyNew.toString()) * taoPrice) / 1e9
