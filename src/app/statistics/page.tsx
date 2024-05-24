@@ -87,16 +87,15 @@ export default function Statistics() {
         {statistics && (
           <>
             <div className="grid auto-rows-max grid-cols-2 gap-4 lg:grid-cols-4	">
-              <StatisticsCard
-                title="Circulating taoUSD"
-                className="text-[#BAF7E9]"
-              >
-                <FloatToCurrency>
-                  {formatEther(totalSupply.data ?? BigInt(0))}
-                </FloatToCurrency>
-              </StatisticsCard>
               <StatisticsCard title="TVL" className="text-[#BAF7E9]">
                 <FloatToCurrency>{tvll}</FloatToCurrency>
+              </StatisticsCard>
+              <StatisticsCard title="wTAO TVL" className="text-[#BAF7E9]">
+                <FloatToCurrency>
+                  {totalSupplyNew && taoPrice
+                    ? (parseFloat(totalSupplyNew.toString()) * taoPrice) / 1e9
+                    : 0}
+                </FloatToCurrency>
               </StatisticsCard>
               <StatisticsCard title="Staked taoUSD" className="text-[#BAF7E9]">
                 <FloatToCurrency>
