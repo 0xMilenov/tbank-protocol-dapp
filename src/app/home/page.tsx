@@ -63,10 +63,14 @@ export default function Home() {
   console.log(taoPrice)
   // let TVL: number
   useEffect(() => {
-    if (totalSupply) {
-      setTvl((parseFloat(totalSupply.toString()) * taoPrice) / 1e9)
+    if (totalSupply && statistics) {
+      setTvl(
+        (parseFloat(totalSupply.toString()) * taoPrice) / 1e9 +
+          parseFloat(statistics.tvl)
+      )
+      console.log(parseFloat(statistics.tvl))
     }
-  }, [taoPrice])
+  }, [taoPrice, statistics])
 
   console.log(tvll)
 
