@@ -9,7 +9,7 @@ export function useContract(address: string, abi: Array<any>) {
     address = "0x" + address
   }
 
-  const readFromContract = (functionName: string, args: Array<any>) => {
+  const useReadFromContract = (functionName: string, args: Array<any>) => {
     const { data } = useReadContract({
       address: address as "0x${string}",
       abi,
@@ -38,7 +38,7 @@ export function useContract(address: string, abi: Array<any>) {
     })
 
   return {
-    readFromContract,
+    useReadFromContract,
     writeToContract,
     hash,
     isPending,

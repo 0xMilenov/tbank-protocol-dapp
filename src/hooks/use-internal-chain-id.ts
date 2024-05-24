@@ -1,14 +1,15 @@
-import { apiUrls } from "@/config/blockchain";
-import { useChainId } from "wagmi";
+import { useChainId } from "wagmi"
+
+import { apiUrls } from "@/config/blockchain"
 
 export default function useInternalChainId() {
-    const chainId = useChainId();
+  const chainId = useChainId()
 
-    let internalChainId = chainId;
+  let internalChainId = chainId
 
-    if (!(chainId in apiUrls)) {
-        internalChainId = 42161;
-    }
+  if (!(chainId in apiUrls)) {
+    internalChainId = 42161
+  }
 
-    return internalChainId;
+  return internalChainId
 }
