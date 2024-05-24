@@ -48,6 +48,7 @@ export default function Statistics() {
   })
 
   const [tvll, setTvl] = useState(0)
+  const [stakedWtao, setStakedWtao] = useState(0)
 
   // const TVL = multirewards.getTVL()
   console.log(totalSupplyNew)
@@ -61,6 +62,7 @@ export default function Statistics() {
           parseFloat(statistics.tvl)
       )
       console.log(parseFloat(statistics.tvl))
+      setStakedWtao((parseFloat(totalSupplyNew.toString()) * taoPrice) / 1e9)
     }
   }, [taoPrice, statistics, prices, cashBackPoolOverview, totalSupplyNew])
 
@@ -87,15 +89,11 @@ export default function Statistics() {
         {statistics && (
           <>
             <div className="grid auto-rows-max grid-cols-2 gap-4 lg:grid-cols-4	">
-              <StatisticsCard title="TVL" className="text-[#BAF7E9]">
+              <StatisticsCard title="Total TVL" className="text-[#BAF7E9]">
                 <FloatToCurrency>{tvll}</FloatToCurrency>
               </StatisticsCard>
               <StatisticsCard title="Staked wTAO" className="text-[#BAF7E9]">
-                <FloatToCurrency>
-                  {totalSupplyNew && taoPrice
-                    ? (parseFloat(totalSupplyNew.toString()) * taoPrice) / 1e9
-                    : 0}
-                </FloatToCurrency>
+                <FloatToCurrency>{stakedWtao}</FloatToCurrency>
               </StatisticsCard>
               <StatisticsCard title="Staked taoUSD" className="text-[#BAF7E9]">
                 <FloatToCurrency>

@@ -1,5 +1,6 @@
 "use client"
 
+import { stat } from "fs"
 import { useEffect, useState } from "react"
 import Image from "next/image"
 import ArcsChart from "@/assets/icons/arcs-chart.svg"
@@ -64,10 +65,7 @@ export default function Home() {
   // let TVL: number
   useEffect(() => {
     if (totalSupply && statistics) {
-      setTvl(
-        (parseFloat(totalSupply.toString()) * taoPrice) / 1e9 +
-          parseFloat(statistics.tvl)
-      )
+      setTvl((parseFloat(totalSupply.toString()) * taoPrice) / 1e9)
       console.log(parseFloat(statistics.tvl))
     }
   }, [taoPrice, statistics])
@@ -134,6 +132,7 @@ export default function Home() {
                       <div>
                         {(!isLoading || !cashbackLoading) &&
                         cashBackPoolOverview &&
+                        statistics &&
                         prices ? (
                           <GradientText>
                             <FloatToCurrency>
@@ -141,7 +140,8 @@ export default function Home() {
                                 cashBackPoolOverview.totalTBANKStakedHuman
                               ) *
                                 prices.TBANK +
-                                tvll}
+                                tvll +
+                                parseFloat(statistics.tvl)}
                             </FloatToCurrency>
                           </GradientText>
                         ) : (
