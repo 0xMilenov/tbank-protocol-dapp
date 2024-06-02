@@ -53,14 +53,11 @@ export default function StabilityPool({
           >
             Stake TBANK
           </button>
-					<button
+          <button
             className="z-50 rounded-lg p-2 text-[#BAF7E9] opacity-80"
-            onClick={
-							()=>{
-								//open new tab with link
-								window.open("https://staking.taobank.ai/", "_blank")
-							}
-						}
+            onClick={() => {
+              setTab("wtao")
+            }}
           >
             Stake WTAO
           </button>

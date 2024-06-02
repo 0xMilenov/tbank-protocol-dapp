@@ -32,6 +32,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import TokenIcon from "@/components/ui/token-icon"
 import CashbackPool from "@/components/interactions/cashback-pool"
 import StabilityPool from "@/components/interactions/stability-pool"
+import StakeWtao from "@/components/interactions/stake-wtao"
 
 export default function StakingPage() {
   const [tab, setTab] = useState("stability_pool")
@@ -68,6 +69,9 @@ export default function StakingPage() {
             </TabsContent>
             <TabsContent value="cashbacks" className="text-left">
               <CashbackPool setTab={setTab} />
+            </TabsContent>
+            <TabsContent value="wtao" className="text-left">
+              <StakeWtao setTab={setTab} />
             </TabsContent>
           </div>
         </Tabs>
