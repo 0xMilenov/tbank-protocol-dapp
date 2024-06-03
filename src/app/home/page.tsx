@@ -193,11 +193,25 @@ export default function Home() {
                       </div>
                       <div>
                         {statistics && !statisticsLoading ? (
-                          <GradientText>
-                            <FloatToCurrency currency="usd">
-                              {tvll}
-                            </FloatToCurrency>
-                          </GradientText>
+                          <div className="flex flex-col items-start justify-start pb-2">
+                            <GradientText>
+                              <FloatToCurrency currency="usd">
+                                {tvll}
+                              </FloatToCurrency>
+                            </GradientText>
+                            {totalSupply ? (
+                              <span className="text-sm opacity-70">
+                                {(
+                                  parseFloat(totalSupply.toString()) / 1e9
+                                ).toLocaleString("en-US", {
+                                  maximumFractionDigits: 18,
+                                })}{" "}
+                                wTAO
+                              </span>
+                            ) : (
+                              ""
+                            )}
+                          </div>
                         ) : (
                           <div className="animate-pulse">Loading...</div>
                         )}
