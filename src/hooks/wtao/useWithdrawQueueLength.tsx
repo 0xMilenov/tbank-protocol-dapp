@@ -1,5 +1,6 @@
-import { multiRewardsABI } from "@/config"
 import { useReadContract } from "wagmi"
+
+import { multiRewardsABI } from "@/config/wtaoConfig"
 
 import { useMultiRewards } from "./useMultiRewards"
 

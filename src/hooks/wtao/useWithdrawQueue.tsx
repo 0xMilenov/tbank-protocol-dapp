@@ -1,6 +1,7 @@
-import { multiRewardsABI } from "@/config"
 import { parseEther } from "viem"
 import { useReadContract, useReadContracts } from "wagmi"
+
+import { multiRewardsABI } from "@/config/wtaoConfig"
 
 import { useMultiRewards } from "./useMultiRewards"
 import { useWithdrawQueueLength } from "./useWithdrawQueueLength"
