@@ -1,9 +1,4 @@
 import { useEffect, useMemo, useState } from "react"
-import {
-  AllowedChainIds,
-  multiRewardsABI,
-  stakingTokenByChainId,
-} from "@/config"
 import { useQuery } from "@tanstack/react-query"
 import { erc20Abi, formatUnits } from "viem"
 import {
@@ -12,6 +7,12 @@ import {
   useReadContract,
   useReadContracts,
 } from "wagmi"
+
+import {
+  AllowedChainIds,
+  multiRewardsABI,
+  stakingTokenByChainId,
+} from "@/config/wtaoConfig"
 
 import { useStakingToken } from "./useStakingToken"
 
