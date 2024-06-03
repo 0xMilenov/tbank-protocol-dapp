@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils"
 import {
   Tooltip,
   TooltipContent,
@@ -24,11 +25,12 @@ export default function SidebarButton({
         <a
           onClick={onClick}
           href={link}
-          className={`flex cursor-pointer items-center rounded-lg p-2 text-center 
-					text-[#BAF7E9] transition-all duration-200 md:px-2 lg:space-x-3
-					 lg:px-4`}
+          className={cn(
+            "flex cursor-pointer items-center rounded-lg p-1 text-center text-[#BAF7E9] transition-all duration-200 md:px-2 lg:space-x-3 lg:px-4",
+            selected ? "bg-white bg-opacity-10 px-4 py-1" : ""
+          )}
         >
-          <span className="flex-1 text-center">{children}</span>
+          <span className={"flex-1 rounded-lg text-center"}>{children}</span>
         </a>
       </Tooltip>
     </TooltipProvider>
