@@ -91,14 +91,30 @@ export default function Statistics() {
             <div className="grid auto-rows-max grid-cols-2 gap-4 lg:grid-cols-4	">
               <StatisticsCard title="Total TVL" className="text-[#BAF7E9]">
                 <FloatToCurrency>{tvll}</FloatToCurrency>
+                <div className="pb-4" />
               </StatisticsCard>
               <StatisticsCard title="Staked wTAO" className="text-[#BAF7E9]">
-                <FloatToCurrency>{stakedWtao}</FloatToCurrency>
+                <div className="flex flex-col items-start ">
+                  <FloatToCurrency>{stakedWtao}</FloatToCurrency>
+                  {totalSupplyNew ? (
+                    <span className="text-sm opacity-70">
+                      {(
+                        parseFloat(totalSupplyNew.toString()) / 1e9
+                      ).toLocaleString("en-US", {
+                        maximumFractionDigits: 18,
+                      })}{" "}
+                      wTAO
+                    </span>
+                  ) : (
+                    ""
+                  )}
+                </div>
               </StatisticsCard>
               <StatisticsCard title="Staked taoUSD" className="text-[#BAF7E9]">
                 <FloatToCurrency>
                   {statistics.tusdInStabilityPool}
                 </FloatToCurrency>
+                <div className="pb-4" />
               </StatisticsCard>
               <StatisticsCard
                 title="Total Protocol Fees"
@@ -107,6 +123,7 @@ export default function Statistics() {
                 <FloatToCurrency>
                   {statistics.totalProtocolFees}
                 </FloatToCurrency>
+                <div className="pb-4" />
               </StatisticsCard>
               <StatisticsCard title="Vaults Created" className="text-[#BAF7E9]">
                 {statistics.totalVaultsCreated}
