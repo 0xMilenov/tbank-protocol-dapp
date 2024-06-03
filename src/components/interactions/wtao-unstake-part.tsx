@@ -86,15 +86,17 @@ export default function WtaoUnstakePart() {
     <StatisticsCard className="mt-4 w-full">
       <div>
         {/* <StakeInfo></StakeInfo> */}
-        <div className="mt-4">
+        <div className="mt-4 text-sm">
           <div>
-            <label className="text-muted-foreground">Request withdraw</label>
-            <div className="relative">
+            <label className="py-2 text-xl text-[#BAF7E9]">
+              Request withdraw
+            </label>
+            <div className="relative pt-2">
               <Input
                 ref={withdrawRequest}
                 placeholder="0.00"
                 name={`deposit-amount`}
-                className="w-full"
+                className="w-full border-[0.5px] border-[#BAF7E9] border-opacity-20 bg-[#BAF7E9] bg-opacity-10"
                 disabled={false}
                 // icon={
                 // 	<Image
@@ -142,9 +144,9 @@ export default function WtaoUnstakePart() {
               </div>
             </div>
 
-            <div className="mt-4">
+            <div className="mb-2 mt-4">
               <StyledButton onClick={handleSubmit}>
-                <div className="flex items-center justify-center space-x-2">
+                <div className="flex items-center justify-center space-x-2 text-sm font-semibold">
                   {isPending || hash ? "Pending..." : null}
                   <div>{address ? label : "Connect Wallet"}</div>
                 </div>
@@ -159,7 +161,7 @@ export default function WtaoUnstakePart() {
 			Available to withdraw
 		</GradientText> */}
 
-        <div className="mt-4">
+        <div className="mt-4 text-sm">
           <div className="flex items-center justify-between space-x-2">
             <div>
               <FloatToCurrency currency="">
@@ -167,7 +169,7 @@ export default function WtaoUnstakePart() {
               </FloatToCurrency>{" "}
               WTAO
             </div>
-            <div>
+            <div className="font-semibold">
               <StyledButton
                 onClick={() => {
                   if (!address) open()
@@ -197,7 +199,7 @@ export default function WtaoUnstakePart() {
 
         {stakingContract?.stakerWithdrawRequests &&
         stakingContract.stakerWithdrawRequests.length > 0 ? (
-          <div className="mt-4">
+          <div className="mt-4 pb-4">
             <div className="grid grid-cols-3 items-center gap-2">
               <div className="text-slate-300">Amount</div>
               <div className="text-slate-300">Requested at</div>
@@ -241,7 +243,9 @@ export default function WtaoUnstakePart() {
             </>
           </div>
         ) : (
-          <div className="mt-4">No pending withdraw requests</div>
+          <div className="mt-4 pb-4 text-base">
+            No pending withdraw requests
+          </div>
         )}
 
         {hash && (

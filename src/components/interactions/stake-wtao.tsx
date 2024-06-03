@@ -15,6 +15,7 @@ import StatisticsCard from "../ui/statistics-card"
 import StyledButton from "../ui/styled-button"
 import TokenIcon from "../ui/token-icon"
 import StabilityPoolStake from "./stability-pool-stake"
+import StakeInfo from "./wtao-stake-info"
 import WtaoStakingSection from "./wtao-staking-section"
 
 export default function StakeWtao({
@@ -66,7 +67,8 @@ export default function StakeWtao({
       </div>
       <WtaoStakingSection />
       <div className="flex w-[20rem] flex-col items-center justify-start gap-4 pt-4 text-base md:w-1/2 md:pt-0">
-        <StatisticsCard className="w-full">
+        <StakeInfo />
+        {/* <StatisticsCard className="w-full">
           <div className="flex w-full flex-row items-center justify-between py-1">
             <div className="flex flex-col items-start">
               <div className="text-xl text-[#BAF7E9]">Statistics</div>
@@ -170,8 +172,8 @@ export default function StakeWtao({
                 />
               )}
             </div>
-          </div>
-        </StatisticsCard>
+          </div> */}
+        {/* </StatisticsCard> */}
       </div>
     </div>
   )

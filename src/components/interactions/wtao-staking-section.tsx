@@ -267,15 +267,15 @@ export default function WtaoStakingSection({
       <StatisticsCard className="w-full">
         <div>
           {/* <StakeInfo></StakeInfo> */}
-          <div className="mt-4">
+          <div className="mt-4 text-sm">
             <div>
-              <label className="text-muted-foreground">Deposit</label>
-              <div className="relative">
+              <label className="py-2 text-xl text-[#BAF7E9]">Deposit</label>
+              <div className="relative pt-2">
                 <Input
                   ref={depositRef}
                   placeholder="0.00"
                   name={`deposit-amount`}
-                  className="w-full"
+                  className="w-full border-[0.5px] border-[#BAF7E9] border-opacity-20 bg-[#BAF7E9] bg-opacity-10"
                   disabled={false}
                   // icon={
                   //   <Image
@@ -331,9 +331,9 @@ export default function WtaoStakingSection({
                 </div>
               </div>
 
-              <div className="mt-4">
+              <div className="mb-4 mt-2">
                 <StyledButton onClick={handleSubmit}>
-                  <div className="flex items-center justify-center space-x-2">
+                  <div className="flex items-center justify-center space-x-2 text-sm font-semibold">
                     {isPending || hash ? "Pending..." : null}
                     <div>{address ? label : "Connect Wallet"}</div>
                   </div>
