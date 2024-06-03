@@ -1,49 +1,22 @@
 import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import RamsesNew from "@/assets/icons/ramses-new.svg"
-import TaoNew from "@/assets/icons/tao-balance.svg"
 import { useWeb3Modal } from "@web3modal/wagmi/react"
-import { Forward, PlusSquare, SendHorizonal } from "lucide-react"
-import {
-  erc20Abi,
-  formatEther,
-  formatUnits,
-  parseEther,
-  parseUnits,
-} from "viem"
+import { erc20Abi, parseUnits } from "viem"
 import {
   useAccount,
   useWaitForTransactionReceipt,
   useWriteContract,
 } from "wagmi"
 
-import { MAX_ALLOWANCE, nativeWrappedTokens } from "@/config/blockchain"
-import { cn } from "@/lib/utils"
-import useAbi from "@/hooks/use-abi"
-import useCollateralBalance from "@/hooks/use-collateral-balance"
-import useCollaterals from "@/hooks/use-collaterals"
-import useInternalChainId from "@/hooks/use-internal-chain-id"
-import useStabilityPoolRealTime from "@/hooks/use-stability-pool-realtime"
-import useTokenApproval from "@/hooks/use-token-approval"
-import { VaultInfo } from "@/hooks/use-vault"
-import useVaultRealTime from "@/hooks/use-vault-real-time"
 import { useStakingContract } from "@/hooks/wtao/useStakingContract"
 import { useStakingTokenBalance } from "@/hooks/wtao/useStakingTokenBalance"
 import { useTaoPrice } from "@/hooks/wtao/useTaoPrice"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
 import FloatToCurrency from "../ui/floatToCurrency"
-import FloatToPrettyNumber from "../ui/floatToPrettyNumber"
-import GradientSeparator from "../ui/gradient-separator"
 import { Input } from "../ui/input"
-import TransactionDialog from "../ui/interactions/transaction-dialog"
-import { Label } from "../ui/label"
-import ScrollableCollaterals from "../ui/scrollable-collaterals"
-import { Separator } from "../ui/separator"
-import SpinnerLoader from "../ui/spinner-loader"
 import StatisticsCard from "../ui/statistics-card"
 import StyledButton from "../ui/styled-button"
-import TokenIcon from "../ui/token-icon"
 import TxInfo from "../ui/txInfo"
 import WtaoUnstakePart from "./wtao-unstake-part"
 
