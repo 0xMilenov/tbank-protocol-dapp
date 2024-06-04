@@ -60,17 +60,12 @@ export default function Home() {
   const [tvll, setTvl] = useState(0)
 
   // const TVL = multirewards.getTVL()
-  console.log(totalSupply)
-  console.log(taoPrice)
   // let TVL: number
   useEffect(() => {
     if (totalSupply && statistics) {
       setTvl((parseFloat(totalSupply.toString()) * taoPrice) / 1e9)
-      console.log(parseFloat(statistics.tvl))
     }
   }, [taoPrice, statistics])
-
-  console.log(tvll)
 
   // console.log(statistics)
 
