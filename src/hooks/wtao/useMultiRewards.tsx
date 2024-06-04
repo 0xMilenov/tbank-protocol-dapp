@@ -12,14 +12,14 @@ export const useMultiRewards = () => {
 
   const validChainId = useMemo(() => {
     return (
-      chainId === AllowedChainIds.Ethereum ||
-      chainId === AllowedChainIds.Arbitrum
+      chainId === AllowedChainIds.Arbitrum ||
+      chainId === AllowedChainIds.Ethereum
     )
   }, [chainId])
 
   if (validChainId === false) {
     return multiRewardsByChainId[
-      AllowedChainIds.Ethereum as AllowedChainIds
+      AllowedChainIds.Arbitrum as AllowedChainIds
     ] as `0x${string}`
   } else {
     return multiRewardsByChainId[chainId as AllowedChainIds] as `0x${string}`
