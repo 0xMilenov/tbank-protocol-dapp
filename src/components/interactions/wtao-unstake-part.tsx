@@ -15,7 +15,6 @@ import FloatToCurrency from "../ui/floatToCurrency"
 import GradientSeparator from "../ui/gradient-separator"
 import GradientText from "../ui/gradient-text"
 import { Input } from "../ui/input"
-import Spinner from "../ui/spinner"
 import StatisticsCard from "../ui/statistics-card"
 import StyledButton from "../ui/styled-button"
 import TxInfo from "../ui/txInfo"
@@ -98,14 +97,6 @@ export default function WtaoUnstakePart() {
                 name={`deposit-amount`}
                 className="w-full border-[0.5px] border-[#BAF7E9] border-opacity-20 bg-[#BAF7E9] bg-opacity-10"
                 disabled={false}
-                // icon={
-                // 	<Image
-                // 		title="TAO"
-                // 		src={TAO}
-                // 		className="h-4 w-4 invert"
-                // 		alt="TAO"
-                // 	/>
-                // }
               ></Input>
               <div
                 className="absolute right-0 top-1/2 flex translate-y-[-50%] flex-wrap items-center justify-end px-4"

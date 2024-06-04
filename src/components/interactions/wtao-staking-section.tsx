@@ -20,15 +20,6 @@ import StyledButton from "../ui/styled-button"
 import TxInfo from "../ui/txInfo"
 import WtaoUnstakePart from "./wtao-unstake-part"
 
-function setCollateralInputValue(
-  ref: React.RefObject<HTMLInputElement>,
-  value: string
-) {
-  if (ref.current !== null) {
-    ref.current.value = value
-  }
-}
-
 export default function WtaoStakingSection({
   className,
 }: {
@@ -140,133 +131,9 @@ export default function WtaoStakingSection({
           <span className="text-taolime"> BitTensor Finney </span> maximizing
           the yield for WTAO
         </div>
-        {/* <div className="mb-4 text-pretty text-xs text-[#BAF7E9] opacity-60">
-          *Stake/Unstake will automatically claim any pending{" "}
-          <span className="text-taolime"> TBANK </span>
-        </div> */}
       </StatisticsCard>
-
-      {/* <StatisticsCard className="w-full">
-        <div className="py-2 text-xl text-[#BAF7E9]">Stake</div>
-
-        <div className="mb-4 text-pretty text-xs text-[#BAF7E9]">
-          Stake <span className="text-taolime">taoUSD</span> to protect the
-          protocol via automated liquidations and earn rewards in{" "}
-          <span className="text-taolime"> TBANK </span>
-        </div>
-        <div className="flex w-full flex-row items-center justify-between pr-4">
-          <Input
-            type="number"
-            name="stakeAdd"
-            min="0"
-            placeholder="Enter the amount"
-            className="w-full border-[0.5px] border-[#BAF7E9] border-opacity-20 bg-[#BAF7E9] bg-opacity-10"
-            disabled={collateral === undefined || addDisabled}
-            ref={stakeAddRef}
-            onChange={(event) => {
-              if (event.target.value === "") {
-                setRemoveDisabled(false)
-              } else {
-                setRemoveDisabled(true)
-              }
-
-              setAmount(event.target.value)
-            }}
-          />
-          <div className="">
-            {balance !== undefined && (
-              <div
-                className="flex cursor-pointer items-center px-4 text-base transition-all duration-200 ease-in  hover:opacity-50"
-                onClick={() => {
-                  setCollateralInputValue(
-                    stakeAddRef,
-                    formatUnits(balance ?? BigInt(0), decimals ?? 18)
-                  )
-                  setAmount(stakeAddRef.current?.value)
-                  if (stakeAddRef.current !== null) {
-                    setAddDisabled(false)
-                    stakeAddRef.current.focus()
-                    if (stakeRemoveRef.current !== null) {
-                      stakeRemoveRef.current.value = ""
-                      setRemoveDisabled(true)
-                    }
-                  }
-                }}
-              >
-                <Image
-                  src={TaoNew}
-                  alt=""
-                  className="pr-2"
-                  width={30}
-                  height={30}
-                />
-                <div className="flex flex-row items-center gap-1 text-sm text-[#BAF7E9]">
-                  <div className=""> Balance: </div>
-                  <code>
-                    <FloatToPrettyNumber>
-                      {formatUnits(balance ?? BigInt(0), decimals ?? 18)}
-                    </FloatToPrettyNumber>{" "}
-                  </code>
-                  {symbol}
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-        <GradientSeparator className="mt-4" />
-
-        <div className="mb-2 text-pretty pt-0 text-xs text-muted-foreground">
-          <StyledButton
-            isLoading={isPending === true}
-            className="flex w-fit items-center px-2"
-            disabled={txHash !== undefined}
-            onClick={() => {
-              if (
-                stabilityPoolAbi.abi &&
-                stabilityPoolAbi.address &&
-                decimals
-              ) {
-                if (addDisabled && amount && collateral) {
-                  writeContract({
-                    abi: stabilityPoolAbi.abi,
-                    address: stabilityPoolAbi.address,
-                    chainId: chainId,
-                    functionName: "withdraw",
-                    args: [parseUnits(amount, decimals)],
-                  })
-                }
-
-                if (removeDisabled && amount && collateral) {
-                  if (isApproved) {
-                    writeContract({
-                      abi: stabilityPoolAbi.abi,
-                      address: stabilityPoolAbi.address,
-                      chainId: chainId,
-                      functionName: "deposit",
-                      args: [parseUnits(amount, decimals)],
-                    })
-                  } else {
-                    writeContract({
-                      abi: erc20Abi,
-                      address: collateral,
-                      chainId: chainId,
-                      functionName: "approve",
-                      args: [stabilityPoolAbi.address, MAX_ALLOWANCE],
-                    })
-                  }
-                }
-              }
-            }}
-          >
-            <div className="flex items-center space-x-1 px-4 py-0 text-sm font-semibold">
-              <div>Start Stake</div>
-            </div>
-          </StyledButton>
-        </div>
-      </StatisticsCard> */}
       <StatisticsCard className="w-full">
         <div>
-          {/* <StakeInfo></StakeInfo> */}
           <div className="mt-4 text-sm">
             <div>
               <label className="py-2 text-xl text-[#BAF7E9]">Deposit</label>
@@ -277,14 +144,6 @@ export default function WtaoStakingSection({
                   name={`deposit-amount`}
                   className="w-full border-[0.5px] border-[#BAF7E9] border-opacity-20 bg-[#BAF7E9] bg-opacity-10"
                   disabled={false}
-                  // icon={
-                  //   <Image
-                  //     title="TAO"
-                  //     src={TAO}
-                  //     className="h-4 w-4 invert"
-                  //     alt="TAO"
-                  //   />
-                  // }
                   onChange={(e) => {
                     const bnAmount = parseUnits(
                       e.target.value,
@@ -352,123 +211,6 @@ export default function WtaoStakingSection({
         </div>
       </StatisticsCard>
       <WtaoUnstakePart />
-      {/* <StatisticsCard className="w-full">
-        <div className="py-2 text-xl text-[#BAF7E9]">Unstake</div>
-
-        <div className="mb-4 text-pretty text-xs text-[#BAF7E9]">
-          Stake <span className="text-taolime">taoUSD</span> to protect the
-          protocol via automated liquidations and earn rewards in{" "}
-          <span className="text-taolime"> TBANK </span>
-        </div>
-        <div className="flex w-full flex-row items-center justify-between pr-4">
-          <Input
-            type="number"
-            name="stakeRemove"
-            min="0"
-            placeholder="Enter the amount"
-            className="w-full border-[0.5px] border-[#BAF7E9] border-opacity-20 bg-[#BAF7E9] bg-opacity-10"
-            disabled={collateral === undefined || removeDisabled}
-            ref={stakeRemoveRef}
-            onChange={(event) => {
-              if (event.target.value === "") {
-                setAddDisabled(false)
-              } else {
-                setAddDisabled(true)
-              }
-
-              setAmount(event.target.value)
-            }}
-          />
-          <div className="pl-4 ">
-            {balance !== undefined && (
-              <div
-                className="flex cursor-pointer items-center space-x-2 text-foreground transition-all duration-200 ease-in hover:opacity-50"
-                onClick={() => {
-                  setCollateralInputValue(stakeRemoveRef, maxWithdrawable)
-                  setAmount(stakeRemoveRef.current?.value)
-                  if (stakeRemoveRef.current !== null) {
-                    setRemoveDisabled(false)
-                    stakeRemoveRef.current.focus()
-                    if (stakeAddRef.current !== null) {
-                      stakeAddRef.current.value = ""
-                      setAddDisabled(true)
-                    }
-                  }
-                }}
-              >
-                <Image src={TaoNew} alt="" />
-                <div className="flex w-[13rem] flex-row items-center gap-1 text-sm text-[#BAF7E9]">
-                  Staked Balance:
-                  <code>
-                    <FloatToPrettyNumber>{maxWithdrawable}</FloatToPrettyNumber>
-                  </code>
-                  {symbol}
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-        <GradientSeparator className="mt-4" />
-
-        <div className="mb-2 text-pretty pt-0 text-xs text-muted-foreground">
-          <StyledButton
-            isLoading={isPending === true}
-            className="flex w-fit items-center px-2"
-            disabled={txHash !== undefined}
-            onClick={() => {
-              if (
-                stabilityPoolAbi.abi &&
-                stabilityPoolAbi.address &&
-                decimals
-              ) {
-                if (addDisabled && amount && collateral) {
-                  writeContract({
-                    abi: stabilityPoolAbi.abi,
-                    address: stabilityPoolAbi.address,
-                    chainId: chainId,
-                    functionName: "withdraw",
-                    args: [parseUnits(amount, decimals)],
-                  })
-                }
-
-                if (removeDisabled && amount && collateral) {
-                  if (isApproved) {
-                    writeContract({
-                      abi: stabilityPoolAbi.abi,
-                      address: stabilityPoolAbi.address,
-                      chainId: chainId,
-                      functionName: "deposit",
-                      args: [parseUnits(amount, decimals)],
-                    })
-                  } else {
-                    writeContract({
-                      abi: erc20Abi,
-                      address: collateral,
-                      chainId: chainId,
-                      functionName: "approve",
-                      args: [stabilityPoolAbi.address, MAX_ALLOWANCE],
-                    })
-                  }
-                }
-              }
-            }}
-          >
-            <div className="flex items-center space-x-1 px-4 py-0 text-sm font-semibold">
-              <div>Unstake</div>
-            </div>
-          </StyledButton>
-
-          {txHash && (
-            <TransactionDialog
-              open={true}
-              hash={txHash}
-              onOpenChange={() => {
-                setTxHash(undefined)
-              }}
-            />
-          )}
-        </div>
-      </StatisticsCard> */}
     </div>
   )
 }

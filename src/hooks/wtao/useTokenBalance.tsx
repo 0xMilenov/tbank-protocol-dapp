@@ -12,7 +12,7 @@ import {
   AllowedChainIds,
   multiRewardsABI,
   stakingTokenByChainId,
-} from "@/config/wtaoConfig"
+} from "@/config/blockchain"
 
 import { useStakingToken } from "./useStakingToken"
 

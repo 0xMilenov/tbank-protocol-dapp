@@ -5,7 +5,7 @@ import {
   AllowedChainIds,
   multiRewardsByChainId,
   stakingTokenByChainId,
-} from "@/config/wtaoConfig"
+} from "@/config/blockchain"
 
 export const useMultiRewards = () => {
   const chainId = useChainId()

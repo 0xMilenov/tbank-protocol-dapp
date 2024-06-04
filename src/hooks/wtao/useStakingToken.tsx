@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from "react"
 import { useChainId } from "wagmi"
 
-import { AllowedChainIds, stakingTokenByChainId } from "@/config/wtaoConfig"
+import { AllowedChainIds, stakingTokenByChainId } from "@/config/blockchain"
 
 export const useStakingToken = () => {
   const chainId = useChainId()

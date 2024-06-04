@@ -1,7 +1,7 @@
 import { parseEther } from "viem"
 import { useReadContract, useReadContracts } from "wagmi"
 
-import { multiRewardsABI } from "@/config/wtaoConfig"
+import { multiRewardsABI } from "@/config/blockchain"
 
 import { useMultiRewards } from "./useMultiRewards"
 import { useWithdrawQueueLength } from "./useWithdrawQueueLength"
