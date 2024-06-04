@@ -1,7 +1,6 @@
 "use client"
 
 import React, { useState } from "react"
-import { useParams, usePathname } from "next/navigation"
 import { NextIntlClientProvider } from "next-intl"
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -10,17 +9,7 @@ import StabilityPool from "@/components/interactions/stability-pool"
 import StakeWtao from "@/components/interactions/stake-wtao"
 
 export default function StakingPage() {
-  //get tab from path
-
-  const param = useParams()
-
-  const [tab, setTab] = useState(
-    param.tab === "cashbacks"
-      ? "cashbacks"
-      : param.tab === "wtao"
-        ? "wtao"
-        : "stability_pool"
-  )
+  const [tab, setTab] = useState("stability_pool")
 
   return (
     <NextIntlClientProvider locale="en">
