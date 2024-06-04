@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import Link from "next/link"
 import { formatEther } from "viem"
 import { useAccount, useWriteContract } from "wagmi"
 
@@ -18,11 +19,7 @@ import StabilityPoolStake from "./stability-pool-stake"
 import StakeInfo from "./wtao-stake-info"
 import WtaoStakingSection from "./wtao-staking-section"
 
-export default function StakeWtao({
-  setTab,
-}: {
-  setTab: (tab: string) => void
-}) {
+export default function StakeWtao() {
   const data = useStabilityPool()
   const { isLoading, stake, rewards } = useStabilityPoolRealTime()
   const { data: hash, writeContract, isPending } = useWriteContract()
@@ -43,26 +40,24 @@ export default function StakeWtao({
           className="flex items-center justify-center
 					rounded-xl border-[0.5px] border-[#3FEAC1] border-opacity-20 bg-opacity-20 px-2 py-[4px] backdrop-blur-sm"
         >
-          <button
+          <Link
+            href={"/staking/tao"}
             className="z-50 rounded-lg p-2 text-[#BAF7E9] opacity-80"
-            onClick={() => setTab("stability_pool")}
           >
             Stake taoUSD
-          </button>
-          <button
+          </Link>
+          <Link
+            href={"/staking/tbank"}
             className="z-50 rounded-lg p-2 text-[#BAF7E9] opacity-80"
-            onClick={() => setTab("cashbacks")}
           >
             Stake TBANK
-          </button>
-          <button
+          </Link>
+          <Link
+            href={"/staking/wtao"}
             className="z-50 rounded-lg bg-white bg-opacity-[10%] px-2 py-[5px] text-[#BAF7E9] opacity-80"
-            onClick={() => {
-              setTab("wtao")
-            }}
           >
             Stake WTAO
-          </button>
+          </Link>
         </div>
       </div>
       <WtaoStakingSection />
