@@ -51,8 +51,7 @@ export default function Statistics() {
   const [stakedWtao, setStakedWtao] = useState(0)
 
   // const TVL = multirewards.getTVL()
-  console.log(totalSupplyNew)
-  console.log(taoPrice)
+
   // let TVL: number
   useEffect(() => {
     if (totalSupplyNew && statistics && cashBackPoolOverview && prices) {
@@ -61,12 +60,10 @@ export default function Statistics() {
           (parseFloat(totalSupplyNew.toString()) * taoPrice) / 1e9 +
           parseFloat(statistics.tvl)
       )
-      console.log(parseFloat(statistics.tvl))
       setStakedWtao((parseFloat(totalSupplyNew.toString()) * taoPrice) / 1e9)
     }
   }, [taoPrice, statistics, prices, cashBackPoolOverview, totalSupplyNew])
 
-  console.log(tvll)
 
   const totalSupply = useReadContract({
     abi: erc20Abi,
