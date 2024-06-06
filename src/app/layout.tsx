@@ -73,7 +73,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
         >
           <ContextProvider>
             <div
-              className="absolute inset-0 bg-center bg-repeat opacity-[5%]"
+              className="absolute inset-0 bg-center bg-repeat opacity-[5%] pointer-events-none"
               style={{
                 backgroundImage: "url('/assets/bg-tile.png')",
                 backgroundSize: "10px 10px",

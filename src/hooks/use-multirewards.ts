@@ -831,7 +831,6 @@ export default function useMultirewardsContract() {
 
   const getTVL = () => {
     let totalSupply = contract.useReadFromContract("totalSupply", [])
-    console.log(totalSupply)
     return totalSupply
   }
 

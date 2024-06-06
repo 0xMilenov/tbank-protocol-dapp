@@ -13,7 +13,7 @@ const metadata = {
 }
 
 export const config = defaultWagmiConfig({
-  chains: [arbitrum, mainnet], // required
+  chains: [mainnet, arbitrum], // required
   projectId, // required
   metadata, // required
   ssr: true,
@@ -49,7 +49,7 @@ export const config = defaultWagmiConfig({
 export const apiUrls = {
   42161: "https://api.taobank.ai",
   421614: "https://api-arbitrum-testnet.taobank.ai",
-  1: "https://eth.llamarpc.com/",
+  1: "https://api-eth.taobank.ai",
 }
 
 export const explorerUrls = {
