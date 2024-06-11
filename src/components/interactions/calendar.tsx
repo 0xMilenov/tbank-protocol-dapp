@@ -1,3 +1,6 @@
+"use client"
+
+import React from "react"
 import Calendar from "react-calendar"
 import { useAccount } from "wagmi"
 
@@ -7,10 +10,14 @@ import StatisticsCard from "../ui/statistics-card"
 
 import "../../styles/Calendar.css"
 
+function isValidDate(date: unknown): date is Date {
+  return date instanceof Date && !isNaN(date.getTime())
+}
+
 export default function CalendarComponent() {
   const { address } = useAccount()
-
   const { formattedDate, periodFinishDate } = useStakingContract(address)
+
   return (
     <StatisticsCard
       className="w-full text-black"
@@ -26,7 +33,10 @@ export default function CalendarComponent() {
           - Next rewards distribution: {formattedDate}
         </span>
       </p>
-      <Calendar value={periodFinishDate} />
+      {typeof window !== "undefined" &&
+        isValidDate(new Date(periodFinishDate)) && (
+          <Calendar value={periodFinishDate || new Date()} />
+        )}
     </StatisticsCard>
   )
 }
