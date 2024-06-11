@@ -209,5 +209,6 @@ export const useStakingContract = (address: `0x${string}` | undefined) => {
     strategist: result.data?.[11].result as `0x${string}`,
     taoPrice,
     formattedDate,
+    periodFinishDate,
   }
 }

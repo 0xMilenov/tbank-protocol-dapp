@@ -1,5 +1,6 @@
 import Link from "next/link"
 
+import CalendarComponent from "./calendar"
 import StakeInfo from "./wtao-stake-info"
 import WtaoStakingSection from "./wtao-staking-section"
 
@@ -34,6 +35,7 @@ export default function StakeWtao() {
       <WtaoStakingSection />
       <div className="flex w-[20rem] flex-col items-center justify-start gap-4 pt-4 text-base md:w-1/2 md:pt-0">
         <StakeInfo />
+        <CalendarComponent />
       </div>
     </div>
   )
