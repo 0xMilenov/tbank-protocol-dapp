@@ -37,7 +37,7 @@ export const SidebarLinks = [
   },
   {
     title: "Staking",
-    href: "/staking",
+    href: "/staking/wtao",
     icon: <Database />,
   },
   {

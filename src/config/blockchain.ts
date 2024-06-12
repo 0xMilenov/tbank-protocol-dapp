@@ -2,6 +2,8 @@ import { defaultWagmiConfig } from "@web3modal/wagmi/react/config"
 import { cookieStorage, createStorage, http } from "wagmi"
 import { arbitrum, arbitrumSepolia, mainnet } from "wagmi/chains"
 
+import MultiRewardsAbi from "@/lib/MultiRewards.json"
+
 export const projectId = "77dc27fe3bf095c060ee65314b6825e1"
 const metadata = {
   name: "TaoBank",
@@ -66,3 +68,22 @@ export const ADDRESS_ZERO = "0x0000000000000000000000000000000000000000"
 export const MAX_ALLOWANCE = BigInt(
   "115792089237316195423570985008687907853269984665640564039457584007913129639935"
 )
+
+export const multiRewardsABI = MultiRewardsAbi.abi
+export const stakingTokenByChainId = {
+  // arbitrum
+  42161: "0xa14a26bb46e236da394da6B09a5b4CF737ce707b",
+  // eth
+  1: "0x77E06c9eCCf2E797fd462A92B6D7642EF85b0A44",
+}
+export const multiRewardsByChainId = {
+  // arbitrum
+  42161: "0xb0A1CBfa881C4e44e6857758daCEef14316d0a01",
+  // eth
+  1: "0x3E0858F65aBF8606103f2c6B98138E4208cC795B",
+}
+
+export enum AllowedChainIds {
+  Arbitrum = 42161,
+  Ethereum = 1,
+}

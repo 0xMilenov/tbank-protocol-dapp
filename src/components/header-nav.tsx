@@ -61,7 +61,7 @@ export function HeaderNav() {
           <div className="hidden grow items-center justify-center md:flex">
             <div
               className="flex rounded-xl border-[0.5px] border-[#3FEAC1]
-						border-opacity-20 bg-opacity-20 px-2 backdrop-blur-sm lg:absolute lg:left-[50%] lg:translate-x-[-50%]"
+						border-opacity-20 bg-opacity-20 px-2 py-1 backdrop-blur-sm lg:absolute lg:left-[50%] lg:translate-x-[-50%]"
             >
               <SidebarDesktop />
             </div>
