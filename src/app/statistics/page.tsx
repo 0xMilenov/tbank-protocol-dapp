@@ -9,6 +9,8 @@ import { NextIntlClientProvider } from "next-intl"
 import { erc20Abi, formatEther } from "viem"
 import { useReadContract } from "wagmi"
 
+import { multiRewardsByChainId } from "@/config/blockchain"
+import rewardsAbiArbitrum from "@/lib/rewardsAbiArbitrum.json"
 import rewardsAbi from "@/lib/rewardsApi.json"
 import { shortAddress } from "@/lib/utils"
 import useAbi from "@/hooks/use-abi"
@@ -37,10 +39,14 @@ export default function Statistics() {
 
   const taoPrice = useTaoPrice()
 
+  const multirewardsAddress =
+    multiRewardsByChainId[chainId as keyof typeof multiRewardsByChainId] ??
+    multiRewardsByChainId[1]
+
   const { data: totalSupplyNew } = useReadContract({
-    abi: rewardsAbi,
-    address: "0x3E0858F65aBF8606103f2c6B98138E4208cC795B",
-    chainId: 1,
+    abi: chainId === 42161 ? rewardsAbiArbitrum : rewardsAbi,
+    address: `0x${multirewardsAddress.split("x")[1]}`,
+    chainId: chainId,
     functionName: "totalSupply",
     query: {
       refetchIntervalInBackground: false,
@@ -56,14 +62,14 @@ export default function Statistics() {
   useEffect(() => {
     if (totalSupplyNew && statistics && cashBackPoolOverview && prices) {
       setTvl(
-        parseFloat(cashBackPoolOverview.totalTBANKStakedHuman) * prices.TBANK +
-          (parseFloat(totalSupplyNew.toString()) * taoPrice) / 1e9 +
+        //to fix in backend
+        // parseFloat(cashBackPoolOverview.totalTBANKStakedHuman) * prices.TBANK +
+        (parseFloat(totalSupplyNew.toString()) * taoPrice) / 1e9 +
           parseFloat(statistics.tvl)
       )
       setStakedWtao((parseFloat(totalSupplyNew.toString()) * taoPrice) / 1e9)
     }
   }, [taoPrice, statistics, prices, cashBackPoolOverview, totalSupplyNew])
-
 
   const totalSupply = useReadContract({
     abi: erc20Abi,
@@ -82,7 +88,32 @@ export default function Statistics() {
 
   return (
     <NextIntlClientProvider locale="en">
-      <div className="container items-center p-10 text-sm">
+      <div className="container items-center px-10 pb-10 pt-20 text-sm">
+        <div className="absolute left-0 top-[5.75rem]  z-50 flex w-full flex-col items-center justify-center gap-6 py-1 text-center">
+          <div
+            className="flex items-center justify-center
+					rounded-xl border-[0.5px] border-[#3FEAC1] border-opacity-20 bg-opacity-20 px-2 py-[4px] backdrop-blur-sm"
+          >
+            <Link
+              href={"/statistics/"}
+              className="z-50 rounded-lg bg-white bg-opacity-[10%] px-2 py-[5px] text-[#BAF7E9] opacity-80"
+            >
+              Agregated Stats
+            </Link>
+            <Link
+              href={"/statistics/ethereum"}
+              className="z-50 rounded-lg p-2 text-[#BAF7E9] opacity-80"
+            >
+              Ethereum
+            </Link>
+            <Link
+              href={"/statistics/arbitrum"}
+              className="z-50 rounded-lg p-2 text-[#BAF7E9] opacity-80"
+            >
+              Arbitrum
+            </Link>
+          </div>
+        </div>
         {statistics && (
           <>
             <div className="grid auto-rows-max grid-cols-2 gap-4 lg:grid-cols-4	">

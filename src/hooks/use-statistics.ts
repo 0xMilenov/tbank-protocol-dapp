@@ -51,8 +51,8 @@ export type Statistics = {
   }[]
 }
 
-export default function useStatistics() {
-  const apiUrl = useApiUrl()
+export default function useStatistics(chainId: number | undefined = undefined) {
+  const apiUrl = useApiUrl(chainId)
 
   const [statistics, setStatistics] = useState<Statistics | undefined>(
     undefined
@@ -63,6 +63,7 @@ export default function useStatistics() {
       .then((res) => res.json())
       .then((data) => {
         if (data.data) {
+          console.log(data.data[0].data)
           setIsLoading(false)
           setStatistics(data.data[0].data)
         }
