@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import RamsesNew from "@/assets/icons/ramses-new.svg"
+import TaoNew from "@/assets/icons/tao-new.svg"
 import { Forward, PlusSquare, SendHorizonal } from "lucide-react"
 import {
   erc20Abi,
@@ -124,7 +125,7 @@ export default function CashbackPoolStake({
     <div className="flex w-[20rem] flex-col items-center gap-4 md:w-full">
       <StatisticsCard title="" className="mt-4 w-full sm:mt-0">
         <Image
-          src={RamsesNew}
+          src={TaoNew}
           alt="ramses-new"
           width={40}
           height={40}
@@ -133,8 +134,9 @@ export default function CashbackPoolStake({
         <div className="py-2 text-xl text-[#BAF7E9]">Stake/Unstake</div>
         <div className="mb-4 text-pretty text-xs text-[#BAF7E9]">
           Stake <span className="text-taolime">TBANK</span> and start collecting
-          <span className="text-taolime"> taoUSD </span> rewards, accrued from
-          the protocol fees and distributed to the stakers.
+          <span className="text-taolime"> taoUSD </span> or{" "}
+          <span className="text-taolime"> wTAO </span> rewards, accrued from the
+          protocol fees and distributed to the stakers.
         </div>
       </StatisticsCard>
       <StatisticsCard title="Stake" description="" className="w-full">
