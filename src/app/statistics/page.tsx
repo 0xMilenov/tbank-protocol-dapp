@@ -17,7 +17,7 @@ import useAbi from "@/hooks/use-abi"
 import useCashBackPool from "@/hooks/use-cashback-pool"
 import useInternalChainId from "@/hooks/use-internal-chain-id"
 import usePrices from "@/hooks/use-prices"
-import useStatistics from "@/hooks/use-statistics"
+import useStatistics, { Statistics as StatsType } from "@/hooks/use-statistics"
 import { useTaoPrice } from "@/hooks/use-tao-price"
 import FloatToCurrency from "@/components/ui/floatToCurrency"
 import GradientSeparator from "@/components/ui/gradient-separator"
@@ -28,7 +28,10 @@ import StatisticsCard from "@/components/ui/statistics-card"
 import CollateralStatistics from "@/components/layout/collateral-statistics"
 
 export default function Statistics() {
-  const { statistics, isLoading } = useStatistics()
+  const { statistics: ethStats, isLoading } = useStatistics(1)
+  const { statistics: arbiStats, isLoading: isLoading2 } = useStatistics(42161)
+
+  const [statistics, setStatistics] = useState<StatsType>()
 
   const mintableTokenAbi = useAbi("MintableToken")
 
@@ -43,10 +46,19 @@ export default function Statistics() {
     multiRewardsByChainId[chainId as keyof typeof multiRewardsByChainId] ??
     multiRewardsByChainId[1]
 
-  const { data: totalSupplyNew } = useReadContract({
-    abi: chainId === 42161 ? rewardsAbiArbitrum : rewardsAbi,
-    address: `0x${multirewardsAddress.split("x")[1]}`,
-    chainId: chainId,
+  const { data: totalSupplyEth } = useReadContract({
+    abi: rewardsAbi,
+    address: `0x${multiRewardsByChainId[1].split("x")[1]}`,
+    chainId: 1,
+    functionName: "totalSupply",
+    query: {
+      refetchIntervalInBackground: false,
+    },
+  })
+  const { data: totalSupplyArbi } = useReadContract({
+    abi: rewardsAbiArbitrum,
+    address: `0x${multiRewardsByChainId[42161].split("x")[1]}`,
+    chainId: 42161,
     functionName: "totalSupply",
     query: {
       refetchIntervalInBackground: false,
@@ -59,24 +71,109 @@ export default function Statistics() {
   // const TVL = multirewards.getTVL()
 
   // let TVL: number
+  const sumStrings = (a: string, b: string) => {
+    return (parseFloat(a) + parseFloat(b)).toString()
+  }
+
   useEffect(() => {
-    if (totalSupplyNew && statistics && cashBackPoolOverview && prices) {
+    if (ethStats && arbiStats) {
+      setStatistics({
+        tvl: sumStrings(ethStats.tvl, arbiStats.tvl),
+        circulatingTUSD: sumStrings(
+          ethStats.circulatingTUSD,
+          arbiStats.circulatingTUSD
+        ),
+        tusdInStabilityPool: sumStrings(
+          ethStats.tusdInStabilityPool,
+          arbiStats.tusdInStabilityPool
+        ),
+        TBANKinCashbackPool: sumStrings(
+          ethStats.TBANKinCashbackPool,
+          arbiStats.TBANKinCashbackPool
+        ),
+        totalProtocolFees: sumStrings(
+          ethStats.totalProtocolFees,
+          arbiStats.totalProtocolFees
+        ),
+        totalVaultsCreated:
+          ethStats.totalVaultsCreated + arbiStats.totalVaultsCreated,
+        avgCollateralPerVault: (
+          (parseFloat(ethStats.avgCollateralPerVault) +
+            parseFloat(arbiStats.avgCollateralPerVault)) /
+          2
+        ).toString(),
+        avgDebtPerVault: (
+          (parseFloat(ethStats.avgDebtPerVault) +
+            parseFloat(arbiStats.avgDebtPerVault)) /
+          2
+        ).toString(),
+        collateralBackingPerTusd: sumStrings(
+          ethStats.collateralBackingPerTusd,
+          arbiStats.collateralBackingPerTusd
+        ),
+        maxDebtPerHour: sumStrings(
+          ethStats.maxDebtPerHour,
+          arbiStats.maxDebtPerHour
+        ),
+        tusdLeftToBorrowInCurrentHour: sumStrings(
+          ethStats.tusdLeftToBorrowInCurrentHour,
+          arbiStats.tusdLeftToBorrowInCurrentHour
+        ),
+        tusdHardCap: sumStrings(ethStats.tusdHardCap, arbiStats.tusdHardCap),
+        currentDebtCeilingPercentage: sumStrings(
+          ethStats.currentDebtCeilingPercentage,
+          arbiStats.currentDebtCeilingPercentage
+        ),
+        healthFactor: {
+          min: ethStats.healthFactor.min + arbiStats.healthFactor.min,
+          max: ethStats.healthFactor.max + arbiStats.healthFactor.max,
+          avg: ethStats.healthFactor.avg + arbiStats.healthFactor.avg,
+          redemptionLimit: sumStrings(
+            ethStats.healthFactor.redemptionLimit,
+            arbiStats.healthFactor.redemptionLimit
+          ),
+        },
+        vaultsUnderHealthFactorLimit:
+          ethStats.vaultsUnderHealthFactorLimit.concat(
+            arbiStats.vaultsUnderHealthFactorLimit
+          ),
+        collateralData: ethStats.collateralData.concat(
+          arbiStats.collateralData
+        ),
+      })
+    }
+  }, [ethStats, arbiStats])
+
+  useEffect(() => {
+    if (
+      totalSupplyEth &&
+      totalSupplyArbi &&
+      ethStats &&
+      arbiStats &&
+      cashBackPoolOverview &&
+      prices
+    ) {
       setTvl(
         //to fix in backend
         // parseFloat(cashBackPoolOverview.totalTBANKStakedHuman) * prices.TBANK +
-        (parseFloat(totalSupplyNew.toString()) * taoPrice) / 1e9 +
-          parseFloat(statistics.tvl)
+        (parseFloat(totalSupplyEth.toString()) * taoPrice) / 1e9 +
+          parseFloat(ethStats.tvl) +
+          (parseFloat(totalSupplyArbi.toString()) * taoPrice) / 1e9 +
+          parseFloat(arbiStats.tvl)
       )
-      setStakedWtao((parseFloat(totalSupplyNew.toString()) * taoPrice) / 1e9)
+      setStakedWtao(
+        (parseFloat(totalSupplyEth.toString()) * taoPrice) / 1e9 +
+          (parseFloat(totalSupplyArbi.toString()) * taoPrice) / 1e9
+      )
     }
-  }, [taoPrice, statistics, prices, cashBackPoolOverview, totalSupplyNew])
-
-  const totalSupply = useReadContract({
-    abi: erc20Abi,
-    address: mintableTokenAbi.address,
-    chainId: chainId,
-    functionName: "totalSupply",
-  })
+  }, [
+    taoPrice,
+    ethStats,
+    arbiStats,
+    prices,
+    cashBackPoolOverview,
+    totalSupplyEth,
+  ])
 
   if (isLoading) {
     return (
@@ -124,10 +221,10 @@ export default function Statistics() {
               <StatisticsCard title="Staked wTAO" className="text-[#BAF7E9]">
                 <div className="flex flex-col items-start ">
                   <FloatToCurrency>{stakedWtao}</FloatToCurrency>
-                  {totalSupplyNew ? (
+                  {totalSupplyEth ? (
                     <span className="text-sm opacity-70">
                       {(
-                        parseFloat(totalSupplyNew.toString()) / 1e9
+                        parseFloat(totalSupplyEth.toString()) / 1e9
                       ).toLocaleString("en-US", {
                         maximumFractionDigits: 18,
                       })}{" "}
