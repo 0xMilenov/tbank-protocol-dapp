@@ -158,12 +158,12 @@ export default function Statistics() {
         // parseFloat(cashBackPoolOverview.totalTBANKStakedHuman) * prices.TBANK +
         (parseFloat(totalSupplyEth.toString()) * taoPrice) / 1e9 +
           parseFloat(ethStats.tvl) +
-          (parseFloat(totalSupplyArbi.toString()) * taoPrice) / 1e9 +
+          (parseFloat(totalSupplyArbi.toString()) * taoPrice) / 1e18 +
           parseFloat(arbiStats.tvl)
       )
       setStakedWtao(
         (parseFloat(totalSupplyEth.toString()) * taoPrice) / 1e9 +
-          (parseFloat(totalSupplyArbi.toString()) * taoPrice) / 1e9
+          (parseFloat(totalSupplyArbi.toString()) * taoPrice) / 1e18
       )
     }
   }, [
@@ -221,10 +221,11 @@ export default function Statistics() {
               <StatisticsCard title="Staked wTAO" className="text-[#BAF7E9]">
                 <div className="flex flex-col items-start ">
                   <FloatToCurrency>{stakedWtao}</FloatToCurrency>
-                  {totalSupplyEth ? (
+                  {totalSupplyEth && totalSupplyArbi ? (
                     <span className="text-sm opacity-70">
                       {(
-                        parseFloat(totalSupplyEth.toString()) / 1e9
+                        parseFloat(totalSupplyEth.toString()) / 1e9 +
+                        parseFloat(totalSupplyArbi.toString()) / 1e18
                       ).toLocaleString("en-US", {
                         maximumFractionDigits: 18,
                       })}{" "}

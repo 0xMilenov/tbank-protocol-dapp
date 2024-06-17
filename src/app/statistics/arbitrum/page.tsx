@@ -28,12 +28,11 @@ import StatisticsCard from "@/components/ui/statistics-card"
 import CollateralStatistics from "@/components/layout/collateral-statistics"
 
 export default function Statistics() {
-	const chainId = 42161
+  const chainId = 42161
 
   const { statistics, isLoading } = useStatistics(chainId)
 
   const mintableTokenAbi = useAbi("MintableToken")
-
 
   const { cashBackPoolOverview, isLoading: cashbackLoading } = useCashBackPool()
   const { prices, isLoading: pricesIsLoading } = usePrices()
@@ -65,10 +64,10 @@ export default function Statistics() {
       setTvl(
         //to fix in backend
         // parseFloat(cashBackPoolOverview.totalTBANKStakedHuman) * prices.TBANK +
-        (parseFloat(totalSupplyNew.toString()) * taoPrice) / 1e9 +
+        (parseFloat(totalSupplyNew.toString()) * taoPrice) / 1e18 +
           parseFloat(statistics.tvl)
       )
-      setStakedWtao((parseFloat(totalSupplyNew.toString()) * taoPrice) / 1e9)
+      setStakedWtao((parseFloat(totalSupplyNew.toString()) * taoPrice) / 1e18)
     }
   }, [taoPrice, statistics, prices, cashBackPoolOverview, totalSupplyNew])
 
@@ -128,7 +127,7 @@ export default function Statistics() {
                   {totalSupplyNew ? (
                     <span className="text-sm opacity-70">
                       {(
-                        parseFloat(totalSupplyNew.toString()) / 1e9
+                        parseFloat(totalSupplyNew.toString()) / 1e18
                       ).toLocaleString("en-US", {
                         maximumFractionDigits: 18,
                       })}{" "}
