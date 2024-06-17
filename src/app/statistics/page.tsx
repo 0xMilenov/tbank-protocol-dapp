@@ -37,7 +37,14 @@ export default function Statistics() {
 
   const chainId = useInternalChainId()
 
-  const { cashBackPoolOverview, isLoading: cashbackLoading } = useCashBackPool()
+  const {
+    cashBackPoolOverview: cashBackPoolOverviewETH,
+    isLoading: cashbackLoading,
+  } = useCashBackPool(1)
+  const {
+    cashBackPoolOverview: cashBackPoolOverviewARBI,
+    isLoading: cashbackLoading2,
+  } = useCashBackPool(42161)
   const { prices, isLoading: pricesIsLoading } = usePrices()
 
   const taoPrice = useTaoPrice()
@@ -150,13 +157,15 @@ export default function Statistics() {
       totalSupplyArbi &&
       ethStats &&
       arbiStats &&
-      cashBackPoolOverview &&
+      cashBackPoolOverviewARBI &&
+      cashBackPoolOverviewETH &&
       prices
     ) {
       setTvl(
         //to fix in backend
-        // parseFloat(cashBackPoolOverview.totalTBANKStakedHuman) * prices.TBANK +
-        (parseFloat(totalSupplyEth.toString()) * taoPrice) / 1e9 +
+        parseFloat(cashBackPoolOverviewARBI.totalTBANKStakedHuman) *
+          prices.TBANK +
+          (parseFloat(totalSupplyEth.toString()) * taoPrice) / 1e9 +
           parseFloat(ethStats.tvl) +
           (parseFloat(totalSupplyArbi.toString()) * taoPrice) / 1e18 +
           parseFloat(arbiStats.tvl)
@@ -171,7 +180,8 @@ export default function Statistics() {
     ethStats,
     arbiStats,
     prices,
-    cashBackPoolOverview,
+    cashBackPoolOverviewETH,
+    cashBackPoolOverviewARBI,
     totalSupplyEth,
   ])
 
