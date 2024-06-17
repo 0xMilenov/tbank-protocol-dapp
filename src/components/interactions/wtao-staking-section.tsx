@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import RamsesNew from "@/assets/icons/ramses-new.svg"
 import TaoNew from "@/assets/icons/tao-new.svg"
+import WtaoNew from "@/assets/icons/wtao-new.svg"
 import { useWeb3Modal } from "@web3modal/wagmi/react"
 import { erc20Abi, parseUnits } from "viem"
 import {
@@ -118,13 +119,15 @@ export default function WtaoStakingSection({
   return (
     <div className="flex w-[20rem] flex-col items-center gap-4 md:w-[50%]">
       <StatisticsCard title="" className="mt-4 w-full sm:mt-0">
-        <Image
-          src={TaoNew}
-          alt="ramses-new"
-          width={40}
-          height={40}
-          className="pb-2 pt-2"
-        />
+        <div className="flex w-fit flex-row items-center justify-between rounded-full border-[1px] border-[#BAF7E9] border-opacity-20 px-2 ">
+          <Image
+            src={WtaoNew}
+            alt="ramses-new"
+            width={25}
+            height={25}
+            className="rounded-xl pb-2 pt-2 invert"
+          />
+        </div>
         <div className="py-2 text-xl text-[#BAF7E9]">Stake/Unstake</div>
         <div className="mb-4 text-pretty text-xs text-[#BAF7E9]">
           Put your <span className="text-taolime">wTAO</span> to work with our
