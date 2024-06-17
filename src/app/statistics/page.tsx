@@ -165,6 +165,8 @@ export default function Statistics() {
         //to fix in backend
         parseFloat(cashBackPoolOverviewARBI.totalTBANKStakedHuman) *
           prices.TBANK +
+          parseFloat(cashBackPoolOverviewETH.totalTBANKStakedHuman) *
+            prices.TBANK +
           (parseFloat(totalSupplyEth.toString()) * taoPrice) / 1e9 +
           parseFloat(ethStats.tvl) +
           (parseFloat(totalSupplyArbi.toString()) * taoPrice) / 1e18 +

@@ -19,6 +19,8 @@ import {
 import { NextIntlClientProvider } from "next-intl"
 import { useReadContract } from "wagmi"
 
+import { multiRewardsByChainId } from "@/config/blockchain"
+import rewardsAbiArbitrum from "@/lib/rewardsAbiArbitrum.json"
 import rewardsAbi from "@/lib/rewardsApi.json"
 import useCashBackPool from "@/hooks/use-cashback-pool"
 import useInternalChainId from "@/hooks/use-internal-chain-id"
@@ -48,14 +50,27 @@ export default function Home() {
   } = useStatistics(42161)
   const { cashBackPoolOverview, isLoading: cashbackLoading } =
     useCashBackPool(42161)
+  const {
+    cashBackPoolOverview: cashBackPoolOverviewETH,
+    isLoading: cashbackLoadingETH,
+  } = useCashBackPool(1)
   const multirewards = useMultirewardsContract()
   const chainId = useInternalChainId()
   const taoPrice = useTaoPrice()
 
-  const { data: totalSupply } = useReadContract({
+  const { data: totalSupplyEth } = useReadContract({
     abi: rewardsAbi,
-    address: "0x3E0858F65aBF8606103f2c6B98138E4208cC795B",
+    address: `0x${multiRewardsByChainId[1].split("x")[1]}`,
     chainId: 1,
+    functionName: "totalSupply",
+    query: {
+      refetchIntervalInBackground: false,
+    },
+  })
+  const { data: totalSupplyArbi } = useReadContract({
+    abi: rewardsAbiArbitrum,
+    address: `0x${multiRewardsByChainId[42161].split("x")[1]}`,
+    chainId: 42161,
     functionName: "totalSupply",
     query: {
       refetchIntervalInBackground: false,
@@ -67,10 +82,19 @@ export default function Home() {
   // const TVL = multirewards.getTVL()
   // let TVL: number
   useEffect(() => {
-    if (totalSupply && statistics) {
-      setTvl((parseFloat(totalSupply.toString()) * taoPrice) / 1e9)
+    if (totalSupplyArbi && totalSupplyEth && statistics && statisticsArbitrum) {
+      setTvl(
+        (parseFloat(totalSupplyArbi.toString()) * taoPrice) / 1e18 +
+          (parseFloat(totalSupplyEth.toString()) * taoPrice) / 1e9
+      )
     }
-  }, [taoPrice, statistics])
+  }, [
+    taoPrice,
+    statistics,
+    statisticsArbitrum,
+    totalSupplyEth,
+    totalSupplyArbi,
+  ])
 
   // console.log(statistics)
 
@@ -134,6 +158,7 @@ export default function Home() {
                         cashBackPoolOverview &&
                         statistics &&
                         statisticsArbitrum &&
+                        cashBackPoolOverviewETH &&
                         prices ? (
                           <GradientText>
                             <FloatToCurrency>
@@ -141,6 +166,10 @@ export default function Home() {
                                 cashBackPoolOverview.totalTBANKStakedHuman
                               ) *
                                 prices.TBANK +
+                                parseFloat(
+                                  cashBackPoolOverviewETH.totalTBANKStakedHuman
+                                ) *
+                                  prices.TBANK +
                                 tvll +
                                 parseFloat(statistics.tvl) +
                                 parseFloat(statisticsArbitrum.tvl)}
@@ -201,10 +230,12 @@ export default function Home() {
                                 {tvll}
                               </FloatToCurrency>
                             </GradientText>
-                            {totalSupply ? (
+                            {totalSupplyArbi && totalSupplyEth ? (
                               <span className="text-sm opacity-70">
                                 {(
-                                  parseFloat(totalSupply.toString()) / 1e9
+                                  parseFloat(totalSupplyArbi.toString()) /
+                                    1e18 +
+                                  parseFloat(totalSupplyEth.toString()) / 1e9
                                 ).toLocaleString("en-US", {
                                   maximumFractionDigits: 18,
                                 })}{" "}

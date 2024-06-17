@@ -34,7 +34,8 @@ export default function Statistics() {
 
   const mintableTokenAbi = useAbi("MintableToken")
 
-  const { cashBackPoolOverview, isLoading: cashbackLoading } = useCashBackPool()
+  const { cashBackPoolOverview, isLoading: cashbackLoading } =
+    useCashBackPool(chainId)
   const { prices, isLoading: pricesIsLoading } = usePrices()
 
   const taoPrice = useTaoPrice()
@@ -63,8 +64,8 @@ export default function Statistics() {
     if (totalSupplyNew && statistics && cashBackPoolOverview && prices) {
       setTvl(
         //to fix in backend
-        // parseFloat(cashBackPoolOverview.totalTBANKStakedHuman) * prices.TBANK +
-        (parseFloat(totalSupplyNew.toString()) * taoPrice) / 1e9 +
+        parseFloat(cashBackPoolOverview.totalTBANKStakedHuman) * prices.TBANK +
+          (parseFloat(totalSupplyNew.toString()) * taoPrice) / 1e9 +
           parseFloat(statistics.tvl)
       )
       setStakedWtao((parseFloat(totalSupplyNew.toString()) * taoPrice) / 1e9)
