@@ -208,7 +208,7 @@ export default function VaultBorrowRepay({ vault }: { vault: VaultInfo }) {
                 }}
               >
                 <PlusSquare className="h-6 w-6" />
-                <div>
+                <div className="text-base">
                   Max Borrow:{" "}
                   <code>
                     {maxWithdrawable} {symbol}
