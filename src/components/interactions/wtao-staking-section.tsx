@@ -191,24 +191,23 @@ export default function WtaoStakingSection({
                 </div>
               </div>
 
-              <div className="mb-4 mt-2">
+              <div className="justify-begin mb-4 mt-2 flex w-full flex-row items-center gap-6">
                 <StyledButton onClick={handleSubmit}>
                   <div className="flex items-center justify-center space-x-2 text-sm font-semibold">
                     {isPending || hash ? "Pending..." : null}
                     <div>{address ? label : "Connect Wallet"}</div>
                   </div>
                 </StyledButton>
+                {true && (
+                  <TxInfo
+                    title={title}
+                    description={description}
+                    txHash={hash}
+                  ></TxInfo>
+                )}
               </div>
             </div>
           </div>
-
-          {hash && (
-            <TxInfo
-              title={title}
-              description={description}
-              txHash={hash}
-            ></TxInfo>
-          )}
         </div>
       </StatisticsCard>
       <WtaoUnstakePart />

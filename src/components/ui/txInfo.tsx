@@ -18,12 +18,9 @@ export default function TxInfo({
   txHash?: string
 }) {
   return (
-    <div className="dialog-container fixed right-0  top-0 z-50 mr-4 mt-4 min-w-64 cursor-pointer rounded-md text-left">
-      <div className="rounded-md bg-color_2 p-4 leading-4">
-        <div className="flex items-center justify-between space-x-2">
-          <div>
-            <Spinner />
-          </div>
+    <div className="dialog-container z-50 min-w-64 cursor-pointer rounded-md text-left text-base">
+      <div className="bg-color_2 rounded-md leading-4">
+        <div className="flex items-center justify-between">
           <div>
             <h2 className="tracking-tight">{title}</h2>
             <p className="text-muted-foreground">{description}</p>
