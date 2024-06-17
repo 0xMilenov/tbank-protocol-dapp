@@ -277,7 +277,7 @@ export default function Statistics() {
                 </FloatToCurrency>
               </StatisticsCard>
             </div>
-            <div className="mt-4">
+            {/* <div className="mt-4">
               <StatisticsCard
                 title="Collaterals Statistics"
                 className="text-[#BAF7E9]"
@@ -286,7 +286,7 @@ export default function Statistics() {
                   collateralData={statistics.collateralData}
                 ></CollateralStatistics>
               </StatisticsCard>
-            </div>
+            </div> */}
           </>
         )}
       </div>
