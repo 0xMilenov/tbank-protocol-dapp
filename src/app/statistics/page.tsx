@@ -185,7 +185,7 @@ export default function Statistics() {
     totalSupplyEth,
   ])
 
-  if (isLoading) {
+  if (isLoading || isLoading2) {
     return (
       <div className="container mt-20 items-center p-10 text-center text-sm">
         <Spinner />

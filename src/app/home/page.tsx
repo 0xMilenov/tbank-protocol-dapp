@@ -42,7 +42,8 @@ import Loading from "../vaults/loading"
 export default function Home() {
   const { prices, isLoading } = usePrices()
   const { statistics, isLoading: statisticsLoading } = useStatistics()
-  const { cashBackPoolOverview, isLoading: cashbackLoading } = useCashBackPool()
+  const { cashBackPoolOverview, isLoading: cashbackLoading } =
+    useCashBackPool(42161)
   const multirewards = useMultirewardsContract()
   const chainId = useInternalChainId()
   const taoPrice = useTaoPrice()
