@@ -99,7 +99,7 @@ export default function Statistics() {
               href={"/statistics/"}
               className="z-50 rounded-lg p-2 text-[#BAF7E9] opacity-80"
             >
-              Agregated Stats
+              Aggregated Stats
             </Link>
             <Link
               href={"/statistics/ethereum"}
