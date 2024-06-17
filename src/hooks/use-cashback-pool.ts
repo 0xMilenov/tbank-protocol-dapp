@@ -20,11 +20,11 @@ export type CashbackPoolStakingOverview = {
 export default function useCashBackPool(
   chainIdParam: number | undefined = undefined
 ) {
-  const apiUrl = useApiUrl()
   let chainId = useChainId()
   if (chainIdParam) {
     chainId = chainIdParam
   }
+  const apiUrl = useApiUrl(chainId)
   const { address } = useAccount()
 
   const [cashBackPoolOverview, setCashBackPoolOverview] = useState<

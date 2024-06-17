@@ -41,7 +41,11 @@ import Loading from "../vaults/loading"
 
 export default function Home() {
   const { prices, isLoading } = usePrices()
-  const { statistics, isLoading: statisticsLoading } = useStatistics()
+  const { statistics, isLoading: statisticsLoading } = useStatistics(1)
+  const {
+    statistics: statisticsArbitrum,
+    isLoading: statisticsLoadingArbitrum,
+  } = useStatistics(42161)
   const { cashBackPoolOverview, isLoading: cashbackLoading } =
     useCashBackPool(42161)
   const multirewards = useMultirewardsContract()
@@ -129,6 +133,7 @@ export default function Home() {
                         {(!isLoading || !cashbackLoading) &&
                         cashBackPoolOverview &&
                         statistics &&
+                        statisticsArbitrum &&
                         prices ? (
                           <GradientText>
                             <FloatToCurrency>
@@ -137,7 +142,8 @@ export default function Home() {
                               ) *
                                 prices.TBANK +
                                 tvll +
-                                parseFloat(statistics.tvl)}
+                                parseFloat(statistics.tvl) +
+                                parseFloat(statisticsArbitrum.tvl)}
                             </FloatToCurrency>
                           </GradientText>
                         ) : (
@@ -254,10 +260,13 @@ export default function Home() {
                         Market Cap
                       </div>
                       <div>
-                        {statistics && !statisticsLoading ? (
+                        {statistics &&
+                        statisticsArbitrum &&
+                        !statisticsLoading ? (
                           <GradientText>
                             <FloatToCurrency>
-                              {statistics.circulatingTUSD}
+                              {parseFloat(statistics.circulatingTUSD) +
+                                parseFloat(statisticsArbitrum.circulatingTUSD)}
                             </FloatToCurrency>
                           </GradientText>
                         ) : (
