@@ -186,11 +186,13 @@ export default function WtaoUnstakePart() {
 
         <GradientSeparator className="mb-8 mt-4" />
 
-        <GradientText>Withdraw requests</GradientText>
+        <GradientText>
+          <span className="text-lg">Withdraw requests</span>
+        </GradientText>
 
         {stakingContract?.stakerWithdrawRequests &&
         stakingContract.stakerWithdrawRequests.length > 0 ? (
-          <div className="mt-4 pb-4">
+          <div className="mt-4 pb-4 text-sm">
             <div className="grid grid-cols-3 items-center gap-2">
               <div className="text-slate-300">Amount</div>
               <div className="text-slate-300">Requested at</div>
@@ -201,7 +203,7 @@ export default function WtaoUnstakePart() {
               {stakingContract.stakerWithdrawRequests.map((request, index) => {
                 return (
                   <div key={index}>
-                    <div className="grid grid-cols-3 items-center gap-2">
+                    <div className="grid grid-cols-3 items-center gap-2 text-sm">
                       <div>
                         <FloatToCurrency currency="">
                           {formatUnits(
@@ -234,9 +236,7 @@ export default function WtaoUnstakePart() {
             </>
           </div>
         ) : (
-          <div className="mt-4 pb-4 text-base">
-            No pending withdraw requests
-          </div>
+          <div className="mt-4 pb-4 text-sm">No pending withdraw requests</div>
         )}
 
         {hash && (

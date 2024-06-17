@@ -514,38 +514,6 @@ export default function Home() {
                 </div>
               </div>
             </StatisticsCard>
-            <StatisticsCard title="" className="mt-4 w-full text-sm md:mt-0">
-              <div className="pb-2 pt-2 text-sm">
-                <Image
-                  src={RamsesNew}
-                  alt="ramses-new"
-                  width={40}
-                  height={40}
-                />
-                <div className="py-2 text-lg text-[#BAF7E9]">
-                  Provide liquidity on{" "}
-                  <span className="text-taolime">RAMSES</span> and earn up to{" "}
-                  <GradientText>100% APR</GradientText>
-                  <br />
-                  <span className="text-sm opacity-70">
-                    No impermanent loss, perfect for stablecoin farmers
-                  </span>
-                </div>
-                <GradientSeparator className="mt-2" />
-
-                <StyledButton
-                  link="https://app.ramses.exchange/manage/v1/0xe23e87fe9266779aa3bec589a0c9f365d09926d9"
-                  className=""
-                >
-                  <div className="flex items-center space-x-2 px-4 font-semibold">
-                    <div>
-                      <ExternalLink />
-                    </div>
-                    <div>Provide Liquidity</div>
-                  </div>
-                </StyledButton>
-              </div>
-            </StatisticsCard>
 
             <StatisticsCard title="" className="mt-4 w-full text-sm md:mt-0">
               <div className="pb-2 pt-2 text-sm">

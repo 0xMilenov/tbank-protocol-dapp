@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import RamsesNew from "@/assets/icons/ramses-new.svg"
+import TaoNew from "@/assets/icons/tao-new.svg"
 import { useWeb3Modal } from "@web3modal/wagmi/react"
 import { erc20Abi, parseUnits } from "viem"
 import {
@@ -118,7 +119,7 @@ export default function WtaoStakingSection({
     <div className="flex w-[20rem] flex-col items-center gap-4 md:w-[50%]">
       <StatisticsCard title="" className="mt-4 w-full sm:mt-0">
         <Image
-          src={RamsesNew}
+          src={TaoNew}
           alt="ramses-new"
           width={40}
           height={40}
