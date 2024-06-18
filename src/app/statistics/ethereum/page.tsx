@@ -117,7 +117,7 @@ export default function Statistics() {
         </div>
         {statistics && (
           <>
-            <div className="grid auto-rows-max grid-cols-2 gap-4 lg:grid-cols-4	">
+            <div className="grid auto-rows-max grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4	">
               <StatisticsCard title="Total TVL" className="text-[#BAF7E9]">
                 <FloatToCurrency>{tvll}</FloatToCurrency>
                 <div className="pb-4" />
