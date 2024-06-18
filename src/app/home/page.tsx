@@ -6,7 +6,6 @@ import Image from "next/image"
 import ArcsChart from "@/assets/icons/arcs-chart.svg"
 import RamsesNew from "@/assets/icons/ramses-new.svg"
 import StopWatch from "@/assets/icons/stopwatch.svg"
-import TaoNew from "@/assets/icons/tao-new.svg"
 import WorldShield from "@/assets/icons/world-shield.svg"
 import WtaoNew from "@/assets/icons/wtao-new.svg"
 import {
@@ -507,7 +506,15 @@ export default function Home() {
             ></StatisticsCard>
             <StatisticsCard title="" className="mt-4 w-full text-sm md:mt-0">
               <div className="pb-2 pt-2 text-sm">
-                <Image src={TaoNew} alt="ramses-new" width={40} height={40} />
+                <div className="flex w-fit flex-row items-center justify-between rounded-full border-[1px] border-[#BAF7E9] border-opacity-20 px-2 ">
+                  <Image
+                    src={WtaoNew}
+                    alt="ramses-new"
+                    width={25}
+                    height={25}
+                    className="rounded-xl pb-2 pt-2 invert"
+                  />
+                </div>
 
                 <div className="pb-2 pt-4 text-[#BAF7E9]">
                   <p className="text-lg">Got your TBANK on Ethereum?</p>
@@ -555,7 +562,15 @@ export default function Home() {
 
             <StatisticsCard title="" className="mt-4 w-full text-sm md:mt-0">
               <div className="pb-2 pt-2 text-sm">
-                <Image src={TaoNew} alt="ramses-new" width={40} height={40} />
+                <div className="flex w-fit flex-row items-center justify-between rounded-full border-[1px] border-[#BAF7E9] border-opacity-20 px-2 ">
+                  <Image
+                    src={WtaoNew}
+                    alt="ramses-new"
+                    width={25}
+                    height={25}
+                    className="rounded-xl pb-2 pt-2 invert"
+                  />
+                </div>
                 <div className="pb-2 pt-4 text-[#BAF7E9]">
                   <div className="pb-1 text-lg">
                     Under invested in{" "}

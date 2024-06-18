@@ -10,7 +10,7 @@ export default function StakeTao() {
 
   return (
     <NextIntlClientProvider locale="en">
-      <div className="container items-center pb-10 pt-16 text-center text-sm">
+      <div className="container items-center pb-10 pt-16 text-center text-sm ">
         <div className="mt-4 text-left text-sm transition-all duration-200 ease-in-out">
           <StakeWtao />
         </div>
