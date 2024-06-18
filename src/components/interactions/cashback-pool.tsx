@@ -151,8 +151,8 @@ export default function CashbackPool() {
                 <TokenIcon symbol="taoUSD" />
               </div>
             </div>
-            <div className="text-s4 mb-3 flex space-x-4">
-              <div className="flex space-x-4 text-sm">
+            <div className="mb-3 flex text-sm">
+              <div className="flex pt-2 text-sm">
                 <StyledButton
                   isLoading={isPending === true}
                   className="flex flex-1"

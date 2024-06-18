@@ -363,13 +363,23 @@ export default function CashbackPoolStake({
                   decimals
                 ) {
                   if (addDisabled && amount && collateral) {
-                    writeContract({
-                      abi: tbankStakingAbi.abi,
-                      address: tbankStakingAbi.address,
-                      chainId: chainId,
-                      functionName: "unstake",
-                      args: [parseUnits(amount, decimals)],
-                    })
+                    if (chainId === 1) {
+                      writeContract({
+                        abi: tbankStakingAbi.abi,
+                        address: tbankStakingAbi.address,
+                        chainId: chainId,
+                        functionName: "withdraw",
+                        args: [parseUnits(amount, decimals)],
+                      })
+                    } else {
+                      writeContract({
+                        abi: tbankStakingAbi.abi,
+                        address: tbankStakingAbi.address,
+                        chainId: chainId,
+                        functionName: "unstake",
+                        args: [parseUnits(amount, decimals)],
+                      })
+                    }
                   }
 
                   if (removeDisabled && amount && collateral) {

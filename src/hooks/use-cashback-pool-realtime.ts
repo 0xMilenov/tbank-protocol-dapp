@@ -1,48 +1,70 @@
-"use client";
+"use client"
 
-import { useEffect, useState } from "react";
-import useApiUrl from "./use-api-url";
-import useInternalChainId from "./use-internal-chain-id";
-import useAbi from "./use-abi";
-import { UseReadContractReturnType, useAccount, useBalance, useReadContract, useReadContracts } from "wagmi";
-import { erc20Abi } from "viem";
-import { nativeWrappedTokens } from "@/config/blockchain";
+import { useEffect, useState } from "react"
+import { erc20Abi } from "viem"
+import {
+  useAccount,
+  useBalance,
+  useReadContract,
+  UseReadContractReturnType,
+  useReadContracts,
+} from "wagmi"
 
-export default function useCashBackPoolRealTime(customAddress: `0x${string}` = "0x") {
+import { nativeWrappedTokens } from "@/config/blockchain"
 
-    const { address } = useAccount();
-    const TBankStakingAbi = useAbi("TBANKStaking");
-    const chainId = useInternalChainId();
+import useAbi from "./use-abi"
+import useApiUrl from "./use-api-url"
+import useInternalChainId from "./use-internal-chain-id"
 
-    const results = useReadContracts({
-        contracts: [
-            {
-                abi: TBankStakingAbi?.abi,
-                address: TBankStakingAbi?.address,
-                functionName: "stakes",
-                args: [(customAddress !== "0x") ? customAddress : (address ?? "0x")],
-                chainId: chainId,
-            },
-            {
-                abi: TBankStakingAbi?.abi,
-                address: TBankStakingAbi?.address,
-                functionName: "getUnpaidStableCoinGain",
-                args: [(customAddress !== "0x") ? customAddress : (address ?? "0x")],
-                chainId: chainId,
-            },
-        ],
-        query: {
-            refetchInterval: 5000,
-            refetchIntervalInBackground: true,
-        }
-    });
+export default function useCashBackPoolRealTime(
+  customAddress: `0x${string}` = "0x"
+) {
+  const { address } = useAccount()
+  const TBankStakingAbi = useAbi("TBANKStaking")
+  const chainId = useInternalChainId()
 
-    const stake = results.data?.[0].result as bigint;
-    const rewards = results.data?.[1].result as bigint;
+  const results = useReadContracts({
+    contracts: [
+      {
+        abi: TBankStakingAbi?.abi,
+        address: TBankStakingAbi?.address,
+        functionName: "stakes",
+        args: [customAddress !== "0x" ? customAddress : address ?? "0x"],
+        chainId: chainId,
+      },
+      {
+        abi: TBankStakingAbi?.abi,
+        address: TBankStakingAbi?.address,
+        functionName: "getUnpaidStableCoinGain",
+        args: [customAddress !== "0x" ? customAddress : address ?? "0x"],
+        chainId: chainId,
+      },
+      {
+        abi: TBankStakingAbi?.abi,
+        address: TBankStakingAbi?.address,
+        functionName: "balanceOf",
+        args: [customAddress !== "0x" ? customAddress : address ?? "0x"],
+        chainId: chainId,
+      },
+    ],
+    query: {
+      refetchInterval: 5000,
+      refetchIntervalInBackground: true,
+    },
+  })
 
-    return {
-        stake,
-        rewards,
-        isLoading: results.isLoading,
-    }
+  let stake
+  const rewards = results.data?.[1].result as bigint
+
+  if (chainId === 1) {
+    stake = results.data?.[2].result as bigint
+  } else {
+    stake = results.data?.[0].result as bigint
+  }
+
+  return {
+    stake,
+    rewards,
+    isLoading: results.isLoading,
+  }
 }
