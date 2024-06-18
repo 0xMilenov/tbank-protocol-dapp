@@ -119,8 +119,8 @@ export default function Home() {
     <NextIntlClientProvider locale="en">
       {/* <PageTopNav>Home</PageTopNav> */}
       <div className="container items-center overflow-hidden text-sm">
-        <div className="mt-10 flex flex-col items-start justify-center gap-4 md:flex-row">
-          <div className="flex w-[20rem] flex-col items-center justify-start gap-4 text-base md:w-[50%]">
+        <div className="mt-10 flex flex-col items-start justify-center gap-4 md:flex-row md:items-start">
+          <div className="flex w-full flex-col items-center justify-start gap-4 text-base md:w-[50%]">
             <StatisticsCard title="Quick Stats" className="w-full">
               <GradientSeparator className="" />
               <div className="grid grid-cols-2 justify-between gap-4 ">
@@ -500,7 +500,7 @@ export default function Home() {
               </div>
             </StatisticsCard>
           </div>
-          <div className="flex w-[20rem] flex-col items-center justify-start gap-2  text-base md:w-[50%]">
+          <div className="flex w-full flex-col items-center justify-start gap-2  text-base md:w-[50%]">
             <StatisticsCard
               title="Quick Actions"
               className="mt-4 w-full pb-0 text-sm md:mt-0"
@@ -518,7 +518,7 @@ export default function Home() {
                   </div>
                 </div>
                 <GradientSeparator className="mb-2 mt-2" />
-                <div className="flex flex-col items-start gap-2 font-semibold md:flex-row md:items-center md:gap-0 md:space-x-2">
+                <div className="flex flex-col items-center gap-2 font-semibold md:flex-row md:items-start md:items-center md:gap-0 md:space-x-2">
                   <StyledButton
                     link="https://www.taobridge.io/tbank"
                     className="w-[10.5rem] px-4 md:w-auto"

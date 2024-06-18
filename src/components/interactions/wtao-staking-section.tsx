@@ -117,7 +117,7 @@ export default function WtaoStakingSection({
   }
 
   return (
-    <div className="flex w-[20rem] flex-col items-center gap-4 md:w-[50%]">
+    <div className="flex w-full flex-col items-center gap-4 md:w-[50%]">
       <StatisticsCard title="" className="mt-4 w-full sm:mt-0">
         <div className="flex w-fit flex-row items-center justify-between rounded-full border-[1px] border-[#BAF7E9] border-opacity-20 px-2 ">
           <Image

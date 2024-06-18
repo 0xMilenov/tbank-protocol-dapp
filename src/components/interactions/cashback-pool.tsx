@@ -36,26 +36,26 @@ export default function CashbackPool() {
 
   return (
     <div className="flex w-full flex-col items-center justify-center md:flex-row md:items-start md:space-x-2 lg:space-x-4">
-      <div className="absolute left-0 top-[5.75rem]  z-50 flex w-full flex-col items-center justify-center gap-6 py-1 text-center">
+      <div className="absolute left-0 top-[5.75rem] flex w-full flex-col items-center justify-center gap-6 py-1 text-center">
         <div
           className="flex items-center justify-center
 					rounded-xl border-[0.5px] border-[#3FEAC1] border-opacity-20 bg-opacity-20 px-2 py-[4px] backdrop-blur-sm"
         >
           <Link
             href={"/staking/tao"}
-            className="z-50 rounded-lg p-2 text-[#BAF7E9] opacity-80"
+            className="rounded-lg p-2 text-[#BAF7E9] opacity-80"
           >
             Stake taoUSD
           </Link>
           <Link
             href={"/staking/tbank"}
-            className="z-50 rounded-lg bg-white bg-opacity-[10%] px-2 py-[5px] text-[#BAF7E9] opacity-80"
+            className="rounded-lg bg-white bg-opacity-[10%] px-2 py-[5px] text-[#BAF7E9] opacity-80"
           >
             Stake TBANK
           </Link>
           <Link
             href={"/staking/wtao"}
-            className="z-50 rounded-lg p-2 text-[#BAF7E9] opacity-80"
+            className="rounded-lg p-2 text-[#BAF7E9] opacity-80"
           >
             Stake WTAO
           </Link>
