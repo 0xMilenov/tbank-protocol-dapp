@@ -35,7 +35,10 @@ export default function CalendarComponent() {
       </p>
       {typeof window !== "undefined" &&
         isValidDate(new Date(periodFinishDate)) && (
-          <Calendar value={periodFinishDate || new Date()} />
+          <Calendar
+            value={periodFinishDate || new Date()}
+            className="text-base md:text-lg"
+          />
         )}
     </StatisticsCard>
   )

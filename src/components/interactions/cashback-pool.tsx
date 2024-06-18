@@ -35,7 +35,7 @@ export default function CashbackPool() {
   const chainId = useInternalChainId()
 
   return (
-    <div className="flex w-full flex-row items-start justify-center md:space-x-2 lg:space-x-4">
+    <div className="flex w-full flex-col items-center justify-center md:flex-row md:items-start md:space-x-2 lg:space-x-4">
       <div className="absolute left-0 top-[5.75rem]  z-50 flex w-full flex-col items-center justify-center gap-6 py-1 text-center">
         <div
           className="flex items-center justify-center
@@ -61,11 +61,11 @@ export default function CashbackPool() {
           </Link>
         </div>
       </div>
-      <div className="flex w-1/2 flex-col items-center">
+      <div className="flex w-full flex-col items-center md:w-1/2">
         <CashbackPoolStake className="mt-0 w-full text-sm" />
       </div>
-      <div className="flex w-1/2 flex-col items-center">
-        <StatisticsCard title="" className="w-full pb-4">
+      <div className="flex w-full flex-col items-center md:w-1/2">
+        <StatisticsCard title="" className="mt-4 w-full pb-4 md:mt-0">
           {/* <div className="flex flex-wrap items-center justify-between space-x-4">
           <div className="font-semibold">Est. APR</div>
           <div>
@@ -85,7 +85,7 @@ export default function CashbackPool() {
               </div>
             </div>
 
-            <div className="flex flex-col items-start justify-between text-[#BAF7E9]">
+            <div className="flex flex-col items-start justify-between text-lg text-[#BAF7E9] md:text-xl">
               <div className="text-sm opacity-60">Est. APR</div>
               <div>{data.cashBackPoolOverview?.APR}%</div>
             </div>
