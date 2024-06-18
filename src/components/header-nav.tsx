@@ -14,8 +14,8 @@ import { useAccount, useReadContract } from "wagmi"
 
 import useAbi from "@/hooks/use-abi"
 import useInternalChainId from "@/hooks/use-internal-chain-id"
-import { Button } from "@/components/ui/button"
 
+import { ChainSwitcher } from "./interactions/chain-switcher"
 import SidebarDesktop from "./layout/sidebar-desktop"
 import SidebarMobile from "./layout/sidebar-mobile"
 
@@ -78,6 +78,8 @@ export function HeaderNav() {
                 Connect Wallet
               </p>
             )} */}
+            <ChainSwitcher />
+
             <w3m-button />
           </div>
         </div>

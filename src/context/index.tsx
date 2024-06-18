@@ -24,16 +24,6 @@ createWeb3Modal({
     "--w3m-font-family": "Inter, sans-serif",
   },
   themeMode: "dark",
-  tokens: {
-    42161: {
-      address: "0x966570A84709D693463CDD69dCadb0121b2C9d26",
-      image: "https://app.taobank.ai/logo.png",
-    },
-    1: {
-      address: "0xF6a63bb53f9049e7C6bDCbE1e25A157035EEb657",
-      image: "https://app.taobank.ai/logo.png",
-    },
-  },
 })
 
 export function ContextProvider({
