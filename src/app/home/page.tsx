@@ -95,13 +95,6 @@ export default function Home() {
     totalSupplyArbi,
   ])
 
-  /*
-
-  given prices?.TUSD, we need to render a price deviation percentage like so:
-  if prices.TUSD == 0.98, we should render -2%
-
-  */
-
   const priceDeviation = prices?.TUSD ? prices.TUSD - 1 : 0
   const priceDeviationPercentage = priceDeviation * 100
   const priceDeviationInteger = parseInt(priceDeviationPercentage.toString())
