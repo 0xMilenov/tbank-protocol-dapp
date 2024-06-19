@@ -65,7 +65,6 @@ export default function StakeInfo({ showStake = true, showPending = true }) {
     }
   }, [result, reset])
 
-  console.log(balanceHuman)
 
   return (
     <StatisticsCard className="w-full" title="Quick Stats">
