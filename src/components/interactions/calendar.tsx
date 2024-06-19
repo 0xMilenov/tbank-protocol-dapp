@@ -1,6 +1,5 @@
 "use client"
 
-import React, { useEffect } from "react"
 import Calendar from "react-calendar"
 import { useAccount } from "wagmi"
 
@@ -20,11 +19,10 @@ export default function CalendarComponent() {
 
   const getEpoch = (date: Date) => {
     const startingDate = new Date("2024-06-19")
-    let epoch = 0
-    while (startingDate < date) {
-      epoch++
-      startingDate.setDate(startingDate.getDate() + 10)
-    }
+    const millisecondsInADay = 24 * 60 * 60 * 1000
+    const daysBetween =
+      (date.getTime() - startingDate.getTime()) / millisecondsInADay
+    const epoch = Math.ceil(daysBetween / 10)
     return epoch
   }
 
