@@ -14,8 +14,8 @@ import { useAccount, useReadContract } from "wagmi"
 
 import useAbi from "@/hooks/use-abi"
 import useInternalChainId from "@/hooks/use-internal-chain-id"
-import { Button } from "@/components/ui/button"
 
+import { ChainSwitcher } from "./interactions/chain-switcher"
 import SidebarDesktop from "./layout/sidebar-desktop"
 import SidebarMobile from "./layout/sidebar-mobile"
 
@@ -38,8 +38,8 @@ export function HeaderNav() {
     <div className="header-wrappeer bg-transparent pb-px pt-1 shadow-2xl">
       <div className="absolute top-[5rem] h-[1px] w-full bg-[#3FEAC1] opacity-20"></div>
       <header className="w-full bg-transparent py-4">
-        <div className="container flex items-center justify-evenly px-4">
-          <div className="mr-5 flex-none items-center md:hidden">
+        <div className="container flex items-center justify-evenly px-2 sm:px-4">
+          <div className="mr-1 flex-none items-center sm:mr-5 md:hidden">
             <div className="flex items-center">
               <a
                 className="z-40 block cursor-pointer"
@@ -55,7 +55,7 @@ export function HeaderNav() {
           </div>
           <div className="flex flex-1 items-center space-x-4 md:flex-initial">
             <Link className="flex items-center space-x-2 font-bold" href="/">
-              <Image src={TbankLogo} alt="TaoBank" width={128} height={60} />
+              <Image src={TbankLogo} alt="TaoBank" width={120} height={58} />
             </Link>
           </div>
           <div className="hidden grow items-center justify-center md:flex">
@@ -78,31 +78,13 @@ export function HeaderNav() {
                 Connect Wallet
               </p>
             )} */}
-            <w3m-button />
+            <ChainSwitcher />
+
+            <w3m-button balance="hide" size="sm" />
           </div>
         </div>
         <SidebarMobile open={isOpen} setIsOpen={setIsOpen} />
       </header>
     </div>
-  )
-}
-
-function FlagIcon(props: any) {
-  return (
-    <svg
-      {...props}
-      xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
-      <line x1="4" x2="4" y1="22" y2="15" />
-    </svg>
   )
 }
