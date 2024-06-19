@@ -95,8 +95,6 @@ export default function Home() {
     totalSupplyArbi,
   ])
 
-  // console.log(statistics)
-
   /*
 
   given prices?.TUSD, we need to render a price deviation percentage like so:
