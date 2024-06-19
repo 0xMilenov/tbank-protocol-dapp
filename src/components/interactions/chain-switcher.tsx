@@ -2,7 +2,6 @@ import { useState } from "react"
 import Image from "next/image"
 import ARBLogo from "@/assets/arb-logo.png"
 import ETHLogo from "@/assets/eth-icon.png"
-import { useChain } from "@lifi/widget/hooks"
 import { Check, ChevronsUpDown } from "lucide-react"
 import { useSwitchChain } from "wagmi"
 
@@ -26,7 +25,7 @@ const chainMeta: Record<number, any> = {
 export const ChainSwitcher = () => {
   const [open, setOpen] = useState(false)
 
-  const { switchChain, chains } = useSwitchChain({
+  const { switchChain, chains, isPending } = useSwitchChain({
     mutation: { onSuccess: () => setOpen(false) },
   })
   const chainId = useInternalChainId()
@@ -42,25 +41,27 @@ export const ChainSwitcher = () => {
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <Button
+          disabled={isPending}
           variant="outline"
           role="combobox"
           aria-expanded={open}
-          className="w-[100px] justify-between space-x-1 border-[0.5px] border-[#3feac1] bg-transparent px-1 text-[#3feac1] "
+          className="text-s h-[31px] w-[100px] justify-between space-x-1 rounded-2xl border-[0.5px] border-[#3feac1] border-opacity-20 bg-transparent px-2  py-0 text-[#3feac1] "
         >
           {selected && (
-            <Image alt="test" width={22} height={22} src={selected?.image} />
+            <Image alt="test" width={20} height={20} src={selected?.image} />
           )}
           {selected ? selected?.shortName : "Loading..."}
-          <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 " />
+          <ChevronsUpDown className="ml-3 h-4 w-4 shrink-0 " />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-[200px] p-0">
+      <PopoverContent className="gradient-bg w-[200px] p-0">
         <Command>
           <CommandGroup className="w-full">
             {mappedChains.map((chain) => (
               <CommandItem
                 className="w-full flex-1 cursor-pointer"
                 key={chain.id}
+                disabled={isPending}
                 value={String(chain.id)}
                 onSelect={(v) => switchChain({ chainId: Number(v) })}
               >

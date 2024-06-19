@@ -23,6 +23,7 @@ createWeb3Modal({
     "--w3m-border-radius-master": "1px",
     "--w3m-font-family": "Inter, sans-serif",
   },
+
   themeMode: "dark",
 })
 
