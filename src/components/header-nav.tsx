@@ -54,7 +54,10 @@ export function HeaderNav() {
             </div>
           </div>
           <div className="flex flex-1 items-center space-x-4 md:flex-initial">
-            <Link className="flex items-center space-x-2 font-bold" href="/">
+            <Link
+              className="flex items-center space-x-2 font-bold max-sm:mr-2"
+              href="/"
+            >
               <Image src={TbankLogo} alt="TaoBank" width={120} height={58} />
             </Link>
           </div>

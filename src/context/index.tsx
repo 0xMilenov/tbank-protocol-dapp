@@ -22,7 +22,7 @@ createWeb3Modal({
     "--w3m-accent": "#3FEAC1",
     "--w3m-border-radius-master": "1px",
     "--w3m-font-family": "Inter, sans-serif",
-    "--w3m-font-size-master": "6px",
+    "--w3m-font-size-master": "8px",
   },
 
   themeMode: "dark",

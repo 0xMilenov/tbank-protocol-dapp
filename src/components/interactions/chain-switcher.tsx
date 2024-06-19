@@ -3,8 +3,9 @@ import Image from "next/image"
 import ARBLogo from "@/assets/arb-logo.png"
 import ETHLogo from "@/assets/eth-icon.png"
 import { Check, ChevronsUpDown } from "lucide-react"
-import { useSwitchChain } from "wagmi"
+import { useAccount, useSwitchChain } from "wagmi"
 
+import { cn } from "@/lib/utils"
 import useInternalChainId from "@/hooks/use-internal-chain-id"
 
 import { Button } from "../ui/button"
@@ -35,6 +36,8 @@ export const ChainSwitcher = () => {
     return { ...c, image, shortName }
   })
 
+  const { isConnected } = useAccount()
+
   const selected = mappedChains.find((c) => c.id === chainId)
 
   return (
@@ -45,7 +48,12 @@ export const ChainSwitcher = () => {
           variant="outline"
           role="combobox"
           aria-expanded={open}
-          className="text-s -mr-5 h-[31px] w-[100px] justify-between space-x-1 rounded-2xl border-[0.5px] border-[#3feac1] border-opacity-20 bg-transparent px-2  py-0 text-[#3feac1] "
+          className={cn(
+            "text-s -mr-5 h-[31px] w-[100px] justify-between space-x-1 rounded-2xl border-[0.5px] border-[#3feac1] border-opacity-20 bg-transparent px-2 py-0  text-[#3feac1] ",
+            {
+              "-mr-3": !isConnected,
+            }
+          )}
         >
           {selected && (
             <Image alt="test" width={20} height={20} src={selected?.image} />
@@ -63,7 +71,9 @@ export const ChainSwitcher = () => {
                 key={chain.id}
                 disabled={isPending}
                 value={String(chain.id)}
-                onSelect={(v) => switchChain({ chainId: Number(v) })}
+                onSelect={(v) =>
+                  Number(v) !== chainId && switchChain({ chainId: Number(v) })
+                }
               >
                 <Image alt="test" width={30} height={30} src={chain.image} />
                 <p className="ml-2 w-full">{chain.name}</p>
