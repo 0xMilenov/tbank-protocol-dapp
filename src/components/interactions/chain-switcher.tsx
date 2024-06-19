@@ -45,7 +45,7 @@ export const ChainSwitcher = () => {
           variant="outline"
           role="combobox"
           aria-expanded={open}
-          className="text-s h-[31px] w-[100px] justify-between space-x-1 rounded-2xl border-[0.5px] border-[#3feac1] border-opacity-20 bg-transparent px-2  py-0 text-[#3feac1] "
+          className="text-s -mr-5 h-[31px] w-[100px] justify-between space-x-1 rounded-2xl border-[0.5px] border-[#3feac1] border-opacity-20 bg-transparent px-2  py-0 text-[#3feac1] "
         >
           {selected && (
             <Image alt="test" width={20} height={20} src={selected?.image} />

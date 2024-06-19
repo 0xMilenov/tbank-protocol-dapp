@@ -38,8 +38,8 @@ export function HeaderNav() {
     <div className="header-wrappeer bg-transparent pb-px pt-1 shadow-2xl">
       <div className="absolute top-[5rem] h-[1px] w-full bg-[#3FEAC1] opacity-20"></div>
       <header className="w-full bg-transparent py-4">
-        <div className="container flex items-center justify-evenly px-4">
-          <div className="mr-5 flex-none items-center md:hidden">
+        <div className="container flex items-center justify-evenly px-2 sm:px-4">
+          <div className="mr-1 flex-none items-center sm:mr-5 md:hidden">
             <div className="flex items-center">
               <a
                 className="z-40 block cursor-pointer"
@@ -55,7 +55,7 @@ export function HeaderNav() {
           </div>
           <div className="flex flex-1 items-center space-x-4 md:flex-initial">
             <Link className="flex items-center space-x-2 font-bold" href="/">
-              <Image src={TbankLogo} alt="TaoBank" width={128} height={60} />
+              <Image src={TbankLogo} alt="TaoBank" width={120} height={58} />
             </Link>
           </div>
           <div className="hidden grow items-center justify-center md:flex">
@@ -80,7 +80,7 @@ export function HeaderNav() {
             )} */}
             <ChainSwitcher />
 
-            <w3m-button balance="hide" />
+            <w3m-button balance="hide" size="sm" />
           </div>
         </div>
         <SidebarMobile open={isOpen} setIsOpen={setIsOpen} />
