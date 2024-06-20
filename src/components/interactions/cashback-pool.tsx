@@ -175,13 +175,23 @@ export default function CashbackPool() {
                   disabled={txHash !== undefined || rewards === BigInt(0)}
                   onClick={() => {
                     if (tbankStakingAbi.abi && tbankStakingAbi.address) {
-                      writeContract({
-                        abi: tbankStakingAbi.abi,
-                        address: tbankStakingAbi.address,
-                        chainId: chainId,
-                        functionName: "redeemReward",
-                        args: [rewards],
-                      })
+                      if (chainId === 1) {
+                        writeContract({
+                          abi: tbankStakingAbi.abi,
+                          address: tbankStakingAbi.address,
+                          chainId: chainId,
+                          functionName: "getReward",
+                          args: [],
+                        })
+                      } else {
+                        writeContract({
+                          abi: tbankStakingAbi.abi,
+                          address: tbankStakingAbi.address,
+                          chainId: chainId,
+                          functionName: "redeemReward",
+                          args: [rewards],
+                        })
+                      }
                     }
                   }}
                 >
