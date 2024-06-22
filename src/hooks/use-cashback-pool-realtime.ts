@@ -60,7 +60,7 @@ export default function useCashBackPoolRealTime(
       {
         abi: TBankStakingAbi?.abi,
         address: TBankStakingAbi?.address,
-        functionName: "rewards",
+        functionName: "earned",
         args: [
           customAddress !== "0x" ? customAddress : address ?? "0x",
           stakingTokenByChainId[
