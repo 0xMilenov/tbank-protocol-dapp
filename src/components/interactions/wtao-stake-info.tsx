@@ -80,7 +80,7 @@ export default function StakeInfo({ showStake = true, showPending = true }) {
 
           <div>TVL</div>
           <div>
-            <FloatToCurrency>{TVL}</FloatToCurrency>
+            $<FloatToCurrency>{TVL}</FloatToCurrency>
             <div className="text-xs text-muted-foreground">
               <FloatToCurrency>{TVL / taoPrice}</FloatToCurrency> WTAO
             </div>

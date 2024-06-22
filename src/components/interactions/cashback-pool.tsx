@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import Link from "next/link"
-import { formatEther } from "viem"
+import { formatEther, formatUnits } from "viem"
 import { useAccount, useWriteContract } from "wagmi"
 
 import useAbi from "@/hooks/use-abi"
@@ -29,7 +29,7 @@ export default function CashbackPool() {
 
   const data = useCashBackPool()
   const statistics = useStatistics()
-  const { isLoading, stake, rewards } = useCashBackPoolRealTime()
+  const { isLoading, stake, rewards, totalRewards } = useCashBackPoolRealTime()
   const [txHash, setTxHash] = useState<`0x${string}` | undefined>(undefined)
 
   const chainId = useInternalChainId()
@@ -108,17 +108,31 @@ export default function CashbackPool() {
           <GradientSeparator className="mt-4" />
 
           <div className="mt-4 flex flex-wrap items-center justify-between space-x-4 text-base">
-            <div>taoUSD Rewards Paid</div>
+            {chainId === 1 ? (
+              <div>WTAO Rewards Paid</div>
+            ) : (
+              <div>taoUSD Rewards Paid</div>
+            )}
             <div className="flex space-x-4">
-              <div>
-                {!statistics?.isLoading ? (
-                  <FloatToPrettyNumber>
-                    {statistics?.statistics?.totalProtocolFees}
-                  </FloatToPrettyNumber>
-                ) : (
-                  <div className="animate-pulse">Loading...</div>
-                )}
-              </div>
+              {chainId === 1 ? (
+                <div>
+                  {
+                    <FloatToPrettyNumber>
+                      {formatUnits(totalRewards ?? BigInt(0), 18)}
+                    </FloatToPrettyNumber>
+                  }
+                </div>
+              ) : (
+                <div>
+                  {!statistics?.isLoading ? (
+                    <FloatToPrettyNumber>
+                      {statistics?.statistics?.totalProtocolFees}
+                    </FloatToPrettyNumber>
+                  ) : (
+                    <div className="animate-pulse">Loading...</div>
+                  )}
+                </div>
+              )}
               <div>
                 <TokenIcon symbol="taoUSD" />
               </div>
@@ -141,7 +155,9 @@ export default function CashbackPool() {
               </div>
             </div>
             <div className="flex space-x-2">
-              <div className="text-muted-foreground">taoUSD Rewards:</div>
+              <div className="text-muted-foreground">
+                {chainId === 1 ? "WTAO" : "taoUSD"} Rewards:
+              </div>
               <div>
                 <FloatToPrettyNumber>
                   {formatEther(rewards ?? BigInt(0))}
@@ -159,13 +175,23 @@ export default function CashbackPool() {
                   disabled={txHash !== undefined || rewards === BigInt(0)}
                   onClick={() => {
                     if (tbankStakingAbi.abi && tbankStakingAbi.address) {
-                      writeContract({
-                        abi: tbankStakingAbi.abi,
-                        address: tbankStakingAbi.address,
-                        chainId: chainId,
-                        functionName: "redeemReward",
-                        args: [rewards],
-                      })
+                      if (chainId === 1) {
+                        writeContract({
+                          abi: tbankStakingAbi.abi,
+                          address: tbankStakingAbi.address,
+                          chainId: chainId,
+                          functionName: "getReward",
+                          args: [],
+                        })
+                      } else {
+                        writeContract({
+                          abi: tbankStakingAbi.abi,
+                          address: tbankStakingAbi.address,
+                          chainId: chainId,
+                          functionName: "redeemReward",
+                          args: [rewards],
+                        })
+                      }
                     }
                   }}
                 >
