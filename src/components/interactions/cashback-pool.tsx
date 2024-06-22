@@ -93,7 +93,7 @@ export default function CashbackPool() {
         </StatisticsCard>
         <StatisticsCard title="" className="w-full text-[#BAF7E9]">
           <div className="flex flex-wrap items-center justify-between space-x-4 pt-4 text-base">
-            <div>TBANK Staked</div>
+            <div>Total TBANK Staked</div>
             <div className="flex space-x-4">
               <div>
                 <FloatToPrettyNumber>
@@ -144,7 +144,7 @@ export default function CashbackPool() {
           )}
           <GradientSeparator className="mt-4" />
           <div className="mt-4 flex flex-wrap items-center justify-between space-x-4 text-base font-semibold">
-            Position
+            Your Position
           </div>
           <div className="mt-4 flex flex-wrap items-center justify-between text-base md:space-x-4">
             <div className="flex space-x-2">
