@@ -1,6 +1,5 @@
 "use client"
 
-import React from "react"
 import Calendar from "react-calendar"
 import { useAccount } from "wagmi"
 
@@ -18,6 +17,15 @@ export default function CalendarComponent() {
   const { address } = useAccount()
   const { formattedDate, periodFinishDate } = useStakingContract(address)
 
+  const getEpoch = (date: Date) => {
+    const startingDate = new Date("2024-06-19")
+    const millisecondsInADay = 24 * 60 * 60 * 1000
+    const daysBetween =
+      (date.getTime() - startingDate.getTime()) / millisecondsInADay
+    const epoch = Math.ceil(daysBetween / 10)
+    return epoch
+  }
+
   return (
     <StatisticsCard
       className="w-full text-black"
@@ -30,7 +38,8 @@ export default function CalendarComponent() {
           - Withdrawals are subject to a withdraw queue (usually 2-3 days)
         </span>
         <span className="text-taolime">
-          - Next rewards distribution: {formattedDate}
+          - Next rewards distribution for epoch{" "}
+          {getEpoch(periodFinishDate) + 4 || ""}: {formattedDate || ""}
         </span>
       </p>
       {typeof window !== "undefined" &&
