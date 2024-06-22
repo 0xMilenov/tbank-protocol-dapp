@@ -105,39 +105,43 @@ export default function CashbackPool() {
               </div>
             </div>
           </div>
-          <GradientSeparator className="mt-4" />
+          {chainId !== 1 && (
+            <>
+              <GradientSeparator className="mt-4" />
 
-          <div className="mt-4 flex flex-wrap items-center justify-between space-x-4 text-base">
-            {chainId === 1 ? (
-              <div>WTAO Rewards Paid</div>
-            ) : (
-              <div>taoUSD Rewards Paid</div>
-            )}
-            <div className="flex space-x-4">
-              {chainId === 1 ? (
-                <div>
-                  {
-                    <FloatToPrettyNumber>
-                      {formatUnits(totalRewards ?? BigInt(0), 18)}
-                    </FloatToPrettyNumber>
-                  }
-                </div>
-              ) : (
-                <div>
-                  {!statistics?.isLoading ? (
-                    <FloatToPrettyNumber>
-                      {statistics?.statistics?.totalProtocolFees}
-                    </FloatToPrettyNumber>
+              <div className="mt-4 flex flex-wrap items-center justify-between space-x-4 text-base">
+                {chainId === 1 ? (
+                  <div>WTAO Rewards Paid</div>
+                ) : (
+                  <div>taoUSD Rewards Paid</div>
+                )}
+                <div className="flex space-x-4">
+                  {chainId === 1 ? (
+                    <div>
+                      {
+                        <FloatToPrettyNumber>
+                          {formatUnits(totalRewards ?? BigInt(0), 18)}
+                        </FloatToPrettyNumber>
+                      }
+                    </div>
                   ) : (
-                    <div className="animate-pulse">Loading...</div>
+                    <div>
+                      {!statistics?.isLoading ? (
+                        <FloatToPrettyNumber>
+                          {statistics?.statistics?.totalProtocolFees}
+                        </FloatToPrettyNumber>
+                      ) : (
+                        <div className="animate-pulse">Loading...</div>
+                      )}
+                    </div>
                   )}
+                  <div>
+                    <TokenIcon symbol="taoUSD" />
+                  </div>
                 </div>
-              )}
-              <div>
-                <TokenIcon symbol="taoUSD" />
               </div>
-            </div>
-          </div>
+            </>
+          )}
           <GradientSeparator className="mt-4" />
           <div className="mt-4 flex flex-wrap items-center justify-between space-x-4 text-base font-semibold">
             Position
