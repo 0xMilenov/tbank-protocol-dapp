@@ -141,7 +141,7 @@ export default function CashbackPoolStake({
       </StatisticsCard>
       <StatisticsCard title="Stake" description="" className="w-full">
         <div className={cn("py-0", className)}>
-          <div className="flex w-full flex-row items-center justify-between pr-4">
+          <div className="flex w-full flex-row flex-col items-start justify-between gap-4 pr-4">
             <Input
               type="number"
               name="stakeAdd"
@@ -162,7 +162,7 @@ export default function CashbackPoolStake({
             />
             {balance !== undefined && (
               <div
-                className="flex cursor-pointer items-center px-4 text-base transition-all duration-200 ease-in  hover:opacity-50"
+                className="flex cursor-pointer items-center text-base transition-all duration-200 ease-in hover:opacity-50"
                 onClick={() => {
                   setCollateralInputValue(
                     stakeAddRef,
@@ -181,7 +181,7 @@ export default function CashbackPoolStake({
               >
                 <TokenIcon symbol="TBANK" />
 
-                <div className="flex flex-row items-center gap-1 text-sm text-[#BAF7E9]">
+                <div className="flex flex-row items-center gap-1 text-base text-[#BAF7E9]">
                   <div className="pl-1"> Balance: </div>
                   <code>
                     <FloatToPrettyNumber>
@@ -193,64 +193,9 @@ export default function CashbackPoolStake({
               </div>
             )}
           </div>
-          {/* <Label htmlFor="stakeAdd" className="text-muted-foreground">
-            Stake
-          </Label>
-          <Input
-            type="number"
-            name="stakeAdd"
-            min="0"
-            placeholder="Enter the amount"
-              className="w-full border-[0.5px] border-[#BAF7E9] border-opacity-20 bg-[#BAF7E9] bg-opacity-10"
-            disabled={collateral === undefined || addDisabled}
-            ref={stakeAddRef}
-            onChange={(event) => {
-              if (event.target.value === "") {
-                setRemoveDisabled(false)
-              } else {
-                setRemoveDisabled(true)
-              }
-
-              setAmount(event.target.value)
-            }}
-          />
-          <div className="mt-4">
-            {maxWithdraw !== undefined && (
-              <div
-                className="flex cursor-pointer items-center space-x-2 text-foreground transition-all duration-200 ease-in hover:text-lime-500"
-                onClick={() => {
-                  setCollateralInputValue(
-                    stakeAddRef,
-                    formatUnits(balance ?? BigInt(0), decimals ?? 18)
-                  )
-                  setAmount(stakeAddRef.current?.value)
-                  if (stakeAddRef.current !== null) {
-                    setAddDisabled(false)
-                    stakeAddRef.current.focus()
-                    if (stakeRemoveRef.current !== null) {
-                      stakeRemoveRef.current.value = ""
-                      setRemoveDisabled(true)
-                    }
-                  }
-                }}
-              >
-                <TokenIcon symbol="TBANK" />
-                <div>
-                  Balance:{" "}
-                  <code>
-                    <FloatToPrettyNumber>
-                      {formatUnits(balance ?? BigInt(0), decimals ?? 18)}
-                    </FloatToPrettyNumber>{" "}
-                    {symbol}
-                  </code>
-                </div>
-              </div>
-            )}
-          </div> */}
-
           <GradientSeparator className="mt-4" />
           <div className="py-2 text-xl text-[#BAF7E9]">Unstake</div>
-          <div className="flex w-full flex-row items-center justify-between pr-4">
+          <div className="flex w-full flex-row flex-col items-start justify-between gap-4 pr-4">
             <Input
               type="number"
               name="stakeRemove"
@@ -271,7 +216,7 @@ export default function CashbackPoolStake({
             />
             {balance !== undefined && (
               <div
-                className="flex w-[12rem] cursor-pointer items-center px-4 text-base transition-all duration-200  ease-in hover:opacity-50"
+                className="flex cursor-pointer items-center text-base transition-all duration-200  ease-in hover:opacity-50"
                 onClick={() => {
                   setCollateralInputValue(stakeRemoveRef, maxWithdrawable)
                   setAmount(stakeRemoveRef.current?.value)
@@ -286,8 +231,8 @@ export default function CashbackPoolStake({
                 }}
               >
                 <TokenIcon symbol="TBANK" />
-                <div className="flex flex-row items-center gap-1 text-sm text-[#BAF7E9]">
-                  <div className="w-[7rem] pl-1"> Staked Balance: </div>
+                <div className="flex flex-row items-center gap-1 text-base text-[#BAF7E9]">
+                  <div className="pl-1"> Staked: </div>
                   <code>
                     <FloatToPrettyNumber>{maxWithdrawable}</FloatToPrettyNumber>{" "}
                   </code>
@@ -296,60 +241,6 @@ export default function CashbackPoolStake({
               </div>
             )}
           </div>
-
-          {/* <div className="mt-4">
-            <Label htmlFor="stakeRemove" className="text-muted-foreground">
-              Unstake
-            </Label>
-            <Input
-              type="number"
-              name="stakeRemove"
-              min="0"
-              placeholder="Enter the amount"
-              className="w-full"
-              disabled={collateral === undefined || removeDisabled}
-              ref={stakeRemoveRef}
-              onChange={(event) => {
-                if (event.target.value === "") {
-                  setAddDisabled(false)
-                } else {
-                  setAddDisabled(true)
-                }
-
-                setAmount(event.target.value)
-              }}
-            />
-            <div className="mt-4">
-              {balance !== undefined && (
-                <div
-                  className="flex cursor-pointer items-center space-x-2 text-foreground transition-all duration-200 ease-in hover:text-lime-500"
-                  onClick={() => {
-                    setCollateralInputValue(stakeRemoveRef, maxWithdrawable)
-                    setAmount(stakeRemoveRef.current?.value)
-                    if (stakeRemoveRef.current !== null) {
-                      setRemoveDisabled(false)
-                      stakeRemoveRef.current.focus()
-                      if (stakeAddRef.current !== null) {
-                        stakeAddRef.current.value = ""
-                        setAddDisabled(true)
-                      }
-                    }
-                  }}
-                >
-                  <TokenIcon symbol="TBANK" />
-                  <div>
-                    Staked Balance:{" "}
-                    <code>
-                      <FloatToPrettyNumber>
-                        {maxWithdrawable}
-                      </FloatToPrettyNumber>{" "}
-                      {symbol}
-                    </code>
-                  </div>
-                </div>
-              )}
-            </div>
-          </div> */}
           <div className="mt-4 flex w-full items-center items-center py-3 font-semibold">
             <StyledButton
               icon={<TokenIcon symbol="TBANK" invert={true} />}
