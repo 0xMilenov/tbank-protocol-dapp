@@ -83,6 +83,7 @@ export default function useCashBackPoolRealTime(
   if (chainId === 1) {
     stake = results.data?.[2].result as bigint
     totalRewards = results.data?.[3].result as bigint
+    rewards = results.data?.[4].result as bigint
   }
 
   return {
