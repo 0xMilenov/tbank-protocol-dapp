@@ -68,17 +68,6 @@ export default function CashbackPool() {
       </div>
       <div className="flex w-full flex-col items-center md:w-1/2">
         <StatisticsCard title="" className="mt-4 w-full pb-4 md:mt-0">
-          {/* <div className="flex flex-wrap items-center justify-between space-x-4">
-          <div className="font-semibold">Est. APR</div>
-          <div>
-            <Apr>{data.cashBackPoolOverview?.APR}</Apr>
-          </div>
-        </div>
-        <div className="mt-4 text-pretty text-xs text-muted-foreground">
-          * <span className="text-taolime">APR</span> is a projection based on
-          the protocol fees generated
-          <br /> and distributed to the stakers since inception.
-        </div> */}
           <div className="flex w-full flex-row items-center justify-between py-1">
             <div className="flex flex-col items-start">
               <div className="text-xl text-[#BAF7E9]">Statistics</div>
