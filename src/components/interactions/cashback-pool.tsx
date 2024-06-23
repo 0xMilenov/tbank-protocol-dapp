@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react"
+import Image from "next/image"
 import Link from "next/link"
+import WtaoNew from "@/assets/icons/wtao-new.svg"
 import { formatEther, formatUnits } from "viem"
 import { useAccount, useWriteContract } from "wagmi"
 
@@ -168,7 +170,17 @@ export default function CashbackPool() {
                 </FloatToPrettyNumber>
               </div>
               <div>
-                <TokenIcon symbol="taoUSD" />
+                {chainId === 1 ? (
+                  <Image
+                    src={WtaoNew}
+                    alt="vault"
+                    width={25}
+                    height={25}
+                    className="invert"
+                  />
+                ) : (
+                  <TokenIcon symbol="taoUSD" />
+                )}
               </div>
             </div>
             <div className="mb-3 flex text-sm">
@@ -201,7 +213,16 @@ export default function CashbackPool() {
                 >
                   <div className="flex items-center space-x-2 font-semibold">
                     <div>
-                      <TokenIcon symbol="taoUSD" invert={true} />
+                      {chainId === 1 ? (
+                        <Image
+                          src={WtaoNew}
+                          alt="vault"
+                          width={20}
+                          height={20}
+                        />
+                      ) : (
+                        <TokenIcon symbol="taoUSD" invert={true} />
+                      )}
                     </div>
                     <div>Harvest</div>
                   </div>

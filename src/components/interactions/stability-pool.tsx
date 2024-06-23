@@ -77,7 +77,7 @@ export default function StabilityPool() {
         </StatisticsCard>
         <StatisticsCard title="" className="w-full">
           <div className="mt-4 flex flex-wrap items-center justify-between space-x-4 text-base text-[#BAF7E9]">
-            <div>taoUSD Staked</div>
+            <div>Total taoUSD Staked</div>
             <div className="flex space-x-4">
               <div>
                 <FloatToPrettyNumber>
@@ -105,7 +105,7 @@ export default function StabilityPool() {
           </div>
           <GradientSeparator className="mt-4" />
           <div className="mt-4 flex flex-wrap items-center justify-between space-x-4 text-base font-semibold text-[#BAF7E9]">
-            Position
+            Your Position
           </div>
           <div className="mt-4 flex flex-wrap items-center justify-between pb-2 text-base text-[#BAF7E9] md:space-x-4">
             <div className="flex space-x-2">
