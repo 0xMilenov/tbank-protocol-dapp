@@ -346,12 +346,16 @@ export default function Home() {
                                 </FloatToCurrency>
                               </GradientText>
                               <span className="text-sm opacity-70">
-                                {parseFloat(
-                                  cashBackPoolOverview.totalTBANKStakedHuman
-                                ) +
+                                {(
+                                  parseFloat(
+                                    cashBackPoolOverview.totalTBANKStakedHuman
+                                  ) +
                                   parseFloat(
                                     cashBackPoolOverviewETH.totalTBANKStakedHuman
-                                  )}{" "}
+                                  )
+                                ).toLocaleString("en-US", {
+                                  maximumFractionDigits: 18,
+                                })}{" "}
                                 TBANK
                               </span>
                             </div>
