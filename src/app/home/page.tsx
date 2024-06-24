@@ -532,8 +532,7 @@ export default function Home() {
                   <p className="text-lg">Got your TBANK on Ethereum?</p>
                   <div className="opacity-70">
                     Bridge your TBANK to{" "}
-                    <span className="text-taolime">Arbitrum</span>, Stake it and
-                    earn up to <GradientText>90% APR</GradientText>
+                    <span className="text-taolime">Arbitrum</span>
                   </div>
                 </div>
                 <GradientSeparator className="mb-2 mt-2" />
