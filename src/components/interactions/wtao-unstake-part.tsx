@@ -117,10 +117,7 @@ export default function WtaoUnstakePart() {
                 <div className="flex items-center justify-between space-x-2 text-sm">
                   <div className="text-slate-400">Max withdraw request</div>
                   <div>
-                    <FloatToCurrency currency="">
-                      {stakingContract?.netRequestableAmountHuman ?? "0"}
-                    </FloatToCurrency>{" "}
-                    WTAO
+                    {stakingContract?.netRequestableAmountHuman ?? "0"} WTAO
                   </div>
                   <div>
                     <div className="text-xs text-muted-foreground">
@@ -154,12 +151,7 @@ export default function WtaoUnstakePart() {
 
         <div className="mt-4 text-sm">
           <div className="flex items-center justify-between space-x-2">
-            <div>
-              <FloatToCurrency currency="">
-                {stakingContract?.availableToWithdrawHuman ?? "0"}
-              </FloatToCurrency>{" "}
-              WTAO
-            </div>
+            <div>{stakingContract?.availableToWithdrawHuman ?? "0"} WTAO</div>
             <div className="font-semibold">
               <StyledButton
                 onClick={() => {
@@ -205,12 +197,10 @@ export default function WtaoUnstakePart() {
                   <div key={index}>
                     <div className="grid grid-cols-3 items-center gap-2 text-sm">
                       <div>
-                        <FloatToCurrency currency="">
-                          {formatUnits(
-                            request.amount,
-                            stakingBalanceData?.decimals ?? 18
-                          )}
-                        </FloatToCurrency>{" "}
+                        {formatUnits(
+                          request.amount,
+                          stakingBalanceData?.decimals ?? 18
+                        )}{" "}
                         WTAO
                       </div>
                       <div>

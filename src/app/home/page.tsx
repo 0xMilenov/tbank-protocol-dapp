@@ -331,13 +331,19 @@ export default function Home() {
                           {(!isLoading || !cashbackLoading) &&
                           cashBackPoolOverview &&
                           prices ? (
-                            <GradientText>
-                              <FloatToCurrency>
-                                {parseFloat(
-                                  cashBackPoolOverview.totalTBANKStakedHuman
-                                ) * prices.TBANK}
-                              </FloatToCurrency>
-                            </GradientText>
+                            <div className="flex flex-col items-start justify-start pb-2">
+                              <GradientText>
+                                <FloatToCurrency>
+                                  {parseFloat(
+                                    cashBackPoolOverview.totalTBANKStakedHuman
+                                  ) * prices.TBANK}
+                                </FloatToCurrency>
+                              </GradientText>
+                              <span className="text-sm opacity-70">
+                                {cashBackPoolOverview.totalTBANKStakedHuman}{" "}
+                                TBANK
+                              </span>
+                            </div>
                           ) : (
                             <div className="animate-pulse">Loading...</div>
                           )}

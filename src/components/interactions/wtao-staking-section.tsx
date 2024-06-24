@@ -176,10 +176,7 @@ export default function WtaoStakingSection({
                   <div className="flex items-center justify-between space-x-2 text-sm">
                     <div className="text-slate-400">Available</div>
                     <div>
-                      <FloatToCurrency currency="">
-                        {parseFloat(stakingBalanceData?.human ?? "0")}
-                      </FloatToCurrency>{" "}
-                      WTAO
+                      {parseFloat(stakingBalanceData?.human ?? "0")} WTAO
                     </div>
                     <div>
                       <div className="text-xs text-muted-foreground">
