@@ -597,7 +597,7 @@ export default function Home() {
 
                 <div className="flex items-center space-x-2 font-semibold">
                   <StyledButton
-                    link="https://app.uniswap.org/swap?outputCurrency=0x05cBeF357CB14F9861C01F90AC7d5C90CE0ef05e&chain=arbitrum"
+                    link="https://app.uniswap.org/swap?outputcurrency=0x95ccffae3eb8767d4a941ec43280961dde89f4de&chain=ethereum"
                     className="px-4"
                   >
                     <div className="flex items-center space-x-2">
