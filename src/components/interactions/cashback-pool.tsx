@@ -137,8 +137,8 @@ export default function CashbackPool() {
           <div className="mt-4 flex flex-wrap items-center justify-between space-x-4 text-base font-semibold">
             Your Position
           </div>
-          <div className="mt-4 flex flex-wrap items-center justify-between text-base md:space-x-4">
-            <div className="flex space-x-2">
+          <div className="mt-4 flex flex-col items-start justify-between gap-2 text-base">
+            <div className="flex flex gap-1">
               <div className="text-muted-foreground">Staked TBANK:</div>
               <div>
                 <FloatToPrettyNumber>
@@ -149,15 +149,11 @@ export default function CashbackPool() {
                 <TokenIcon symbol="TBANK" />
               </div>
             </div>
-            <div className="flex space-x-2">
+            <div className="flex gap-1">
               <div className="text-muted-foreground">
-                {chainId === 1 ? "WTAO" : "taoUSD"} Rewards:
+                {chainId === 1 ? "WTAO" : "taoUSD"} Rewards:{" "}
               </div>
-              <div>
-                <FloatToPrettyNumber>
-                  {formatEther(rewards ?? BigInt(0))}
-                </FloatToPrettyNumber>
-              </div>
+              <div>{formatEther(rewards ?? BigInt(0))}</div>
               <div>
                 {chainId === 1 ? (
                   <Image
