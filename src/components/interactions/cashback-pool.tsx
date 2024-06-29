@@ -2,7 +2,7 @@ import { useEffect, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import WtaoNew from "@/assets/icons/wtao-new.svg"
-import { formatEther, formatUnits } from "viem"
+import { formatEther, formatUnits, parseEther, parseUnits } from "viem"
 import { useAccount, useWriteContract } from "wagmi"
 
 import useAbi from "@/hooks/use-abi"
@@ -153,7 +153,11 @@ export default function CashbackPool() {
               <div className="text-muted-foreground">
                 {chainId === 1 ? "WTAO" : "taoUSD"} Rewards:{" "}
               </div>
-              <div>{formatEther(rewards ?? BigInt(0))}</div>
+              <div>
+                {chainId === 1
+                  ? formatUnits(rewards ?? BigInt(0), 9)
+                  : formatUnits(rewards ?? BigInt(0), 18)}
+              </div>
               <div>
                 {chainId === 1 ? (
                   <Image
