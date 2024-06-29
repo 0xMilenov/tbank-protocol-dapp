@@ -111,7 +111,7 @@ export default function CashbackPool() {
                     <div>
                       {
                         <FloatToPrettyNumber>
-                          {formatUnits(totalRewards ?? BigInt(0), 18)}
+                          {formatUnits(totalRewards ?? BigInt(0), 9)}
                         </FloatToPrettyNumber>
                       }
                     </div>
