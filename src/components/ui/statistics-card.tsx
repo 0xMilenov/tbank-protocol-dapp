@@ -11,7 +11,7 @@ export default function StatisticsCard({
   children,
   title,
   className = "",
-  description = "Track your stats in easiest way",
+  description = "",
 }: StatisticsCardProps) {
   return (
     <div
