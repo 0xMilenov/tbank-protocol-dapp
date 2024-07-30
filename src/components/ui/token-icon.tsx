@@ -17,6 +17,7 @@ import TPAD from "@/assets/icons/tpad.webp"
 import UNI from "@/assets/icons/uniswap.svg"
 import USDC from "@/assets/icons/usdc.svg"
 import USDT from "@/assets/icons/usdt.svg"
+import WQUIL from "@/assets/icons/wquil.png"
 import WTAO from "@/assets/icons/wtao.svg"
 
 type TokenIconProps = {
@@ -56,6 +57,7 @@ export default function TokenIcon({
     camelot: CAMELOT,
     TPAD: TPAD,
     RAM: RAM,
+    WQUIL: WQUIL,
   }
 
   if (!symbol) {
