@@ -10,6 +10,7 @@ import METAMASK from "@/assets/icons/metamask.svg"
 import PAXG from "@/assets/icons/paxg.svg"
 import QNT from "@/assets/icons/qnt.svg"
 import RAM from "@/assets/icons/ram.png"
+import stTAO from "@/assets/icons/stTAO.png"
 import SUSHI from "@/assets/icons/sushi.svg"
 import TBANK from "@/assets/icons/taobank-white.png"
 import taoUSD from "@/assets/icons/taousd-white.svg"
@@ -58,6 +59,8 @@ export default function TokenIcon({
     TPAD: TPAD,
     RAM: RAM,
     WQUIL: WQUIL,
+    stTAO: stTAO,
+    STTAO: stTAO,
   }
 
   if (!symbol) {
