@@ -10,6 +10,7 @@ type StyledButtonProps = {
   className?: string
   isLoading?: boolean
   disabled?: boolean
+  target?: string
 }
 
 export default function StyledButton({
@@ -20,6 +21,7 @@ export default function StyledButton({
   className,
   isLoading = false,
   disabled = false,
+  target
 }: StyledButtonProps) {
   return (
     <Link
@@ -27,6 +29,7 @@ export default function StyledButton({
         if (!disabled && onClick) onClick(e)
       }}
       href={link ?? "#"}
+      target={target}
       className={cn(
         `inline-flex items-center rounded-lg border-l border-r bg-taolime px-3 py-2 text-center text-deepblue transition-all duration-200`,
         className,

@@ -597,6 +597,7 @@ export default function Home() {
 
                 <div className="flex items-center space-x-2 font-semibold">
                   <StyledButton
+                    target="_blank"
                     link="https://app.uniswap.org/swap?outputcurrency=0x95ccffae3eb8767d4a941ec43280961dde89f4de&chain=ethereum"
                     className="px-4"
                   >
@@ -608,7 +609,12 @@ export default function Home() {
                     </div>
                   </StyledButton>
                   <StyledButton
-                    link="https://app.camelot.exchange/?token2=0x966570A84709D693463CDD69dCadb0121b2C9d26"
+                    target="_blank"
+                    link={
+                      chainId === 1
+                        ? "https://app.uniswap.org/swap?outputcurrency=0xF6a63bb53f9049e7C6bDCbE1e25A157035EEb657&chain=ethereum"
+                        : "https://app.camelot.exchange/?token2=0x966570A84709D693463CDD69dCadb0121b2C9d26"
+                    }
                     className="px-4"
                   >
                     <div className="flex items-center space-x-2">
