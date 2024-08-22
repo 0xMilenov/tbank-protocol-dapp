@@ -18,6 +18,7 @@ export type Statistics = {
   tusdInStabilityPool: string
   TBANKinCashbackPool: string
   totalProtocolFees: string
+  totalWTAORewards: string
   totalVaultsCreated: number
   avgCollateralPerVault: string
   avgDebtPerVault: string

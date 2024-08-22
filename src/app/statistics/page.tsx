@@ -98,10 +98,8 @@ export default function Statistics() {
           ethStats.TBANKinCashbackPool,
           arbiStats.TBANKinCashbackPool
         ),
-        totalProtocolFees: sumStrings(
-          ethStats.totalProtocolFees,
-          arbiStats.totalProtocolFees
-        ),
+        totalProtocolFees: ethStats.totalProtocolFees,
+        totalWTAORewards: ethStats.totalWTAORewards,
         totalVaultsCreated:
           ethStats.totalVaultsCreated + arbiStats.totalVaultsCreated,
         avgCollateralPerVault: (
@@ -255,12 +253,18 @@ export default function Statistics() {
                 <div className="pb-4" />
               </StatisticsCard>
               <StatisticsCard
-                title="Total Protocol Fees"
+                title="Total WTAO Rewards"
                 className="text-[#BAF7E9]"
               >
-                <FloatToCurrency>
-                  {statistics.totalProtocolFees}
-                </FloatToCurrency>
+                <div className="flex flex-col items-start ">
+                  <FloatToCurrency>
+                    {statistics.totalProtocolFees}
+                  </FloatToCurrency>
+                  <span className="text-sm opacity-70">
+                    {statistics.totalWTAORewards} WTAO
+                  </span>
+                </div>
+
                 <div className="pb-4" />
               </StatisticsCard>
               <StatisticsCard title="Vaults Created" className="text-[#BAF7E9]">
