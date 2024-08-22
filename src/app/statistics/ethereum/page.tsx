@@ -146,17 +146,12 @@ export default function Statistics() {
                 <div className="pb-4" />
               </StatisticsCard>
               <StatisticsCard
-                title="Total WTAO Rewards"
+                title="Total Protocol Fees"
                 className="text-[#BAF7E9]"
               >
-                <div className="flex flex-col items-start ">
-                  <FloatToCurrency>
-                    {statistics.totalProtocolFees}
-                  </FloatToCurrency>
-                  <span className="text-sm opacity-70">
-                    {statistics.totalWTAORewards} WTAO
-                  </span>
-                </div>
+                <FloatToCurrency>
+                  {statistics.totalProtocolFees}
+                </FloatToCurrency>
 
                 <div className="pb-4" />
               </StatisticsCard>

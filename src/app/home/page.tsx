@@ -578,7 +578,7 @@ export default function Home() {
                           <div className="flex flex-col items-start justify-start pb-2">
                             <GradientText>
                               <FloatToCurrency currency="usd">
-                                {statistics.totalProtocolFees}
+                                {Number(statistics.totalWTAORewards) * taoPrice}
                               </FloatToCurrency>
                             </GradientText>
                             {totalSupplyArbi && totalSupplyEth ? (

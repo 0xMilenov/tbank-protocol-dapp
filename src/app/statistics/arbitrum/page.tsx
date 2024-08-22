@@ -31,6 +31,8 @@ export default function Statistics() {
   const chainId = 42161
 
   const { statistics, isLoading } = useStatistics(chainId)
+  const { statistics: statisticsETH, isLoading: isLoadingETH } =
+    useStatistics(1)
 
   const mintableTokenAbi = useAbi("MintableToken")
 
@@ -146,17 +148,14 @@ export default function Statistics() {
                 <div className="pb-4" />
               </StatisticsCard>
               <StatisticsCard
-                title="Total WTAO Rewards"
+                title="Total Protocol Fees"
                 className="text-[#BAF7E9]"
               >
-                <div className="flex flex-col items-start ">
+                {!isLoadingETH && (
                   <FloatToCurrency>
-                    {statistics.totalProtocolFees}
+                    {statisticsETH?.totalProtocolFees || 0}
                   </FloatToCurrency>
-                  <span className="text-sm opacity-70">
-                    {statistics.totalWTAORewards} WTAO
-                  </span>
-                </div>
+                )}
 
                 <div className="pb-4" />
               </StatisticsCard>
