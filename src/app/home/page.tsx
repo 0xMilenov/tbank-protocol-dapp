@@ -111,263 +111,154 @@ export default function Home() {
       <div className="container items-center overflow-hidden text-sm">
         <div className="mt-10 flex flex-col items-start justify-center gap-4 md:flex-row md:items-start">
           <div className="flex w-full flex-col items-center justify-start gap-4 text-base md:w-[50%]">
-            <StatisticsCard title="Quick Stats" className="w-full">
+            <StatisticsCard title="" className="mt-4 w-full pb-0 md:mt-0">
+              <div className="pb-2 pt-2 text-sm">
+                <div className="flex w-fit flex-row items-center justify-between rounded-full border-[1px] border-[#BAF7E9] border-opacity-20 px-2 ">
+                  <Image
+                    src={WtaoNew}
+                    alt="ramses-new"
+                    width={25}
+                    height={25}
+                    className="rounded-xl pb-2 pt-2 invert"
+                  />
+                </div>
+
+                <div className="pb-2 pt-4 text-[#BAF7E9]">
+                  <p className="text-lg">Quick Actions</p>
+                </div>
+              </div>
               <GradientSeparator className="" />
-              <div className="grid grid-cols-2 justify-between gap-4 ">
-                <div className="flex items-center space-x-2">
-                  <div>
-                    <div className="glow-circle absolute z-[100] h-16 w-16 translate-x-[-0.75rem] translate-y-[-0.8rem] opacity-30" />
-                    <Image
-                      src={WtaoNew}
-                      alt="vault"
-                      width={40}
-                      height={40}
-                      className="invert"
-                    />
+              <div className="flex flex-col items-center gap-2 pb-2 md:flex-row">
+                <StyledButton
+                  link="/staking/wtao"
+                  className="w-[10.5rem] px-4 md:w-auto"
+                >
+                  <div className="flex items-center space-x-2 text-sm font-semibold">
+                    <div>Stake WTAO</div>
                   </div>
-                  <div className="flex flex-col items-start py-1 pl-2 text-[#BAF7E9]">
-                    <p className="text-lg">{"Total TVL"}</p>
-                    <div className="flex items-center justify-start space-x-2 text-xs">
-                      {/* <div
-                        className={
-                          priceDeviationPercentage > 0
-                            ? "rounded-md bg-green-900 bg-opacity-50 px-1 py-1 text-green-500"
-                            : "rounded-md bg-red-900 bg-opacity-50 px-1 py-1 text-red-500"
-                        }
-                      >
-                        {priceDeviationPercentage.toFixed(2)}%
-                      </div> */}
-                    </div>
+                </StyledButton>
+                <StyledButton
+                  link="/staking/wtao"
+                  className="w-[10.5rem] px-4 md:w-auto "
+                >
+                  <div className="flex items-center space-x-2 text-sm font-semibold">
+                    <div>Stake TBANK</div>
+                  </div>
+                </StyledButton>
+                <StyledButton
+                  link="/staking/wtao"
+                  className="w-[10.5rem] px-4 md:w-auto"
+                >
+                  <div className="flex items-center space-x-2 text-sm font-semibold">
+                    <div>Stake TaoUSD</div>
+                  </div>
+                </StyledButton>
+              </div>
+            </StatisticsCard>
+            <StatisticsCard title="" className="mt-4 w-full text-sm md:mt-0">
+              <div className="pb-2 pt-2 text-sm">
+                <div className="flex w-fit flex-row items-center justify-between rounded-full border-[1px] border-[#BAF7E9] border-opacity-20 px-2 ">
+                  <Image
+                    src={WtaoNew}
+                    alt="ramses-new"
+                    width={25}
+                    height={25}
+                    className="rounded-xl pb-2 pt-2 invert"
+                  />
+                </div>
+
+                <div className="pb-2 pt-4 text-[#BAF7E9]">
+                  <p className="text-lg">Stake wherever you want</p>
+                  <div className="w-3/4 opacity-70">
+                    Bridge your
+                    <span className="text-taolime"> TBANK </span>
+                    between <span className="text-taolime">
+                      Arbitrum
+                    </span> and <span className="text-taolime">Ethereum</span>{" "}
+                    and choose where you want to stake them.{" "}
                   </div>
                 </div>
-                <div>
-                  {!isLoading ? (
-                    <div className="pt-1 text-lg">
+                <GradientSeparator className="mb-2 mt-2" />
+                <div className="flex flex-col items-center gap-2 font-semibold md:flex-row md:items-start md:items-center md:gap-0 md:space-x-2">
+                  <StyledButton
+                    link="https://www.taobridge.io/tbank"
+                    className="w-[10.5rem] px-4 md:w-auto"
+                  >
+                    <div className="flex items-center space-x-2">
                       <div>
-                        {(!isLoading || !cashbackLoading) &&
-                        cashBackPoolOverview &&
-                        statistics &&
-                        statisticsArbitrum &&
-                        cashBackPoolOverviewETH &&
-                        prices ? (
-                          <GradientText>
-                            <FloatToCurrency>
-                              {parseFloat(
-                                cashBackPoolOverview.totalTBANKStakedHuman
-                              ) *
-                                prices.TBANK +
-                                parseFloat(
-                                  cashBackPoolOverviewETH.totalTBANKStakedHuman
-                                ) *
-                                  prices.TBANK +
-                                tvll +
-                                parseFloat(statistics.tvl) +
-                                parseFloat(statisticsArbitrum.tvl)}
-                            </FloatToCurrency>
-                          </GradientText>
-                        ) : (
-                          <div className="animate-pulse">Loading...</div>
-                        )}
+                        <ExternalLink />
                       </div>
+                      <div>Bridge TBANK</div>
                     </div>
-                  ) : (
-                    <div className="animate-pulse">Loading...</div>
-                  )}
+                  </StyledButton>
+                  <StyledButton
+                    link="https://taobridge.xyz"
+                    className="w-[10.5rem] px-4 md:w-auto"
+                  >
+                    <div className="flex items-center space-x-2">
+                      <div>
+                        <ExternalLink />
+                      </div>
+                      <div>Bridge TAO</div>
+                    </div>
+                  </StyledButton>
                 </div>
               </div>
-              <GradientSeparator className="mt-4" />
-              <div className="grid grid-cols-2 justify-between gap-4 ">
-                <div className="flex items-center space-x-2">
-                  <div>
-                    <div className="glow-circle absolute z-[100] h-16 w-16 translate-x-[-0.75rem] translate-y-[-0.8rem] opacity-30" />
-                    <Image
-                      src={WtaoNew}
-                      alt="vault"
-                      width={40}
-                      height={40}
-                      className="invert"
-                    />
+            </StatisticsCard>
+
+            <StatisticsCard title="" className="mt-4 w-full text-sm md:mt-0">
+              <div className="pb-2 pt-2 text-sm">
+                <div className="flex w-fit flex-row items-center justify-between rounded-full border-[1px] border-[#BAF7E9] border-opacity-20 px-2 ">
+                  <Image
+                    src={WtaoNew}
+                    alt="ramses-new"
+                    width={25}
+                    height={25}
+                    className="rounded-xl pb-2 pt-2 invert"
+                  />
+                </div>
+                <div className="pb-2 pt-4 text-[#BAF7E9]">
+                  <div className="pb-1 text-lg">
+                    Under invested in{" "}
+                    <span className="text-taolime">TBANK</span>?
                   </div>
-                  <div className="flex flex-col items-start py-1 pl-2 text-[#BAF7E9]">
-                    <p className="text-lg">{"$wTAO"}</p>
-                    <div className="flex items-center justify-start space-x-2 text-xs">
-                      <div className="text-lg font-semibold">
-                        <FloatToCurrency>{taoPrice}</FloatToCurrency>
-                      </div>
-                      {/* <div
-                        className={
-                          priceDeviationPercentage > 0
-                            ? "rounded-md bg-green-900 bg-opacity-50 px-1 py-1 text-green-500"
-                            : "rounded-md bg-red-900 bg-opacity-50 px-1 py-1 text-red-500"
-                        }
-                      >
-                        {priceDeviationPercentage.toFixed(2)}%
-                      </div> */}
-                    </div>
+                  <div className="opacity-70">
+                    Need to repeay your loans with{" "}
+                    <span className="text-taolime">taoUSD</span>? - We got you
+                    covered
                   </div>
                 </div>
-                <div>
-                  {!isLoading ? (
-                    <div className="pt-1 text-lg">
-                      <div className="font-semibold text-muted-foreground">
-                        Staked wTAO
-                      </div>
+                <GradientSeparator className="mb-2 mt-2" />
+
+                <div className="flex items-center space-x-2 font-semibold">
+                  <StyledButton
+                    target="_blank"
+                    link="https://app.uniswap.org/swap?outputcurrency=0x95ccffae3eb8767d4a941ec43280961dde89f4de&chain=ethereum"
+                    className="px-4"
+                  >
+                    <div className="flex items-center space-x-2">
                       <div>
-                        {statistics && !statisticsLoading ? (
-                          <div className="flex flex-col items-start justify-start pb-2">
-                            <GradientText>
-                              <FloatToCurrency currency="usd">
-                                {tvll}
-                              </FloatToCurrency>
-                            </GradientText>
-                            {totalSupplyArbi && totalSupplyEth ? (
-                              <span className="text-sm opacity-70">
-                                {(
-                                  parseFloat(totalSupplyArbi.toString()) /
-                                    1e18 +
-                                  parseFloat(totalSupplyEth.toString()) / 1e9
-                                ).toLocaleString("en-US", {
-                                  maximumFractionDigits: 18,
-                                })}{" "}
-                                wTAO
-                              </span>
-                            ) : (
-                              ""
-                            )}
-                          </div>
-                        ) : (
-                          <div className="animate-pulse">Loading...</div>
-                        )}
+                        <TokenIcon symbol="TBANK" invert={true}></TokenIcon>
                       </div>
+                      <div>Buy TBANK</div>
                     </div>
-                  ) : (
-                    <div className="animate-pulse">Loading...</div>
-                  )}
-                </div>
-              </div>
-              <GradientSeparator className="mt-2" />
-              <div className="grid grid-cols-2 justify-between gap-4 ">
-                <div className="flex items-center space-x-2">
-                  <div>
-                    <div className="glow-circle absolute z-[100] h-16 w-16 translate-x-[-0.75rem] translate-y-[-0.95rem] opacity-30" />
-                    <TokenIcon
-                      width={40}
-                      height={40}
-                      symbol="taoUSD"
-                    ></TokenIcon>
-                  </div>
-                  <div className="flex flex-col items-start py-1 pl-2 text-[#BAF7E9]">
-                    <p className="text-lg">{"$TAOUSD"}</p>
-                    <div className="flex items-center justify-start space-x-2 text-xs">
-                      <div className="text-lg font-semibold">
-                        <FloatToCurrency>{prices?.TUSD}</FloatToCurrency>
-                      </div>
-                      <div
-                        className={
-                          priceDeviationPercentage > 0
-                            ? "rounded-md bg-green-900 bg-opacity-50 px-1 py-1 text-green-500"
-                            : "rounded-md bg-red-900 bg-opacity-50 px-1 py-1 text-red-500"
-                        }
-                      >
-                        {priceDeviationPercentage.toFixed(2)}%
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div>
-                  {!isLoading ? (
-                    <div className="pt-1 text-lg">
-                      <div className="font-semibold text-muted-foreground">
-                        Market Cap
-                      </div>
+                  </StyledButton>
+                  <StyledButton
+                    target="_blank"
+                    link={
+                      chainId === 1
+                        ? "https://app.uniswap.org/swap?outputcurrency=0xF6a63bb53f9049e7C6bDCbE1e25A157035EEb657&chain=ethereum"
+                        : "https://app.camelot.exchange/?token2=0x966570A84709D693463CDD69dCadb0121b2C9d26"
+                    }
+                    className="px-4"
+                  >
+                    <div className="flex items-center space-x-2">
                       <div>
-                        {statistics &&
-                        statisticsArbitrum &&
-                        !statisticsLoading ? (
-                          <GradientText>
-                            <FloatToCurrency>
-                              {parseFloat(statistics.circulatingTUSD) +
-                                parseFloat(statisticsArbitrum.circulatingTUSD)}
-                            </FloatToCurrency>
-                          </GradientText>
-                        ) : (
-                          <div className="animate-pulse">Loading...</div>
-                        )}
+                        <TokenIcon symbol="taoUSD" invert={true}></TokenIcon>
                       </div>
+                      <div>Buy taoUSD</div>
                     </div>
-                  ) : (
-                    <div className="animate-pulse">Loading...</div>
-                  )}
-                </div>
-              </div>
-              <GradientSeparator className="mt-2" />
-              <div className="grid grid-cols-2 justify-between gap-4 pb-2 pt-1">
-                <div className="flex items-center space-x-2">
-                  <div>
-                    <div className="glow-circle absolute z-[100] h-16 w-16 translate-x-[-0.75rem] translate-y-[-0.95rem] opacity-30" />
-                    <TokenIcon
-                      width={38}
-                      height={38}
-                      symbol="TBANK"
-                    ></TokenIcon>
-                  </div>
-                  <div className="flex flex-col items-center py-1 pl-2 text-[#BAF7E9]">
-                    <p className="text-lg">{"$TBANK"}</p>
-                    <div className="flex w-full items-center justify-start space-x-2 pl-1 text-xs">
-                      <div className="text-lg font-semibold">
-                        <FloatToCurrency>{prices?.TBANK}</FloatToCurrency>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div>
-                  {!isLoading ? (
-                    <div className="text-lg">
-                      <div>
-                        <div className="pt-1 font-semibold text-muted-foreground">
-                          Total TBANK Staked
-                        </div>
-                        <div>
-                          {(!isLoading || !cashbackLoading) &&
-                          cashBackPoolOverview &&
-                          cashBackPoolOverviewETH &&
-                          prices ? (
-                            <div className="flex flex-col items-start justify-start pb-2">
-                              <GradientText>
-                                <FloatToCurrency>
-                                  {parseFloat(
-                                    cashBackPoolOverview.totalTBANKStakedHuman
-                                  ) *
-                                    prices.TBANK +
-                                    parseFloat(
-                                      cashBackPoolOverviewETH.totalTBANKStakedHuman
-                                    ) *
-                                      prices.TBANK}
-                                </FloatToCurrency>
-                              </GradientText>
-                              <span className="text-sm opacity-70">
-                                {(
-                                  parseFloat(
-                                    cashBackPoolOverview.totalTBANKStakedHuman
-                                  ) +
-                                  parseFloat(
-                                    cashBackPoolOverviewETH.totalTBANKStakedHuman
-                                  )
-                                ).toLocaleString("en-US", {
-                                  maximumFractionDigits: 18,
-                                })}{" "}
-                                TBANK
-                              </span>
-                            </div>
-                          ) : (
-                            <div className="animate-pulse">Loading...</div>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="animate-pulse">Loading...</div>
-                  )}
+                  </StyledButton>
                 </div>
               </div>
             </StatisticsCard>
@@ -512,118 +403,326 @@ export default function Home() {
             </StatisticsCard>
           </div>
           <div className="flex w-full flex-col items-center justify-start gap-2  text-base md:w-[50%]">
-            <StatisticsCard
-              title="Quick Actions"
-              className="mt-4 w-full pb-0 text-sm md:mt-0"
-            ></StatisticsCard>
-            <StatisticsCard title="" className="mt-4 w-full text-sm md:mt-0">
-              <div className="pb-2 pt-2 text-sm">
-                <div className="flex w-fit flex-row items-center justify-between rounded-full border-[1px] border-[#BAF7E9] border-opacity-20 px-2 ">
-                  <Image
-                    src={WtaoNew}
-                    alt="ramses-new"
-                    width={25}
-                    height={25}
-                    className="rounded-xl pb-2 pt-2 invert"
-                  />
-                </div>
-
-                <div className="pb-2 pt-4 text-[#BAF7E9]">
-                  <p className="text-lg">Got your TBANK on Ethereum?</p>
-                  <div className="opacity-70">
-                    Bridge your TBANK to{" "}
-                    <span className="text-taolime">Arbitrum</span>
+            <StatisticsCard title="Quick Stats" className="w-full">
+              <GradientSeparator className="" />
+              <div className="grid grid-cols-2 justify-between gap-4 ">
+                <div className="flex items-center space-x-2">
+                  <div>
+                    <div className="glow-circle absolute z-[100] h-16 w-16 translate-x-[-0.75rem] translate-y-[-0.8rem] opacity-30" />
+                    <Image
+                      src={WtaoNew}
+                      alt="vault"
+                      width={40}
+                      height={40}
+                      className="invert"
+                    />
+                  </div>
+                  <div className="flex flex-col items-start py-1 pl-2 text-[#BAF7E9]">
+                    <p className="text-lg">{"Total TVL"}</p>
+                    <div className="flex items-center justify-start space-x-2 text-xs">
+                      {/* <div
+                        className={
+                          priceDeviationPercentage > 0
+                            ? "rounded-md bg-green-900 bg-opacity-50 px-1 py-1 text-green-500"
+                            : "rounded-md bg-red-900 bg-opacity-50 px-1 py-1 text-red-500"
+                        }
+                      >
+                        {priceDeviationPercentage.toFixed(2)}%
+                      </div> */}
+                    </div>
                   </div>
                 </div>
-                <GradientSeparator className="mb-2 mt-2" />
-                <div className="flex flex-col items-center gap-2 font-semibold md:flex-row md:items-start md:items-center md:gap-0 md:space-x-2">
-                  <StyledButton
-                    link="https://www.taobridge.io/tbank"
-                    className="w-[10.5rem] px-4 md:w-auto"
-                  >
-                    <div className="flex items-center space-x-2">
+                <div>
+                  {!isLoading ? (
+                    <div className="pt-1 text-lg">
                       <div>
-                        <ExternalLink />
+                        {(!isLoading || !cashbackLoading) &&
+                        cashBackPoolOverview &&
+                        statistics &&
+                        statisticsArbitrum &&
+                        cashBackPoolOverviewETH &&
+                        prices ? (
+                          <GradientText>
+                            <FloatToCurrency>
+                              {parseFloat(
+                                cashBackPoolOverview.totalTBANKStakedHuman
+                              ) *
+                                prices.TBANK +
+                                parseFloat(
+                                  cashBackPoolOverviewETH.totalTBANKStakedHuman
+                                ) *
+                                  prices.TBANK +
+                                tvll +
+                                parseFloat(statistics.tvl) +
+                                parseFloat(statisticsArbitrum.tvl)}
+                            </FloatToCurrency>
+                          </GradientText>
+                        ) : (
+                          <div className="animate-pulse">Loading...</div>
+                        )}
                       </div>
-                      <div>Bridge TBANK</div>
                     </div>
-                  </StyledButton>
-                  <StyledButton
-                    link="https://taobridge.xyz"
-                    className="w-[10.5rem] px-4 md:w-auto"
-                  >
-                    <div className="flex items-center space-x-2">
-                      <div>
-                        <ExternalLink />
-                      </div>
-                      <div>Bridge TAO</div>
-                    </div>
-                  </StyledButton>
-                  <StyledButton
-                    link="/staking/wtao"
-                    className="w-[10.5rem] px-4 md:w-auto"
-                  >
-                    <div className="flex items-center space-x-2">
-                      <div>Stake WTAO</div>
-                    </div>
-                  </StyledButton>
+                  ) : (
+                    <div className="animate-pulse">Loading...</div>
+                  )}
                 </div>
               </div>
-            </StatisticsCard>
-
-            <StatisticsCard title="" className="mt-4 w-full text-sm md:mt-0">
-              <div className="pb-2 pt-2 text-sm">
-                <div className="flex w-fit flex-row items-center justify-between rounded-full border-[1px] border-[#BAF7E9] border-opacity-20 px-2 ">
-                  <Image
-                    src={WtaoNew}
-                    alt="ramses-new"
-                    width={25}
-                    height={25}
-                    className="rounded-xl pb-2 pt-2 invert"
-                  />
-                </div>
-                <div className="pb-2 pt-4 text-[#BAF7E9]">
-                  <div className="pb-1 text-lg">
-                    Under invested in{" "}
-                    <span className="text-taolime">TBANK</span>?
+              <GradientSeparator className="mt-4" />
+              <div className="grid grid-cols-2 justify-between gap-4 ">
+                <div className="flex items-center space-x-2">
+                  <div>
+                    <div className="glow-circle absolute z-[100] h-16 w-16 translate-x-[-0.75rem] translate-y-[-0.8rem] opacity-30" />
+                    <Image
+                      src={WtaoNew}
+                      alt="vault"
+                      width={40}
+                      height={40}
+                      className="invert"
+                    />
                   </div>
-                  <div className="opacity-70">
-                    Need to repeay your loans with{" "}
-                    <span className="text-taolime">taoUSD</span>? - We got you
-                    covered
+                  <div className="flex flex-col items-start py-1 pl-2 text-[#BAF7E9]">
+                    <p className="text-lg">{"$WTAO"}</p>
+                    <div className="flex items-center justify-start space-x-2 text-xs">
+                      <div className="text-lg font-semibold">
+                        <FloatToCurrency>{taoPrice}</FloatToCurrency>
+                      </div>
+                      {/* <div
+                        className={
+                          priceDeviationPercentage > 0
+                            ? "rounded-md bg-green-900 bg-opacity-50 px-1 py-1 text-green-500"
+                            : "rounded-md bg-red-900 bg-opacity-50 px-1 py-1 text-red-500"
+                        }
+                      >
+                        {priceDeviationPercentage.toFixed(2)}%
+                      </div> */}
+                    </div>
                   </div>
                 </div>
-                <GradientSeparator className="mb-2 mt-2" />
-
-                <div className="flex items-center space-x-2 font-semibold">
-                  <StyledButton
-                    target="_blank"
-                    link="https://app.uniswap.org/swap?outputcurrency=0x95ccffae3eb8767d4a941ec43280961dde89f4de&chain=ethereum"
-                    className="px-4"
-                  >
-                    <div className="flex items-center space-x-2">
-                      <div>
-                        <TokenIcon symbol="TBANK" invert={true}></TokenIcon>
+                <div>
+                  {!isLoading ? (
+                    <div className="pt-1 text-lg">
+                      <div className="font-semibold text-muted-foreground">
+                        Staked WTAO
                       </div>
-                      <div>Buy TBANK</div>
-                    </div>
-                  </StyledButton>
-                  <StyledButton
-                    target="_blank"
-                    link={
-                      chainId === 1
-                        ? "https://app.uniswap.org/swap?outputcurrency=0xF6a63bb53f9049e7C6bDCbE1e25A157035EEb657&chain=ethereum"
-                        : "https://app.camelot.exchange/?token2=0x966570A84709D693463CDD69dCadb0121b2C9d26"
-                    }
-                    className="px-4"
-                  >
-                    <div className="flex items-center space-x-2">
                       <div>
-                        <TokenIcon symbol="taoUSD" invert={true}></TokenIcon>
+                        {statistics && !statisticsLoading ? (
+                          <div className="flex flex-col items-start justify-start pb-2">
+                            <GradientText>
+                              <FloatToCurrency currency="usd">
+                                {tvll}
+                              </FloatToCurrency>
+                            </GradientText>
+                            {totalSupplyArbi && totalSupplyEth ? (
+                              <span className="text-sm opacity-70">
+                                {(
+                                  parseFloat(totalSupplyArbi.toString()) /
+                                    1e18 +
+                                  parseFloat(totalSupplyEth.toString()) / 1e9
+                                ).toLocaleString("en-US", {
+                                  maximumFractionDigits: 18,
+                                })}{" "}
+                                WTAO
+                              </span>
+                            ) : (
+                              ""
+                            )}
+                          </div>
+                        ) : (
+                          <div className="animate-pulse">Loading...</div>
+                        )}
                       </div>
-                      <div>Buy taoUSD</div>
                     </div>
-                  </StyledButton>
+                  ) : (
+                    <div className="animate-pulse">Loading...</div>
+                  )}
+                </div>
+              </div>
+              <GradientSeparator className="mt-4" />
+              <div className="grid grid-cols-2 justify-between gap-4 ">
+                <div className="flex items-center space-x-2">
+                  <div>
+                    <div className="glow-circle absolute z-[100] h-16 w-16 translate-x-[-0.75rem] translate-y-[-0.8rem] opacity-30" />
+                    <Image
+                      src={WtaoNew}
+                      alt="vault"
+                      width={40}
+                      height={40}
+                      className="invert"
+                    />
+                  </div>
+                  <div className="flex flex-col items-start py-1 pl-2 text-[#BAF7E9]">
+                    <p className="text-lg">{"$WTAO Rewards"}</p>
+                    <div className="flex items-center justify-start space-x-2 text-xs">
+                      <div className="text-lg font-semibold">
+                        <FloatToCurrency>{taoPrice}</FloatToCurrency>
+                      </div>
+                      {/* <div
+                        className={
+                          priceDeviationPercentage > 0
+                            ? "rounded-md bg-green-900 bg-opacity-50 px-1 py-1 text-green-500"
+                            : "rounded-md bg-red-900 bg-opacity-50 px-1 py-1 text-red-500"
+                        }
+                      >
+                        {priceDeviationPercentage.toFixed(2)}%
+                      </div> */}
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  {!isLoading ? (
+                    <div className="pt-1 text-lg">
+                      <div className="font-semibold text-muted-foreground">
+                        Total WTAO Distributed
+                      </div>
+                      <div>
+                        {statistics && !statisticsLoading ? (
+                          <div className="flex flex-col items-start justify-start pb-2">
+                            <GradientText>
+                              <FloatToCurrency currency="usd">
+                                {statistics.totalProtocolFees}
+                              </FloatToCurrency>
+                            </GradientText>
+                            {totalSupplyArbi && totalSupplyEth ? (
+                              <span className="text-sm opacity-70">
+                                {statistics.totalWTAORewards} WTAO
+                              </span>
+                            ) : (
+                              ""
+                            )}
+                          </div>
+                        ) : (
+                          <div className="animate-pulse">Loading...</div>
+                        )}
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="animate-pulse">Loading...</div>
+                  )}
+                </div>
+              </div>
+              <GradientSeparator className="mt-4" />
+              <div className="grid grid-cols-2 justify-between gap-4 ">
+                <div className="flex items-center space-x-2">
+                  <div>
+                    <div className="glow-circle absolute z-[100] h-16 w-16 translate-x-[-0.75rem] translate-y-[-0.95rem] opacity-30" />
+                    <TokenIcon
+                      width={40}
+                      height={40}
+                      symbol="taoUSD"
+                    ></TokenIcon>
+                  </div>
+                  <div className="flex flex-col items-start py-1 pl-2 text-[#BAF7E9]">
+                    <p className="text-lg">{"$TAOUSD"}</p>
+                    <div className="flex items-center justify-start space-x-2 text-xs">
+                      <div className="text-lg font-semibold">
+                        <FloatToCurrency>{prices?.TUSD}</FloatToCurrency>
+                      </div>
+                      <div
+                        className={
+                          priceDeviationPercentage > 0
+                            ? "rounded-md bg-green-900 bg-opacity-50 px-1 py-1 text-green-500"
+                            : "rounded-md bg-red-900 bg-opacity-50 px-1 py-1 text-red-500"
+                        }
+                      >
+                        {priceDeviationPercentage.toFixed(2)}%
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  {!isLoading ? (
+                    <div className="pt-1 text-lg">
+                      <div className="font-semibold text-muted-foreground">
+                        Market Cap
+                      </div>
+                      <div>
+                        {statistics &&
+                        statisticsArbitrum &&
+                        !statisticsLoading ? (
+                          <GradientText>
+                            <FloatToCurrency>
+                              {parseFloat(statistics.circulatingTUSD) +
+                                parseFloat(statisticsArbitrum.circulatingTUSD)}
+                            </FloatToCurrency>
+                          </GradientText>
+                        ) : (
+                          <div className="animate-pulse">Loading...</div>
+                        )}
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="animate-pulse">Loading...</div>
+                  )}
+                </div>
+              </div>
+              <GradientSeparator className="mt-2" />
+              <div className="grid grid-cols-2 justify-between gap-4 pb-2 pt-1">
+                <div className="flex items-center space-x-2">
+                  <div>
+                    <div className="glow-circle absolute z-[100] h-16 w-16 translate-x-[-0.75rem] translate-y-[-0.95rem] opacity-30" />
+                    <TokenIcon
+                      width={38}
+                      height={38}
+                      symbol="TBANK"
+                    ></TokenIcon>
+                  </div>
+                  <div className="flex flex-col items-center py-1 pl-2 text-[#BAF7E9]">
+                    <p className="text-lg">{"$TBANK"}</p>
+                    <div className="flex w-full items-center justify-start space-x-2 pl-1 text-xs">
+                      <div className="text-lg font-semibold">
+                        <FloatToCurrency>{prices?.TBANK}</FloatToCurrency>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  {!isLoading ? (
+                    <div className="text-lg">
+                      <div>
+                        <div className="pt-1 font-semibold text-muted-foreground">
+                          Total TBANK Staked
+                        </div>
+                        <div>
+                          {(!isLoading || !cashbackLoading) &&
+                          cashBackPoolOverview &&
+                          cashBackPoolOverviewETH &&
+                          prices ? (
+                            <div className="flex flex-col items-start justify-start pb-2">
+                              <GradientText>
+                                <FloatToCurrency>
+                                  {parseFloat(
+                                    cashBackPoolOverview.totalTBANKStakedHuman
+                                  ) *
+                                    prices.TBANK +
+                                    parseFloat(
+                                      cashBackPoolOverviewETH.totalTBANKStakedHuman
+                                    ) *
+                                      prices.TBANK}
+                                </FloatToCurrency>
+                              </GradientText>
+                              <span className="text-sm opacity-70">
+                                {(
+                                  parseFloat(
+                                    cashBackPoolOverview.totalTBANKStakedHuman
+                                  ) +
+                                  parseFloat(
+                                    cashBackPoolOverviewETH.totalTBANKStakedHuman
+                                  )
+                                ).toLocaleString("en-US", {
+                                  maximumFractionDigits: 18,
+                                })}{" "}
+                                TBANK
+                              </span>
+                            </div>
+                          ) : (
+                            <div className="animate-pulse">Loading...</div>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="animate-pulse">Loading...</div>
+                  )}
                 </div>
               </div>
             </StatisticsCard>
