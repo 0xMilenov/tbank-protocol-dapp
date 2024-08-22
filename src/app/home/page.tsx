@@ -316,90 +316,6 @@ export default function Home() {
                 </div>
               </div>
             </StatisticsCard>
-            <StatisticsCard title="Health Factor Stats" className="w-full">
-              <GradientSeparator className="" />
-              <div className="flex flex-col items-center gap-4 pb-4">
-                <div className="flex w-full flex-row items-center justify-between gap-2 px-4 pt-1 text-sm">
-                  <div className="flex flex-col items-center justify-start gap-1">
-                    <div className="glow-circle absolute z-[100] h-16 w-16 translate-x-[-0.05rem] translate-y-[-0.9rem] opacity-30" />
-                    <Image
-                      src={WorldShield}
-                      alt="world-shield"
-                      width={34}
-                      height={34}
-                    />
-                    <div className="font-semibold text-[#BAF7E9]">
-                      Protection threshold
-                    </div>
-                    <div className="flex flex-col items-center rounded-md border-[0.5px] border-[#BAF7E9] border-opacity-50 px-2">
-                      <GradientText>
-                        {statistics?.healthFactor.redemptionLimit}
-                      </GradientText>
-                    </div>
-                  </div>
-                  <div className="flex flex-col items-center justify-start gap-1">
-                    <div className="glow-circle-yellow absolute z-[100] h-16 w-16 translate-x-[-0.05rem] translate-y-[-0.9rem] opacity-30" />
-                    <Image
-                      src={StopWatch}
-                      alt="world-shield"
-                      width={34}
-                      height={34}
-                    />
-                    <div className="font-semibold text-[#C58422]">
-                      Average Protocol HF
-                    </div>
-                    <div className="flex flex-col items-center rounded-md border-[0.5px] border-[#C58422] border-opacity-50 px-2">
-                      {statistics && !statisticsLoading ? (
-                        <HealthFactor
-                          value={statistics.healthFactor.avg}
-                          threshold={parseFloat(
-                            statistics.healthFactor.redemptionLimit
-                          )}
-                        />
-                      ) : (
-                        <div className="animate-pulse">Loading...</div>
-                      )}
-                    </div>
-                  </div>
-                  <div className="flex flex-col items-center justify-start gap-1">
-                    <div className="glow-circle-red absolute z-[100] h-16 w-16 translate-x-[-0.05rem] translate-y-[-0.9rem] opacity-30" />
-                    <Image
-                      src={ArcsChart}
-                      alt="world-shield"
-                      width={34}
-                      height={34}
-                    />
-                    <div className="font-semibold text-[#C52222]">
-                      Lowest Vault HF
-                    </div>
-                    <div className="flex flex-col items-center rounded-md border-[0.5px] border-[#C52222] border-opacity-50 px-2">
-                      {statistics && !statisticsLoading ? (
-                        <HealthFactor
-                          value={statistics.healthFactor.min}
-                          threshold={parseFloat(
-                            statistics.healthFactor.redemptionLimit
-                          )}
-                        />
-                      ) : (
-                        <div className="animate-pulse">Loading...</div>
-                      )}
-                    </div>
-                  </div>
-                </div>
-                <GradientSeparator className="mt-2" />
-                <StyledButton
-                  link="/redemptions"
-                  className="px-8 text-sm font-semibold"
-                >
-                  <div className="flex items-center space-x-2">
-                    <div>
-                      <ExternalLink />
-                    </div>
-                    <div>Check Redeemable Vaults</div>
-                  </div>
-                </StyledButton>
-              </div>
-            </StatisticsCard>
           </div>
           <div className="flex w-full flex-col items-center justify-start gap-2  text-base md:w-[50%]">
             <StatisticsCard title="Quick Stats" className="w-full">
@@ -723,6 +639,90 @@ export default function Home() {
                     <div className="animate-pulse">Loading...</div>
                   )}
                 </div>
+              </div>
+            </StatisticsCard>
+            <StatisticsCard title="Health Factor Stats" className="w-full">
+              <GradientSeparator className="" />
+              <div className="flex flex-col items-center gap-4 pb-4">
+                <div className="flex w-full flex-row items-center justify-between gap-2 px-4 pt-1 text-sm">
+                  <div className="flex flex-col items-center justify-start gap-1">
+                    <div className="glow-circle absolute z-[100] h-16 w-16 translate-x-[-0.05rem] translate-y-[-0.9rem] opacity-30" />
+                    <Image
+                      src={WorldShield}
+                      alt="world-shield"
+                      width={34}
+                      height={34}
+                    />
+                    <div className="font-semibold text-[#BAF7E9]">
+                      Protection threshold
+                    </div>
+                    <div className="flex flex-col items-center rounded-md border-[0.5px] border-[#BAF7E9] border-opacity-50 px-2">
+                      <GradientText>
+                        {statistics?.healthFactor.redemptionLimit}
+                      </GradientText>
+                    </div>
+                  </div>
+                  <div className="flex flex-col items-center justify-start gap-1">
+                    <div className="glow-circle-yellow absolute z-[100] h-16 w-16 translate-x-[-0.05rem] translate-y-[-0.9rem] opacity-30" />
+                    <Image
+                      src={StopWatch}
+                      alt="world-shield"
+                      width={34}
+                      height={34}
+                    />
+                    <div className="font-semibold text-[#C58422]">
+                      Average Protocol HF
+                    </div>
+                    <div className="flex flex-col items-center rounded-md border-[0.5px] border-[#C58422] border-opacity-50 px-2">
+                      {statistics && !statisticsLoading ? (
+                        <HealthFactor
+                          value={statistics.healthFactor.avg}
+                          threshold={parseFloat(
+                            statistics.healthFactor.redemptionLimit
+                          )}
+                        />
+                      ) : (
+                        <div className="animate-pulse">Loading...</div>
+                      )}
+                    </div>
+                  </div>
+                  <div className="flex flex-col items-center justify-start gap-1">
+                    <div className="glow-circle-red absolute z-[100] h-16 w-16 translate-x-[-0.05rem] translate-y-[-0.9rem] opacity-30" />
+                    <Image
+                      src={ArcsChart}
+                      alt="world-shield"
+                      width={34}
+                      height={34}
+                    />
+                    <div className="font-semibold text-[#C52222]">
+                      Lowest Vault HF
+                    </div>
+                    <div className="flex flex-col items-center rounded-md border-[0.5px] border-[#C52222] border-opacity-50 px-2">
+                      {statistics && !statisticsLoading ? (
+                        <HealthFactor
+                          value={statistics.healthFactor.min}
+                          threshold={parseFloat(
+                            statistics.healthFactor.redemptionLimit
+                          )}
+                        />
+                      ) : (
+                        <div className="animate-pulse">Loading...</div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+                <GradientSeparator className="mt-2" />
+                <StyledButton
+                  link="/redemptions"
+                  className="px-8 text-sm font-semibold"
+                >
+                  <div className="flex items-center space-x-2">
+                    <div>
+                      <ExternalLink />
+                    </div>
+                    <div>Check Redeemable Vaults</div>
+                  </div>
+                </StyledButton>
               </div>
             </StatisticsCard>
           </div>
