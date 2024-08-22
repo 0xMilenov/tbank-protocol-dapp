@@ -175,7 +175,6 @@ export default function Home() {
                     between <span className="text-taolime">
                       Arbitrum
                     </span> and <span className="text-taolime">Ethereum</span>{" "}
-                    and choose where you want to stake them.{" "}
                   </div>
                 </div>
                 <GradientSeparator className="mb-2 mt-2" />
