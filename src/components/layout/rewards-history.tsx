@@ -1,0 +1,86 @@
+export default function RewardsHistory() {
+  const rewardsData = [
+    {
+      epoch: 1,
+      date: "19.05.2024",
+      yield: 3.19933900000001,
+    },
+    {
+      epoch: 2,
+      date: "29.05.2024",
+      yield: 11.6156446299997,
+    },
+    {
+      epoch: 3,
+      date: "08.06.2024",
+      yield: 12.235449,
+    },
+    {
+      epoch: 4,
+      date: "18.06.2024",
+      yield: 13.755576,
+    },
+    {
+      epoch: 5,
+      date: "28.06.2024",
+      yield: 11.332985,
+    },
+    {
+      epoch: 6,
+      date: "08.07.2024",
+      yield: 5.880692,
+    },
+    {
+      epoch: 7,
+      date: "18.07.2024",
+      yield: 23.282729,
+    },
+    {
+      epoch: 8,
+      date: "28.07.2024",
+      yield: 13.093386,
+    },
+    {
+      epoch: 9,
+      date: "07.08.2024",
+      yield: 12.390195,
+    },
+    {
+      epoch: 10,
+      date: "17.08.2024",
+      yield: 12.239349,
+    },
+  ]
+
+  return (
+    <div className="flex w-full flex-col items-center justify-center pb-2 pt-2 text-[#d0fff4]">
+      <div className="flex w-full flex-row items-center justify-center rounded-t-lg bg-taolime bg-opacity-30 py-2 pl-4 text-base">
+        <div className="w-1/5 text-start">Epoch</div>
+        <div className="w-1/5 text-start">Distribution Date</div>
+        <div className="w-1/5 text-start">Period Yield (WTAO)</div>
+        <div className="w-1/5 text-start">To WTAO Stakers (WTAO)</div>
+        <div className="w-1/5 text-start">To TBANK Stakers (WTAO)</div>
+      </div>
+      {rewardsData.map((reward, index) => (
+        <div
+          key={index}
+          className={
+            "flex w-full flex-row items-center justify-center bg-opacity-10 py-2 pl-4 text-base " +
+            (index % 2 === 1 ? "bg-taolime " : "") +
+            (index === rewardsData.length - 1 ? "rounded-b-lg" : "")
+          }
+        >
+          <div className="w-1/5 text-start">{reward.epoch}</div>
+          <div className="w-1/5 text-start">{reward.date}</div>
+          <div className="w-1/5 text-start">{reward.yield.toFixed(2)}</div>
+          <div className="w-1/5 text-start">
+            {(reward.yield * 0.8).toFixed(2)}
+          </div>
+          <div className="w-1/5 text-start">
+            {(reward.yield * 0.2 + 0.5).toFixed(2)}
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}

@@ -26,6 +26,7 @@ import ProgressBar from "@/components/ui/progress-bar"
 import Spinner from "@/components/ui/spinner"
 import StatisticsCard from "@/components/ui/statistics-card"
 import CollateralStatistics from "@/components/layout/collateral-statistics"
+import RewardsHistory from "@/components/layout/rewards-history"
 
 export default function Statistics() {
   const { statistics: ethStats, isLoading } = useStatistics(1)
@@ -298,6 +299,9 @@ export default function Statistics() {
                 ></CollateralStatistics>
               </StatisticsCard>
             </div> */}
+            <StatisticsCard title="Rewards History" className="mt-8 w-full">
+              <RewardsHistory />
+            </StatisticsCard>
           </>
         )}
       </div>
