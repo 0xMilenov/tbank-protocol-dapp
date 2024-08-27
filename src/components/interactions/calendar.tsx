@@ -16,17 +16,18 @@ function isValidDate(date: unknown): date is Date {
 export default function CalendarComponent() {
   const { address } = useAccount()
   const { formattedDate, periodFinishDate } = useStakingContract(address)
+  const millisecondsInADay = 24 * 60 * 60 * 1000
 
   const getEpoch = (date: Date) => {
     const startingDate = new Date("2024-06-19")
-    const millisecondsInADay = 24 * 60 * 60 * 1000
     const daysBetween =
       (date.getTime() - startingDate.getTime()) / millisecondsInADay
     const epoch = Math.ceil(daysBetween / 10)
     return epoch
   }
-
-  return <></>
+  let newPeriodFinishDate = new Date(
+    periodFinishDate.getTime() + millisecondsInADay * 7
+  )
 
   return (
     <StatisticsCard
@@ -41,13 +42,14 @@ export default function CalendarComponent() {
         </span>
         <span className="text-taolime">
           - Next rewards distribution for epoch{" "}
-          {getEpoch(periodFinishDate) + 4 || ""}: {formattedDate || ""}
+          {getEpoch(newPeriodFinishDate) + 4 || ""}:{" "}
+          {new Date(newPeriodFinishDate).toDateString() || ""}
         </span>
       </p>
       {typeof window !== "undefined" &&
-        isValidDate(new Date(periodFinishDate)) && (
+        isValidDate(new Date(newPeriodFinishDate)) && (
           <Calendar
-            value={periodFinishDate || new Date()}
+            value={newPeriodFinishDate || new Date()}
             className="text-base md:text-lg"
           />
         )}
