@@ -26,6 +26,8 @@ export default function CalendarComponent() {
     return epoch
   }
 
+  return <></>
+
   return (
     <StatisticsCard
       className="w-full text-black"
