@@ -17,6 +17,7 @@ export default function CalendarComponent() {
   const { address } = useAccount()
   const { formattedDate, periodFinishDate } = useStakingContract(address)
   const millisecondsInADay = 24 * 60 * 60 * 1000
+  const nextDateHardcoded = new Date("2024-09-06")
 
   const getEpoch = (date: Date) => {
     const startingDate = new Date("2024-06-19")
@@ -42,14 +43,14 @@ export default function CalendarComponent() {
         </span>
         <span className="text-taolime">
           - Next rewards distribution for epoch{" "}
-          {getEpoch(newPeriodFinishDate) + 4 || ""}:{" "}
-          {new Date(newPeriodFinishDate).toDateString() || ""}
+          {getEpoch(nextDateHardcoded) + 4 || ""}:{" "}
+          {new Date(nextDateHardcoded).toDateString() || ""}
         </span>
       </p>
       {typeof window !== "undefined" &&
-        isValidDate(new Date(newPeriodFinishDate)) && (
+        isValidDate(new Date(nextDateHardcoded)) && (
           <Calendar
-            value={newPeriodFinishDate || new Date()}
+            value={nextDateHardcoded || new Date()}
             className="text-base md:text-lg"
           />
         )}
