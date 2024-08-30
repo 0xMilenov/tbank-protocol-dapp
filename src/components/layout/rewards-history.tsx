@@ -50,6 +50,11 @@ export default function RewardsHistory() {
       date: "17.08.2024",
       yield: 12.239349,
     },
+    {
+      epoch: 11,
+      date: "27.08.2024",
+      yield: 11.51572,
+    },
   ]
 
   return (
