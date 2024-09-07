@@ -103,6 +103,28 @@ export default function RewardsHistory() {
           </div>
         </div>
       ))}
+      <div className="flex w-full flex-row items-center justify-center bg-opacity-10 py-2 pl-4 text-base">
+        <div className="w-1/3 text-start md:w-1/5">Total</div>
+        <div className="w-1/3 text-center md:w-1/5 md:text-start"></div>
+        <div className="w-1/3 text-center md:w-1/5 md:text-start">
+          {
+            //sum
+            rewardsData.reduce((a, b) => a + b.yield, 0).toFixed(2)
+          }
+        </div>
+        <div className="hidden w-1/5 text-start md:flex">
+          {
+            //sum
+            rewardsData.reduce((a, b) => a + b.yield * 0.8, 0).toFixed(2)
+          }
+        </div>
+        <div className="hidden w-1/5 text-start md:flex">
+          {
+            //sum
+            rewardsData.reduce((a, b) => a + b.yield * 0.2 + 0.5, 0).toFixed(2)
+          }
+        </div>
+      </div>
     </div>
   )
 }
