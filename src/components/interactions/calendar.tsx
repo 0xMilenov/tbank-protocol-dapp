@@ -17,10 +17,10 @@ export default function CalendarComponent() {
   const { address } = useAccount()
   const { formattedDate, periodFinishDate } = useStakingContract(address)
   const millisecondsInADay = 24 * 60 * 60 * 1000
-  const nextDateHardcoded = new Date("2024-09-06")
+  const nextDateHardcoded = new Date("2024-09-16")
 
   const getEpoch = (date: Date) => {
-    const startingDate = new Date("2024-06-19")
+    const startingDate = new Date("2024-16-19")
     const daysBetween =
       (date.getTime() - startingDate.getTime()) / millisecondsInADay
     const epoch = Math.ceil(daysBetween / 10)
@@ -43,7 +43,7 @@ export default function CalendarComponent() {
         </span>
         <span className="text-taolime">
           - Next rewards distribution for epoch{" "}
-          {getEpoch(nextDateHardcoded) + 4 || ""}:{" "}
+          {getEpoch(nextDateHardcoded) + 5 || ""}:{" "}
           {new Date(nextDateHardcoded).toDateString() || ""}
         </span>
       </p>
