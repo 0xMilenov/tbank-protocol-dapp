@@ -42,7 +42,7 @@ export default function CalendarComponent() {
           - Withdrawals are subject to a withdraw queue (usually 2-3 days)
         </span>
         <span className="text-taolime">
-          - Next rewards distribution for epoch{" "}
+          - Next rewards distribution for epoch 14{" "}
           {getEpoch(nextDateHardcoded) + 5 || ""}:{" "}
           {new Date(nextDateHardcoded).toDateString() || ""}
         </span>
