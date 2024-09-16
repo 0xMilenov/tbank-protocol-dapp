@@ -17,7 +17,7 @@ export default function CalendarComponent() {
   const { address } = useAccount()
   const { formattedDate, periodFinishDate } = useStakingContract(address)
   const millisecondsInADay = 24 * 60 * 60 * 1000
-  const nextDateHardcoded = new Date("2024-09-16")
+  const nextDateHardcoded = new Date("2024-09-26")
 
   const getEpoch = (date: Date) => {
     const startingDate = new Date("2024-16-19")
