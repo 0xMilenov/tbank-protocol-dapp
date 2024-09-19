@@ -35,7 +35,7 @@ export const useStakingContract = (address: `0x${string}` | undefined) => {
 
   const result = useReadContracts({
     query: {
-      refetchInterval: 5000,
+      refetchInterval: 10000,
       refetchIntervalInBackground: true,
     },
     contracts: [
@@ -171,6 +171,8 @@ export const useStakingContract = (address: `0x${string}` | undefined) => {
   }, [rewardRate, totalSupplyHuman, totalSupply, taoPrice, decimals])
 
   const allowance = result.data?.[6].result ?? 0
+  console.log(totalSupplyHuman, "totalSupplyHuman")
+  console.log(taoPrice, "taoPrice")
   const TVL = totalSupplyHuman * taoPrice
   const earnedInUSD = parseFloat(earnedHuman) * taoPrice
 
