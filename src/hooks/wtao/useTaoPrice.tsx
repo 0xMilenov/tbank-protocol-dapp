@@ -1,21 +1,28 @@
-import { useEffect, useMemo, useState } from "react"
 import { useQuery } from "@tanstack/react-query"
 
+const GC_TIME = 1000 * 60 * 5 // 5 minutes
+const STALE_TIME = 1000 * 30 // 30 seconds
+
 export const useTaoPrice = () => {
-  const { isPending, error, data } = useQuery({
+  const { data, error, isLoading } = useQuery({
     queryKey: ["taoPrice"],
-    staleTime: Infinity,
-    queryFn: () =>
-      // "https://price-api.taobank.ai/price/wrapped-tao"
-      fetch(
+    queryFn: async () => {
+      const response = await fetch(
         "https://api.dexscreener.com/latest/dex/tokens/0xf763bb342eb3d23c02ccb86312422fe0c1c17e94"
-      ).then(async (res) => {
-        const returnData = await res.json()
-        return returnData.price
-      }),
+      )
+      if (!response.ok) {
+        throw new Error("Failed to fetch tao price")
+      }
+      const data = await response.json()
+      return data.pairs[0].priceUsd
+    },
+    staleTime: STALE_TIME,
+    gcTime: GC_TIME,
+    refetchOnWindowFocus: false,
+    retry: 3,
   })
 
-  if (isPending) return undefined
-  console.log(data, "DATA")
+  if (isLoading) return undefined
+  if (error) console.error("Error fetching tao price:", error)
   return data
 }
