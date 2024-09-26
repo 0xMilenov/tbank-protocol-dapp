@@ -74,7 +74,7 @@ export default function StakeInfo({ showStake = true, showPending = true }) {
           <div>APR</div>
           <div className="text-xl font-semibold tracking-tight">
             <GradientText>
-              <FloatToCurrency>{14.23}</FloatToCurrency>%
+              <FloatToCurrency>{13.45}</FloatToCurrency>%
             </GradientText>
           </div>
 
