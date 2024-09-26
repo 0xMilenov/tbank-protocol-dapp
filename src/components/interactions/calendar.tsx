@@ -17,7 +17,7 @@ export default function CalendarComponent() {
   const { address } = useAccount()
   const { formattedDate, periodFinishDate } = useStakingContract(address)
   const millisecondsInADay = 24 * 60 * 60 * 1000
-  const nextDateHardcoded = new Date("2024-09-26")
+  const nextDateHardcoded = new Date("2024-10-06")
 
   const getEpoch = (date: Date) => {
     const startingDate = new Date("2024-16-19")
@@ -42,7 +42,7 @@ export default function CalendarComponent() {
           - Withdrawals are subject to a withdraw queue (usually 2-3 days)
         </span>
         <span className="text-taolime">
-          - Next rewards distribution for epoch 14{" "}
+          - Next rewards distribution for epoch 15{" "}
           {getEpoch(nextDateHardcoded) + 5 || ""}:{" "}
           {new Date(nextDateHardcoded).toDateString() || ""}
         </span>
