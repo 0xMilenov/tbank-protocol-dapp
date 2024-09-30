@@ -28,11 +28,12 @@ interface Response {
   status: string
 }
 
-export const useStakingContract = (address: `0x${string}` | undefined) => {
-  const multiRewards = useMultiRewards()
-  const stakingToken = useStakingToken()
-  const taoPrice = useTaoPrice()
-
+export const useStakingContract = (
+  address: `0x${string}` | undefined,
+  multiRewards: any,
+  stakingToken: any,
+  taoPrice: any
+) => {
   const result = useReadContracts({
     query: {
       refetchInterval: 10000,

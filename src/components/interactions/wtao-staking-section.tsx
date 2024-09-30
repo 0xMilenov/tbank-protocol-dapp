@@ -11,7 +11,9 @@ import {
   useWriteContract,
 } from "wagmi"
 
+import { useMultiRewards } from "@/hooks/wtao/useMultiRewards"
 import { useStakingContract } from "@/hooks/wtao/useStakingContract"
+import { useStakingToken } from "@/hooks/wtao/useStakingToken"
 import { useStakingTokenBalance } from "@/hooks/wtao/useStakingTokenBalance"
 import { useTaoPrice } from "@/hooks/wtao/useTaoPrice"
 
@@ -44,8 +46,15 @@ export default function WtaoStakingSection({
   const { address } = useAccount()
   const stakingBalanceData = useStakingTokenBalance()
   const [label, setLabel] = useState("Stake")
-  const stakingContract = useStakingContract(address)
+  const multiRewards = useMultiRewards()
+  const stakingToken = useStakingToken()
   const taoPrice = useTaoPrice()
+  const stakingContract = useStakingContract(
+    address,
+    multiRewards,
+    stakingToken,
+    taoPrice
+  )
 
   const balanceInUsd = parseFloat(stakingBalanceData?.human ?? "0") * taoPrice
 

@@ -7,7 +7,9 @@ import {
   useWriteContract,
 } from "wagmi"
 
+import { useMultiRewards } from "@/hooks/wtao/useMultiRewards"
 import { useStakingContract } from "@/hooks/wtao/useStakingContract"
+import { useStakingToken } from "@/hooks/wtao/useStakingToken"
 import { useStakingTokenBalance } from "@/hooks/wtao/useStakingTokenBalance"
 import { useTaoPrice } from "@/hooks/wtao/useTaoPrice"
 
@@ -20,7 +22,9 @@ import StyledButton from "../ui/styled-button"
 
 export default function StakeInfo({ showStake = true, showPending = true }) {
   const { address } = useAccount()
-
+  const multiRewards = useMultiRewards()
+  const stakingToken = useStakingToken()
+  const taoPrice = useTaoPrice()
   const {
     APR,
     TVL,
@@ -30,9 +34,7 @@ export default function StakeInfo({ showStake = true, showPending = true }) {
     earnedInUSD,
     earned,
     abi,
-    multiRewards,
-    taoPrice,
-  } = useStakingContract(address)
+  } = useStakingContract(address, multiRewards, stakingToken, taoPrice)
 
   const {
     writeContract,

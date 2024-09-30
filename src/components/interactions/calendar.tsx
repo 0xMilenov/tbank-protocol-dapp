@@ -9,13 +9,25 @@ import StatisticsCard from "../ui/statistics-card"
 
 import "../../styles/Calendar.css"
 
+import { useTaoPrice } from "@/hooks/use-tao-price"
+import { useMultiRewards } from "@/hooks/wtao/useMultiRewards"
+import { useStakingToken } from "@/hooks/wtao/useStakingToken"
+
 function isValidDate(date: unknown): date is Date {
   return date instanceof Date && !isNaN(date.getTime())
 }
 
 export default function CalendarComponent() {
   const { address } = useAccount()
-  const { formattedDate, periodFinishDate } = useStakingContract(address)
+  const multiRewards = useMultiRewards()
+  const stakingToken = useStakingToken()
+  const taoPrice = useTaoPrice()
+  const { formattedDate, periodFinishDate } = useStakingContract(
+    address,
+    multiRewards,
+    stakingToken,
+    taoPrice
+  )
   const millisecondsInADay = 24 * 60 * 60 * 1000
   const nextDateHardcoded = new Date("2024-10-06")
 
