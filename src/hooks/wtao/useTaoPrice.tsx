@@ -8,7 +8,7 @@ export const useTaoPrice = () => {
     queryKey: ["taoPrice"],
     queryFn: async () => {
       const response = await fetch(
-        "https://api.dexscreener.com/latest/dex/tokens/0xf763bb342eb3d23c02ccb86312422fe0c1c17e94"
+        "https://api.dexscreener.com/latest/dex/pairs/ethereum/0xf763bb342eb3d23c02ccb86312422fe0c1c17e94"
       )
       if (!response.ok) {
         throw new Error("Failed to fetch tao price")
