@@ -29,6 +29,7 @@ import useMultirewardsContract, {
 import usePrices from "@/hooks/use-prices"
 import useStatistics from "@/hooks/use-statistics"
 import { useTaoPrice } from "@/hooks/use-tao-price"
+import { useTBankPrice } from "@/hooks/use-tbank-price"
 import FloatToCurrency from "@/components/ui/floatToCurrency"
 import GradientSeparator from "@/components/ui/gradient-separator"
 import GradientText from "@/components/ui/gradient-text"
@@ -56,6 +57,7 @@ export default function Home() {
   const multirewards = useMultirewardsContract()
   const chainId = useInternalChainId()
   const taoPrice = useTaoPrice()
+  const tBankPrice = useTBankPrice()
 
   const { data: totalSupplyEth } = useReadContract({
     abi: rewardsAbi,
@@ -585,7 +587,7 @@ export default function Home() {
                     <p className="text-lg">{"$TBANK"}</p>
                     <div className="flex w-full items-center justify-start space-x-2 pl-1 text-xs">
                       <div className="text-lg font-semibold">
-                        <FloatToCurrency>{prices?.TBANK}</FloatToCurrency>
+                        <FloatToCurrency>{tBankPrice}</FloatToCurrency>
                       </div>
                     </div>
                   </div>
@@ -608,11 +610,11 @@ export default function Home() {
                                   {parseFloat(
                                     cashBackPoolOverview.totalTBANKStakedHuman
                                   ) *
-                                    prices.TBANK +
+                                    tBankPrice +
                                     parseFloat(
                                       cashBackPoolOverviewETH.totalTBANKStakedHuman
                                     ) *
-                                      prices.TBANK}
+                                      tBankPrice}
                                 </FloatToCurrency>
                               </GradientText>
                               <span className="text-sm opacity-70">
