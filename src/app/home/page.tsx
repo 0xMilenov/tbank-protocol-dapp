@@ -359,21 +359,46 @@ export default function Home() {
                         statisticsArbitrum &&
                         cashBackPoolOverviewETH &&
                         prices ? (
-                          <GradientText>
-                            <FloatToCurrency>
-                              {parseFloat(
+                          <>
+                            {console.log("TBANK Price:", prices.TBANK)}
+                            {console.log("TVAA -", Number(tBankPrice))}
+                            {console.log(
+                              "Arbitrum TBANK Staked:",
+                              parseFloat(
                                 cashBackPoolOverview.totalTBANKStakedHuman
-                              ) *
-                                prices.TBANK +
-                                parseFloat(
-                                  cashBackPoolOverviewETH.totalTBANKStakedHuman
+                              )
+                            )}
+                            {console.log(
+                              "ETH TBANK Staked:",
+                              parseFloat(
+                                cashBackPoolOverviewETH.totalTBANKStakedHuman
+                              )
+                            )}
+                            {console.log("WTAO TVL:", tvll)}
+                            {console.log(
+                              "ETH TVL:",
+                              parseFloat(statistics.tvl)
+                            )}
+                            {console.log(
+                              "Arbitrum TVL:",
+                              parseFloat(statisticsArbitrum.tvl)
+                            )}
+                            <GradientText>
+                              <FloatToCurrency>
+                                {parseFloat(
+                                  cashBackPoolOverview.totalTBANKStakedHuman
                                 ) *
-                                  prices.TBANK +
-                                tvll +
-                                parseFloat(statistics.tvl) +
-                                parseFloat(statisticsArbitrum.tvl)}
-                            </FloatToCurrency>
-                          </GradientText>
+                                  Number(tBankPrice) +
+                                  parseFloat(
+                                    cashBackPoolOverviewETH.totalTBANKStakedHuman
+                                  ) *
+                                    Number(tBankPrice) +
+                                  tvll +
+                                  parseFloat(statistics.tvl) +
+                                  parseFloat(statisticsArbitrum.tvl)}
+                              </FloatToCurrency>
+                            </GradientText>
+                          </>
                         ) : (
                           <div className="animate-pulse">Loading...</div>
                         )}
