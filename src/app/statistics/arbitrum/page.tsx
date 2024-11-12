@@ -19,6 +19,7 @@ import useInternalChainId from "@/hooks/use-internal-chain-id"
 import usePrices from "@/hooks/use-prices"
 import useStatistics from "@/hooks/use-statistics"
 import { useTaoPrice } from "@/hooks/use-tao-price"
+import { useTBankPrice } from "@/hooks/use-tbank-price"
 import FloatToCurrency from "@/components/ui/floatToCurrency"
 import GradientSeparator from "@/components/ui/gradient-separator"
 import HealthFactor from "@/components/ui/health-factor"
@@ -59,6 +60,8 @@ export default function Statistics() {
   const [tvll, setTvl] = useState(0)
   const [stakedWtao, setStakedWtao] = useState(0)
 
+  const tBankPrice = useTBankPrice()
+
   // const TVL = multirewards.getTVL()
 
   // let TVL: number
@@ -66,7 +69,8 @@ export default function Statistics() {
     if (totalSupplyNew && statistics && cashBackPoolOverview && prices) {
       setTvl(
         //to fix in backend
-        parseFloat(cashBackPoolOverview.totalTBANKStakedHuman) * prices.TBANK +
+        parseFloat(cashBackPoolOverview.totalTBANKStakedHuman) *
+          Number(tBankPrice) +
           (parseFloat(totalSupplyNew.toString()) * taoPrice) / 1e18 +
           parseFloat(statistics.tvl)
       )

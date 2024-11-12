@@ -19,6 +19,7 @@ import useInternalChainId from "@/hooks/use-internal-chain-id"
 import usePrices from "@/hooks/use-prices"
 import useStatistics, { Statistics as StatsType } from "@/hooks/use-statistics"
 import { useTaoPrice } from "@/hooks/use-tao-price"
+import { useTBankPrice } from "@/hooks/use-tbank-price"
 import FloatToCurrency from "@/components/ui/floatToCurrency"
 import GradientSeparator from "@/components/ui/gradient-separator"
 import HealthFactor from "@/components/ui/health-factor"
@@ -49,6 +50,7 @@ export default function Statistics() {
   const { prices, isLoading: pricesIsLoading } = usePrices()
 
   const taoPrice = useTaoPrice()
+  const tBankPrice = useTBankPrice()
 
   const multirewardsAddress =
     multiRewardsByChainId[chainId as keyof typeof multiRewardsByChainId] ??
@@ -163,9 +165,9 @@ export default function Statistics() {
       setTvl(
         //to fix in backend
         parseFloat(cashBackPoolOverviewARBI.totalTBANKStakedHuman) *
-          prices.TBANK +
+          Number(tBankPrice) +
           parseFloat(cashBackPoolOverviewETH.totalTBANKStakedHuman) *
-            prices.TBANK +
+            Number(tBankPrice) +
           (parseFloat(totalSupplyEth.toString()) * taoPrice) / 1e9 +
           parseFloat(ethStats.tvl) +
           (parseFloat(totalSupplyArbi.toString()) * taoPrice) / 1e18 +
