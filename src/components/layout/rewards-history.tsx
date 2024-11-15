@@ -93,7 +93,7 @@ export default function RewardsHistory() {
     {
       epoch: 19,
       date: "15.11.2024",
-      yield: 14.10124,
+      yield: 14.14124,
     },
   ]
 
@@ -134,7 +134,7 @@ export default function RewardsHistory() {
             {(reward.yield * 0.8).toFixed(2)}
           </div>
           <div className="hidden w-1/5 text-start md:flex">
-            {(reward.yield * 0.2 + 0.5).toFixed(2)}
+            {(reward.yield * 0.2).toFixed(2)}
           </div>
         </div>
       ))}
