@@ -3,7 +3,7 @@ import Image from "next/image"
 import Link from "next/link"
 import WtaoNew from "@/assets/icons/wtao-new.svg"
 import { formatEther, formatUnits, parseEther, parseUnits } from "viem"
-import { useAccount, useWriteContract } from "wagmi"
+import { useAccount, useReadContract, useWriteContract } from "wagmi"
 
 import useAbi from "@/hooks/use-abi"
 import useCashBackPool from "@/hooks/use-cashback-pool"
@@ -12,6 +12,7 @@ import useInternalChainId from "@/hooks/use-internal-chain-id"
 import useStabilityPool from "@/hooks/use-stability-pool"
 import useStabilityPoolRealTime from "@/hooks/use-stability-pool-realtime"
 import useStatistics from "@/hooks/use-statistics"
+import { useTBankPrice } from "@/hooks/use-tbank-price"
 
 import Apr from "../ui/apr"
 import FloatToPrettyNumber from "../ui/floatToPrettyNumber"
@@ -23,6 +24,23 @@ import StyledButton from "../ui/styled-button"
 import TokenIcon from "../ui/token-icon"
 import CashbackPoolStake from "./cashback-pool-stake"
 import StabilityPoolStake from "./stability-pool-stake"
+
+const TBANK_STAKING_ADDRESS = "0xAc9a52Dfe26Cf3b8Bca4CcFb328000E19A586B69"
+const TBANK_STAKING_ABI = [
+  {
+    inputs: [],
+    name: "totalSupply",
+    outputs: [
+      {
+        internalType: "uint256",
+        name: "",
+        type: "uint256",
+      },
+    ],
+    stateMutability: "view",
+    type: "function",
+  },
+] as const
 
 export default function CashbackPool() {
   const tbankStakingAbi = useAbi("TBANKStaking")
@@ -36,8 +54,20 @@ export default function CashbackPool() {
 
   const chainId = useInternalChainId()
 
-  console.log(chainId, "chainId")
-  console.log(data.cashBackPoolOverview, "data")
+  const tBankPrice = useTBankPrice()
+
+  const { data: totalStaked } = useReadContract({
+    address: TBANK_STAKING_ADDRESS as `0x${string}`,
+    abi: TBANK_STAKING_ABI,
+    functionName: "totalSupply",
+    chainId: chainId,
+  })
+
+  console.log(totalStaked, "totalStaked")
+  console.log(tbankStakingAbi.address, "address")
+
+  // console.log(chainId, "chainId")
+  // console.log(data.cashBackPoolOverview, "data")
 
   return (
     <div className="flex w-full flex-col items-center justify-center md:flex-row md:items-start md:space-x-2 lg:space-x-4">
@@ -90,9 +120,17 @@ export default function CashbackPool() {
             <div>Total TBANK Staked</div>
             <div className="flex space-x-4">
               <div>
-                <FloatToPrettyNumber>
-                  {data.cashBackPoolOverview?.totalTBANKStakedHuman}
-                </FloatToPrettyNumber>
+                $
+                {totalStaked && tBankPrice ? (
+                  <FloatToPrettyNumber>
+                    {(
+                      Number(formatEther(BigInt(totalStaked.toString()))) *
+                      tBankPrice
+                    ).toString()}
+                  </FloatToPrettyNumber>
+                ) : (
+                  <span className="animate-pulse">Loading...</span>
+                )}
               </div>
               <div>
                 <TokenIcon symbol="TBANK" />
