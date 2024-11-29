@@ -33,7 +33,7 @@ export const config = defaultWagmiConfig({
       }
     ),
     [arbitrum.id]: http(
-      "https://empty-twilight-dawn.arbitrum-mainnet.quiknode.pro/f69148e5b8c6fbde270da870d988439d9662e928/",
+      "https://black-proportionate-telescope.arbitrum-mainnet.quiknode.pro/f1b5bda3a1a233281fb57048274ff01bf9b1127a/",
       {
         batch: true,
       }
