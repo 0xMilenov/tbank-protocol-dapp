@@ -48,9 +48,9 @@ export const config = defaultWagmiConfig({
 })
 
 export const apiUrls = {
-  42161: "http://167.172.106.126:3001",
+  42161: "https://167.172.106.126:3001",
   421614: "https://api-arbitrum-testnet.taobank.ai",
-  1: "http://167.172.106.126:3000",
+  1: "https://167.172.106.126:3000",
 }
 
 export const explorerUrls = {
