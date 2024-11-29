@@ -39,7 +39,7 @@ export const config = defaultWagmiConfig({
       }
     ),
     [mainnet.id]: http(
-      "https://eth.llamarpc.com", // "https://mainnet.infura.io/v3/60ea8d3041724e7598ef50920e7c6438",
+      "https://omniscient-thrilling-asphalt.quiknode.pro/ca971ea3f21d9c8b1cc51e5b1f69768ac2abbea1/", // "https://mainnet.infura.io/v3/60ea8d3041724e7598ef50920e7c6438",
       {
         batch: true,
       }
