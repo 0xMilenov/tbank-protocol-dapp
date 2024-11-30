@@ -366,8 +366,7 @@ export default function Home() {
                                     Number(tBankPrice) +
                                   tvll +
                                   parseFloat(statistics.tvl) +
-                                  parseFloat(statisticsArbitrum.tvl) ||
-                                  414583934}
+                                  parseFloat(statisticsArbitrum.tvl) || 4145839}
                               </FloatToCurrency>
                             </GradientText>
                           </>
@@ -619,13 +618,21 @@ export default function Home() {
                                 </FloatToCurrency>
                               </GradientText>
                               <span className="text-sm opacity-70">
-                                {(
+                                {(isNaN(
                                   parseFloat(
                                     cashBackPoolOverview.totalTBANKStakedHuman
                                   ) +
-                                  parseFloat(
-                                    cashBackPoolOverviewETH.totalTBANKStakedHuman
-                                  )
+                                    parseFloat(
+                                      cashBackPoolOverviewETH.totalTBANKStakedHuman
+                                    )
+                                )
+                                  ? 3606538
+                                  : parseFloat(
+                                      cashBackPoolOverview.totalTBANKStakedHuman
+                                    ) +
+                                    parseFloat(
+                                      cashBackPoolOverviewETH.totalTBANKStakedHuman
+                                    )
                                 ).toLocaleString("en-US", {
                                   maximumFractionDigits: 18,
                                 })}{" "}
