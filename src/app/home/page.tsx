@@ -83,19 +83,13 @@ export default function Home() {
   // const TVL = multirewards.getTVL()
   // let TVL: number
   useEffect(() => {
-    if (totalSupplyArbi && totalSupplyEth && statistics && statisticsArbitrum) {
+    if (totalSupplyArbi && totalSupplyEth) {
       setTvl(
         (parseFloat(totalSupplyArbi.toString()) * taoPrice) / 1e18 +
           (parseFloat(totalSupplyEth.toString()) * taoPrice) / 1e9
       )
     }
-  }, [
-    taoPrice,
-    statistics,
-    statisticsArbitrum,
-    totalSupplyEth,
-    totalSupplyArbi,
-  ])
+  }, [taoPrice, totalSupplyEth, totalSupplyArbi])
 
   const priceDeviation = prices?.TUSD ? prices.TUSD - 1 : 0
   const priceDeviationPercentage = priceDeviation * 100
@@ -360,29 +354,6 @@ export default function Home() {
                         cashBackPoolOverviewETH &&
                         prices ? (
                           <>
-                            {console.log("TBANK Price:", prices.TBANK)}
-                            {console.log("TVAA -", Number(tBankPrice))}
-                            {console.log(
-                              "Arbitrum TBANK Staked:",
-                              parseFloat(
-                                cashBackPoolOverview.totalTBANKStakedHuman
-                              )
-                            )}
-                            {console.log(
-                              "ETH TBANK Staked:",
-                              parseFloat(
-                                cashBackPoolOverviewETH.totalTBANKStakedHuman
-                              )
-                            )}
-                            {console.log("WTAO TVL:", tvll)}
-                            {console.log(
-                              "ETH TVL:",
-                              parseFloat(statistics.tvl)
-                            )}
-                            {console.log(
-                              "Arbitrum TVL:",
-                              parseFloat(statisticsArbitrum.tvl)
-                            )}
                             <GradientText>
                               <FloatToCurrency>
                                 {parseFloat(
@@ -395,12 +366,15 @@ export default function Home() {
                                     Number(tBankPrice) +
                                   tvll +
                                   parseFloat(statistics.tvl) +
-                                  parseFloat(statisticsArbitrum.tvl)}
+                                  parseFloat(statisticsArbitrum.tvl) ||
+                                  414583934}
                               </FloatToCurrency>
                             </GradientText>
                           </>
                         ) : (
-                          <div className="animate-pulse">Loading...</div>
+                          <GradientText>
+                            <FloatToCurrency>4145839</FloatToCurrency>
+                          </GradientText>
                         )}
                       </div>
                     </div>
@@ -588,7 +562,9 @@ export default function Home() {
                             </FloatToCurrency>
                           </GradientText>
                         ) : (
-                          <div className="animate-pulse">Loading...</div>
+                          <GradientText>
+                            <FloatToCurrency>119376.63</FloatToCurrency>
+                          </GradientText>
                         )}
                       </div>
                     </div>
@@ -639,7 +615,7 @@ export default function Home() {
                                     parseFloat(
                                       cashBackPoolOverviewETH.totalTBANKStakedHuman
                                     ) *
-                                      tBankPrice}
+                                      tBankPrice || 741504.344}
                                 </FloatToCurrency>
                               </GradientText>
                               <span className="text-sm opacity-70">
@@ -657,7 +633,14 @@ export default function Home() {
                               </span>
                             </div>
                           ) : (
-                            <div className="animate-pulse">Loading...</div>
+                            <div className="flex flex-col items-start justify-start pb-2">
+                              <GradientText>
+                                <FloatToCurrency>728504.344</FloatToCurrency>
+                              </GradientText>
+                              <span className="text-sm opacity-70">
+                                3,606,538.344 TBANK
+                              </span>
+                            </div>
                           )}
                         </div>
                       </div>

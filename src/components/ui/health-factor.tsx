@@ -11,11 +11,7 @@ export default function HealthFactor({ value, threshold }: HealthFactorProps) {
   const redColor = "text-red-500"
 
   let color =
-    value > threshold * 1.1
-      ? greenColor
-      : value > threshold
-        ? orangeColor
-        : redColor
+    value > threshold * 1.1 ? greenColor : value > 4 ? orangeColor : redColor
 
   return (
     <span className={`font-semibold ${color}`}>{internalValue.toFixed(2)}</span>
