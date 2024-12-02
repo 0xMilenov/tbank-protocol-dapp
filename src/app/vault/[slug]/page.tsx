@@ -99,6 +99,8 @@ export default function Vault({ params }: { params: { slug: string } }) {
                 <div className="flex flex-wrap">
                   {collaterals &&
                     vault.collaterals &&
+                    Array.isArray(vault.collaterals) &&
+                    vault.collateralInfo &&
                     vault.collaterals.map((collateral: string, index) => {
                       const tokenName = collaterals.find((c) => {
                         return (
