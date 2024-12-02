@@ -22,16 +22,19 @@ export default function useVaultsByUser(user: `0x${string}`) {
   const internalChainId = useInternalChainId()
   const vaultAbi = useAbi("Vault")
 
-  const [apiVaults, setApiVaults] = useState<VaultsByUserApi[] | undefined>(
-    undefined
-  )
+  const [apiVaults, setApiVaults] = useState<VaultsByUserApi[]>([])
 
   let vaults: VaultsByUserList[] | undefined
 
   useEffect(() => {
     if (user) {
       fetch(`${apiUrl}/vaultsByUser/${user}`)
-        .then((res) => res.json())
+        .then((res) => {
+          if (!res.ok) {
+            throw new Error(`HTTP error! status: ${res.status}`)
+          }
+          return res.json()
+        })
         .then((data) => {
           if (Array.isArray(data)) {
             setApiVaults(data)
@@ -44,35 +47,34 @@ export default function useVaultsByUser(user: `0x${string}`) {
           console.error("Failed to fetch vaults:", error)
           setApiVaults([])
         })
+    } else {
+      setApiVaults([])
     }
   }, [apiUrl, user])
 
   const results = useReadContracts({
-    contracts:
-      apiVaults?.map((vault) => {
-        return {
-          abi: vaultAbi?.abi as Abi,
-          address: vault.address,
-          chainId: internalChainId,
-          functionName: "name",
-        }
-      }) || [],
+    contracts: apiVaults.map((vault) => ({
+      abi: vaultAbi?.abi as Abi,
+      address: vault.address,
+      chainId: internalChainId,
+      functionName: "name",
+    })),
     query: {
       refetchInterval: 5000,
+      enabled: apiVaults.length > 0 && !!vaultAbi?.abi,
     },
   })
 
   const resultsDebt = useReadContracts({
-    contracts: apiVaults?.map((vault) => {
-      return {
-        abi: vaultAbi?.abi as Abi,
-        address: vault.address,
-        chainId: internalChainId,
-        functionName: "debt",
-      }
-    }),
+    contracts: apiVaults.map((vault) => ({
+      abi: vaultAbi?.abi as Abi,
+      address: vault.address,
+      chainId: internalChainId,
+      functionName: "debt",
+    })),
     query: {
       refetchInterval: 5000,
+      enabled: apiVaults.length > 0 && !!vaultAbi?.abi,
     },
   })
 
