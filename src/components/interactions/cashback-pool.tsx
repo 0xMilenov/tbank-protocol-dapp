@@ -54,6 +54,29 @@ export default function CashbackPool() {
 
   const chainId = useInternalChainId()
 
+  const TBANK_STAKING_ADDRESS =
+    chainId === 1 || chainId === undefined
+      ? "0xAc9a52Dfe26Cf3b8Bca4CcFb328000E19A586B69"
+      : chainId === 42161
+        ? "0xfce658b6e7B93F9c8281bbFd93394fBfd04A1402"
+        : "0xAc9a52Dfe26Cf3b8Bca4CcFb328000E19A586B69"
+
+  const TBANK_STAKING_ABI = [
+    {
+      inputs: [],
+      name: "totalSupply",
+      outputs: [
+        {
+          internalType: "uint256",
+          name: "",
+          type: "uint256",
+        },
+      ],
+      stateMutability: "view",
+      type: "function",
+    },
+  ] as const
+
   const tBankPrice = useTBankPrice()
 
   const { data: totalStaked } = useReadContract({
@@ -63,8 +86,8 @@ export default function CashbackPool() {
     chainId: chainId,
   })
 
-  console.log(totalStaked, "totalStaked")
-  console.log(tbankStakingAbi.address, "address")
+  // console.log(totalStaked, "totalStaked")
+  // console.log(tbankStakingAbi.address, "address")
 
   // console.log(chainId, "chainId")
   // console.log(data.cashBackPoolOverview, "data")
