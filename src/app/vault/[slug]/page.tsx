@@ -106,6 +106,11 @@ export default function Vault({ params }: { params: { slug: string } }) {
                         )
                       })?.tokenName
 
+                      const collateralAmount =
+                        vault.collateralInfo?.[index]?.amount ?? 0
+                      const collateralValue =
+                        vault.collateralInfo?.[index]?.valueInUsd ?? 0
+
                       return (
                         <div
                           key={collateral}
@@ -120,14 +125,12 @@ export default function Vault({ params }: { params: { slug: string } }) {
                           </div>
                           <div>
                             <FloatToPrettyNumber>
-                              {vault.collateralInfo[index].amount}
+                              {collateralAmount}
                             </FloatToPrettyNumber>
                           </div>
                           <div className="text-sm text-muted-foreground">
                             ~
-                            <FloatToCurrency>
-                              {vault.collateralInfo[index].valueInUsd}
-                            </FloatToCurrency>
+                            <FloatToCurrency>{collateralValue}</FloatToCurrency>
                           </div>
                         </div>
                       )

@@ -253,7 +253,7 @@ export default function Vaults() {
                     <div>Create your first Vault</div>
                   </div>
                 </StyledButton>
-                {/*
+
                 <StyledButton
                   onClick={() => {
                     setSelectedUser("")
@@ -261,13 +261,11 @@ export default function Vaults() {
                     setHideZeroDebt(true)
                   }}
                 >
-
                   <div className="flex items-center space-x-1">
                     <Search />
                     <div>Explore all vaults</div>
                   </div>
                 </StyledButton>
-                */}
               </div>
             </StatisticsCard>
           )}
