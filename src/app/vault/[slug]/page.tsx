@@ -137,7 +137,7 @@ export default function Vault({ params }: { params: { slug: string } }) {
                 </div>
               </StatisticsCard>
               <StatisticsCard title="Total Debt">
-                <FloatToCurrency>{vault?.debtHuman}</FloatToCurrency>
+                <FloatToCurrency>{vault?.debt}</FloatToCurrency>
               </StatisticsCard>
               <StatisticsCard title="Fees from Staking">
                 {cashback ? (
