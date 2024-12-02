@@ -142,7 +142,7 @@ export default function VaultCollateral({ vault }: { vault: VaultInfo }) {
             setAmount(event.target.value)
           }}
         />
-        <div className="mt-4">
+        {/* <div className="mt-4">
           {balance !== undefined && (
             <div
               className="flex cursor-pointer items-center space-x-2 text-foreground transition-all duration-200 ease-in hover:text-lime-500"
@@ -171,7 +171,7 @@ export default function VaultCollateral({ vault }: { vault: VaultInfo }) {
               </div>
             </div>
           )}
-        </div>
+        </div> */}
 
         <Separator className="mt-4 bg-gradient-to-l from-transparent to-lime-500 opacity-30" />
         <div className="mt-4">
@@ -196,7 +196,7 @@ export default function VaultCollateral({ vault }: { vault: VaultInfo }) {
               setAmount(event.target.value)
             }}
           />
-          <div className="mt-4">
+          {/* <div className="mt-4">
             {balance !== undefined && (
               <div
                 className="flex cursor-pointer items-center space-x-2 text-foreground transition-all duration-200 ease-in hover:text-lime-500"
@@ -222,7 +222,7 @@ export default function VaultCollateral({ vault }: { vault: VaultInfo }) {
                 </div>
               </div>
             )}
-          </div>
+          </div> */}
         </div>
         <div className="mt-4 flex items-center justify-center">
           <StyledButton
