@@ -52,11 +52,13 @@ export default function Yields() {
     )
   }
 
+  const vaultsArray = Array.isArray(redeemableVaults) ? redeemableVaults : []
+
   return (
     <NextIntlClientProvider locale="en">
       <div className="container items-center p-10 text-center text-sm">
         <div className="hidden lg:inline-flex">
-          {!isLoading && redeemableVaults && redeemableVaults.length === 0 && (
+          {!isLoading && vaultsArray.length === 0 && (
             <div className="mt-8 text-center">
               No redeemable vaults found
               <br />
@@ -86,7 +88,7 @@ export default function Yields() {
           </StatisticsCard>
         </div>
         <div className="grid grid-cols-4 content-center	bg-deepblue">
-          {!isLoading && redeemableVaults && redeemableVaults.length > 0 && (
+          {!isLoading && vaultsArray.length > 0 && (
             <>
               <div className="rounded-tl-lg border-b border-l border-t bg-gray-800 p-3 font-semibold">
                 Collateral
@@ -104,9 +106,8 @@ export default function Yields() {
           )}
 
           {!isLoading &&
-            redeemableVaults &&
-            redeemableVaults.map((redeemableItem, index) => {
-              const isLast = index === redeemableVaults.length - 1
+            vaultsArray.map((redeemableItem, index) => {
+              const isLast = index === vaultsArray.length - 1
 
               const extraClassesLeft = isLast ? "rounded-bl-lg " : ""
               const extraClassesRight = isLast ? "rounded-br-lg " : ""
@@ -187,7 +188,7 @@ export default function Yields() {
       </div>
 
       <div className="lg:hidden">
-        {!isLoading && redeemableVaults && redeemableVaults.length === 0 && (
+        {!isLoading && vaultsArray.length === 0 && (
           <div className="mt-8 text-center">
             No redeemable vaults found
             <br />
@@ -203,9 +204,8 @@ export default function Yields() {
           </div>
         )}
         {!isLoading &&
-          redeemableVaults &&
-          redeemableVaults.map((redeemableItem, index) => {
-            const isLast = index === redeemableVaults.length - 1
+          vaultsArray.map((redeemableItem, index) => {
+            const isLast = index === vaultsArray.length - 1
             return (
               <div
                 key={index}

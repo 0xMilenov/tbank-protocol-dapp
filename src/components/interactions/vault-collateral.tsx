@@ -59,6 +59,8 @@ export default function VaultCollateral({ vault }: { vault: VaultInfo }) {
 
   const { balance, decimals, symbol } = useCollateralBalance(collateral)
 
+  console.log(collateral, balance, decimals, symbol, "TUCHKAAA")
+
   const { isApproved, refetch } = useTokenApproval(
     collateral,
     vaultFactoryAbi.address,
@@ -86,7 +88,9 @@ export default function VaultCollateral({ vault }: { vault: VaultInfo }) {
   let maxWithdrawable = "0"
 
   if (Array.isArray(vault.collateralInfo)) {
+    console.log(vault.collateralInfo, "collateralInfo")
     for (const collateralData of vault.collateralInfo) {
+      console.log(collateralData, "collateralData")
       if (collateralData.address.toLowerCase() === collateral?.toLowerCase()) {
         maxWithdrawable = collateralData.maxWithdrawable
         break
