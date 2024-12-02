@@ -97,46 +97,40 @@ export default function Vault({ params }: { params: { slug: string } }) {
               </StatisticsCard>
               <StatisticsCard title="Vault Composition">
                 <div className="flex flex-wrap">
-                  {collaterals &&
-                    vault.collaterals &&
-                    Array.isArray(vault.collaterals) &&
-                    vault.collateralInfo &&
-                    vault.collaterals.map((collateral: string, index) => {
-                      const tokenName = collaterals.find((c) => {
-                        return (
-                          c.address.toLowerCase() === collateral.toLowerCase()
-                        )
-                      })?.tokenName
+                  {vault.collateralInfo?.map((info, index) => {
+                    const collateralAddress = vault.collaterals?.[index]
+                    const token = collaterals?.find(
+                      (c) =>
+                        c.address.toLowerCase() ===
+                        collateralAddress?.toLowerCase()
+                    )
 
-                      const collateralAmount =
-                        vault.collateralInfo?.[index]?.amount ?? 0
-                      const collateralValue =
-                        vault.collateralInfo?.[index]?.valueInUsd ?? 0
+                    if (!collateralAddress || !token) return null
 
-                      return (
-                        <div
-                          key={collateral}
-                          className="flex items-center space-x-2"
-                        >
-                          <div>
-                            <TokenIcon
-                              symbol={tokenName}
-                              width={30}
-                              height={30}
-                            ></TokenIcon>
-                          </div>
-                          <div>
-                            <FloatToPrettyNumber>
-                              {collateralAmount}
-                            </FloatToPrettyNumber>
-                          </div>
-                          <div className="text-sm text-muted-foreground">
-                            ~
-                            <FloatToCurrency>{collateralValue}</FloatToCurrency>
-                          </div>
+                    return (
+                      <div
+                        key={collateralAddress}
+                        className="flex items-center space-x-2"
+                      >
+                        <TokenIcon
+                          symbol={token.tokenName}
+                          width={30}
+                          height={30}
+                        />
+                        <div>
+                          <FloatToPrettyNumber>
+                            {info.amount ?? 0}
+                          </FloatToPrettyNumber>
                         </div>
-                      )
-                    })}
+                        <div className="text-sm text-muted-foreground">
+                          ~
+                          <FloatToCurrency>
+                            {info.valueInUsd ?? 0}
+                          </FloatToCurrency>
+                        </div>
+                      </div>
+                    )
+                  })}
                 </div>
               </StatisticsCard>
               <StatisticsCard title="Total Debt">
