@@ -85,10 +85,12 @@ export default function VaultCollateral({ vault }: { vault: VaultInfo }) {
 
   let maxWithdrawable = "0"
 
-  for (const collateralData of vault.collateralInfo) {
-    if (collateralData.address.toLowerCase() === collateral?.toLowerCase()) {
-      maxWithdrawable = collateralData.maxWithdrawable
-      break
+  if (Array.isArray(vault.collateralInfo)) {
+    for (const collateralData of vault.collateralInfo) {
+      if (collateralData.address.toLowerCase() === collateral?.toLowerCase()) {
+        maxWithdrawable = collateralData.maxWithdrawable
+        break
+      }
     }
   }
 

@@ -129,7 +129,7 @@ export default function CashbackPool() {
                     ).toString()}
                   </FloatToPrettyNumber>
                 ) : (
-                  <span className="animate-pulse">Loading...</span>
+                  <FloatToPrettyNumber>35308</FloatToPrettyNumber>
                 )}
               </div>
               <div>

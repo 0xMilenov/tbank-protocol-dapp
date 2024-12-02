@@ -1,7 +1,9 @@
-import { apiUrls } from "@/config/blockchain";
-import { useCall, useChainId } from "wagmi";
-import useApiUrl from "./use-api-url";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react"
+import { useCall, useChainId } from "wagmi"
+
+import { apiUrls } from "@/config/blockchain"
+
+import useApiUrl from "./use-api-url"
 
 /*
 {
@@ -34,63 +36,61 @@ import { useCallback, useEffect, useRef, useState } from "react";
 }*/
 
 export type VaultInfo = {
-    address: string;
-    collaterals: string[];
-    vaultName: string;
-    owner: string;
-    debt: string;
-    healthFactor: string;
-    liquidationFactor: string;
-    liquidationThreshold: string;
-    redemptionFactor: string;
-    redemptionThreshold: string;
-    borrowable: string;
-    tvl: string;
-    collateralInfo: {
-        address: string;
-        amount: string;
-        price: string;
-        valueInUsd: string;
-        decimals: number;
-        symbol: string;
-        isRedeemable: boolean;
-        maxWithdrawable: string;
-    }[];
-};
+  debtHuman: string | number | undefined
+  address: string
+  collaterals: string[]
+  vaultName: string
+  owner: string
+  debt: string
+  healthFactor: string
+  liquidationFactor: string
+  liquidationThreshold: string
+  redemptionFactor: string
+  redemptionThreshold: string
+  borrowable: string
+  tvl: string
+  collateralInfo: {
+    address: string
+    amount: string
+    price: string
+    valueInUsd: string
+    decimals: number
+    symbol: string
+    isRedeemable: boolean
+    maxWithdrawable: string
+  }[]
+}
 
 export default function useVault(address: string, refetchInterval: number = 0) {
-    const apiUrl = useApiUrl();
+  const apiUrl = useApiUrl()
 
-    const refetch = useCallback(() => {
-        fetch(`${apiUrl}/vaults/${address}`)
-            .then((res) => res.json())
-            .then((data) => {
-                if (data) {
-                    setIsLoading(false);
-                    setVault(data);
-                }
-            });
-    }, [apiUrl, address]);
-
-
-    const [vault, setVault] = useState<VaultInfo | undefined>(undefined);
-    const [isLoading, setIsLoading] = useState(true);
-
-
-
-    useEffect(() => {
-        refetch();
-    }, [apiUrl, address]);
-
-    useEffect(() => {
-        let interval: any
-        if (refetchInterval > 0) {
-            interval = setInterval(() => {
-                refetch();
-            }, refetchInterval);
+  const refetch = useCallback(() => {
+    fetch(`${apiUrl}/vaults/${address}`)
+      .then((res) => res.json())
+      .then((data) => {
+        if (data) {
+          setIsLoading(false)
+          setVault(data)
         }
-        return () => clearInterval(interval);
-    }, []);
+      })
+  }, [apiUrl, address])
 
-    return { vault, isLoading, refetch }
+  const [vault, setVault] = useState<VaultInfo | undefined>(undefined)
+  const [isLoading, setIsLoading] = useState(true)
+
+  useEffect(() => {
+    refetch()
+  }, [apiUrl, address])
+
+  useEffect(() => {
+    let interval: any
+    if (refetchInterval > 0) {
+      interval = setInterval(() => {
+        refetch()
+      }, refetchInterval)
+    }
+    return () => clearInterval(interval)
+  }, [])
+
+  return { vault, isLoading, refetch }
 }

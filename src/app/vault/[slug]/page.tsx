@@ -65,6 +65,8 @@ export default function Vault({ params }: { params: { slug: string } }) {
     }
   })
 
+  console.log(vault, "TVAAAA")
+
   return (
     <NextIntlClientProvider locale="en">
       {/* <PageTopNav>
@@ -97,44 +99,45 @@ export default function Vault({ params }: { params: { slug: string } }) {
               </StatisticsCard>
               <StatisticsCard title="Vault Composition">
                 <div className="flex flex-wrap">
-                  {vault.collateralInfo?.map((info, index) => {
-                    const collateralAddress = vault.collaterals?.[index]
-                    const token = collaterals?.find(
-                      (c) =>
-                        c.address.toLowerCase() ===
-                        collateralAddress?.toLowerCase()
-                    )
+                  {Array.isArray(vault.collateralInfo) &&
+                    vault.collateralInfo?.map((info, index) => {
+                      const collateralAddress = vault.collaterals?.[index]
+                      const token = collaterals?.find(
+                        (c) =>
+                          c.address.toLowerCase() ===
+                          collateralAddress?.toLowerCase()
+                      )
 
-                    if (!collateralAddress || !token) return null
+                      if (!collateralAddress || !token) return null
 
-                    return (
-                      <div
-                        key={collateralAddress}
-                        className="flex items-center space-x-2"
-                      >
-                        <TokenIcon
-                          symbol={token.tokenName}
-                          width={30}
-                          height={30}
-                        />
-                        <div>
-                          <FloatToPrettyNumber>
-                            {info.amount ?? 0}
-                          </FloatToPrettyNumber>
+                      return (
+                        <div
+                          key={collateralAddress}
+                          className="flex items-center space-x-2"
+                        >
+                          <TokenIcon
+                            symbol={token.tokenName}
+                            width={30}
+                            height={30}
+                          />
+                          <div>
+                            <FloatToPrettyNumber>
+                              {info.amount ?? 0}
+                            </FloatToPrettyNumber>
+                          </div>
+                          <div className="text-sm text-muted-foreground">
+                            ~
+                            <FloatToCurrency>
+                              {info.valueInUsd ?? 0}
+                            </FloatToCurrency>
+                          </div>
                         </div>
-                        <div className="text-sm text-muted-foreground">
-                          ~
-                          <FloatToCurrency>
-                            {info.valueInUsd ?? 0}
-                          </FloatToCurrency>
-                        </div>
-                      </div>
-                    )
-                  })}
+                      )
+                    })}
                 </div>
               </StatisticsCard>
               <StatisticsCard title="Total Debt">
-                <FloatToCurrency>{vault?.debt}</FloatToCurrency>
+                <FloatToCurrency>{vault?.debtHuman}</FloatToCurrency>
               </StatisticsCard>
               <StatisticsCard title="Fees from Staking">
                 {cashback ? (
