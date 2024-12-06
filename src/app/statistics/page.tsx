@@ -228,7 +228,7 @@ export default function Statistics() {
           <>
             <div className="grid auto-rows-max grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4	">
               <StatisticsCard title="Total TVL" className="text-[#BAF7E9]">
-                <FloatToCurrency>{tvll || 4145839}</FloatToCurrency>
+                <FloatToCurrency>{tvll || 3781839}</FloatToCurrency>
                 <div className="pb-4" />
               </StatisticsCard>
               <StatisticsCard title="Staked wTAO" className="text-[#BAF7E9]">

@@ -366,13 +366,13 @@ export default function Home() {
                                     Number(tBankPrice) +
                                   tvll +
                                   parseFloat(statistics.tvl) +
-                                  parseFloat(statisticsArbitrum.tvl) || 4145839}
+                                  parseFloat(statisticsArbitrum.tvl) || 3781839}
                               </FloatToCurrency>
                             </GradientText>
                           </>
                         ) : (
                           <GradientText>
-                            <FloatToCurrency>4145839</FloatToCurrency>
+                            <FloatToCurrency>3781839</FloatToCurrency>
                           </GradientText>
                         )}
                       </div>
