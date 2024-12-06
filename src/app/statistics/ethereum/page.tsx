@@ -27,6 +27,7 @@ import ProgressBar from "@/components/ui/progress-bar"
 import Spinner from "@/components/ui/spinner"
 import StatisticsCard from "@/components/ui/statistics-card"
 import CollateralStatistics from "@/components/layout/collateral-statistics"
+import RewardsHistory from "@/components/layout/rewards-history"
 
 export default function Statistics() {
   const chainId = 1
@@ -98,24 +99,24 @@ export default function Statistics() {
             className="flex items-center justify-center
 					rounded-xl border-[0.5px] border-[#3FEAC1] border-opacity-20 bg-opacity-20 px-2 py-[4px] backdrop-blur-sm"
           >
-            <Link
-              href={"/statistics/"}
+            {/* <Link
+              href={"/statistics/ethereum"}
               className="rounded-lg p-2 text-[#BAF7E9] opacity-80"
             >
               Aggregated Stats
-            </Link>
+            </Link> */}
             <Link
               href={"/statistics/ethereum"}
               className="rounded-lg bg-white bg-opacity-[10%] px-2 py-[5px] text-[#BAF7E9] opacity-80"
             >
               Ethereum
             </Link>
-            <Link
+            {/* <Link
               href={"/statistics/arbitrum"}
               className="rounded-lg p-2 text-[#BAF7E9] opacity-80"
             >
               Arbitrum
-            </Link>
+            </Link> */}
           </div>
         </div>
         {statistics && (
@@ -184,7 +185,7 @@ export default function Statistics() {
                 </FloatToCurrency>
               </StatisticsCard>
             </div>
-            <div className="mt-4">
+            {/* <div className="mt-4">
               <StatisticsCard
                 title="Collaterals Statistics"
                 className="text-[#BAF7E9]"
@@ -193,7 +194,10 @@ export default function Statistics() {
                   collateralData={statistics.collateralData}
                 ></CollateralStatistics>
               </StatisticsCard>
-            </div>
+            </div> */}
+            <StatisticsCard title="Rewards History" className="mt-8 w-full">
+              <RewardsHistory />
+            </StatisticsCard>
           </>
         )}
       </div>
