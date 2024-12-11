@@ -151,7 +151,9 @@ export default function Vault({ params }: { params: { slug: string } }) {
               </StatisticsCard>
               <StatisticsCard title="Health Factor">
                 <HealthFactor
-                  value={parseFloat(parseFloat(vault.healthFactor).toFixed(2))}
+                  value={parseFloat(
+                    parseFloat(vault.liquidationFactor).toFixed(2)
+                  )}
                   threshold={parseFloat("1")}
                 />
               </StatisticsCard>
