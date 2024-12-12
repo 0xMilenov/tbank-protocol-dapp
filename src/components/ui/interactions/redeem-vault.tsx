@@ -125,6 +125,7 @@ export default function RedeemVault({
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    console.log("tuk idvame li?")
 
     if (
       vaultFactoryAbi.address === undefined ||
