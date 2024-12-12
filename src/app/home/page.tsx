@@ -83,13 +83,11 @@ export default function Home() {
   // const TVL = multirewards.getTVL()
   // let TVL: number
   useEffect(() => {
-    if (totalSupplyArbi && totalSupplyEth) {
-      setTvl(
-        (parseFloat(totalSupplyArbi.toString()) * taoPrice) / 1e18 +
-          (parseFloat(totalSupplyEth.toString()) * taoPrice) / 1e9
-      )
+    if (totalSupplyEth) {
+      // (parseFloat(totalSupplyArbi.toString()) * taoPrice) / 1e18 +
+      setTvl((parseFloat(totalSupplyEth.toString()) * taoPrice) / 1e9)
     }
-  }, [taoPrice, totalSupplyEth, totalSupplyArbi])
+  }, [taoPrice, totalSupplyEth])
 
   const priceDeviation = prices?.TUSD ? prices.TUSD - 1 : 0
   const priceDeviationPercentage = priceDeviation * 100
@@ -348,31 +346,23 @@ export default function Home() {
                     <div className="pt-1 text-lg">
                       <div>
                         {(!isLoading || !cashbackLoading) &&
-                        cashBackPoolOverview &&
                         statistics &&
-                        statisticsArbitrum &&
-                        cashBackPoolOverviewETH &&
-                        prices ? (
+                        cashBackPoolOverviewETH ? (
                           <>
                             <GradientText>
                               <FloatToCurrency>
                                 {parseFloat(
-                                  cashBackPoolOverview.totalTBANKStakedHuman
+                                  cashBackPoolOverviewETH.totalTBANKStakedHuman
                                 ) *
                                   Number(tBankPrice) +
-                                  parseFloat(
-                                    cashBackPoolOverviewETH.totalTBANKStakedHuman
-                                  ) *
-                                    Number(tBankPrice) +
                                   tvll +
-                                  parseFloat(statistics.tvl) +
-                                  parseFloat(statisticsArbitrum.tvl) || 3781839}
+                                  parseFloat(statistics.tvl)}
                               </FloatToCurrency>
                             </GradientText>
                           </>
                         ) : (
                           <GradientText>
-                            <FloatToCurrency>3781839</FloatToCurrency>
+                            <FloatToCurrency>2753839</FloatToCurrency>
                           </GradientText>
                         )}
                       </div>
@@ -427,11 +417,9 @@ export default function Home() {
                                 {tvll}
                               </FloatToCurrency>
                             </GradientText>
-                            {totalSupplyArbi && totalSupplyEth ? (
+                            {totalSupplyEth ? (
                               <span className="text-sm opacity-70">
                                 {(
-                                  parseFloat(totalSupplyArbi.toString()) /
-                                    1e18 +
                                   parseFloat(totalSupplyEth.toString()) / 1e9
                                 ).toLocaleString("en-US", {
                                   maximumFractionDigits: 18,
@@ -601,36 +589,24 @@ export default function Home() {
                         </div>
                         <div>
                           {(!isLoading || !cashbackLoading) &&
-                          cashBackPoolOverview &&
                           cashBackPoolOverviewETH &&
                           prices ? (
                             <div className="flex flex-col items-start justify-start pb-2">
                               <GradientText>
                                 <FloatToCurrency>
                                   {parseFloat(
-                                    cashBackPoolOverview.totalTBANKStakedHuman
-                                  ) *
-                                    tBankPrice +
-                                    parseFloat(
-                                      cashBackPoolOverviewETH.totalTBANKStakedHuman
-                                    ) *
-                                      tBankPrice || 741504.344}
+                                    cashBackPoolOverviewETH.totalTBANKStakedHuman
+                                  ) * tBankPrice || 473504.344}
                                 </FloatToCurrency>
                               </GradientText>
                               <span className="text-sm opacity-70">
                                 {(isNaN(
                                   parseFloat(
-                                    cashBackPoolOverview.totalTBANKStakedHuman
-                                  ) +
-                                    parseFloat(
-                                      cashBackPoolOverviewETH.totalTBANKStakedHuman
-                                    )
+                                    cashBackPoolOverviewETH.totalTBANKStakedHuman
+                                  )
                                 )
-                                  ? 3606538
+                                  ? 2756538
                                   : parseFloat(
-                                      cashBackPoolOverview.totalTBANKStakedHuman
-                                    ) +
-                                    parseFloat(
                                       cashBackPoolOverviewETH.totalTBANKStakedHuman
                                     )
                                 ).toLocaleString("en-US", {

@@ -13,7 +13,7 @@ const metadata = {
 }
 
 export const config = defaultWagmiConfig({
-  chains: [mainnet, arbitrum], // required
+  chains: [mainnet], // required
   projectId, // required
   metadata, // required
   ssr: true,
@@ -26,18 +26,18 @@ export const config = defaultWagmiConfig({
   enableEIP6963: true, // Optional - true by default
   enableCoinbase: true, // Optional - true by default
   transports: {
-    [arbitrumSepolia.id]: http(
-      "https://wandering-morning-lambo.arbitrum-sepolia.quiknode.pro/d901fbe22a04cf75b435866da543e9a153fa4d0d/",
-      {
-        batch: true,
-      }
-    ),
-    [arbitrum.id]: http(
-      "https://black-proportionate-telescope.arbitrum-mainnet.quiknode.pro/f1b5bda3a1a233281fb57048274ff01bf9b1127a/",
-      {
-        batch: true,
-      }
-    ),
+    // [arbitrumSepolia.id]: http(
+    //   "https://wandering-morning-lambo.arbitrum-sepolia.quiknode.pro/d901fbe22a04cf75b435866da543e9a153fa4d0d/",
+    //   {
+    //     batch: true,
+    //   }
+    // ),
+    // [arbitrum.id]: http(
+    //   "https://black-proportionate-telescope.arbitrum-mainnet.quiknode.pro/f1b5bda3a1a233281fb57048274ff01bf9b1127a/",
+    //   {
+    //     batch: true,
+    //   }
+    // ),
     [mainnet.id]: http(
       "https://omniscient-thrilling-asphalt.quiknode.pro/ca971ea3f21d9c8b1cc51e5b1f69768ac2abbea1/", // "https://mainnet.infura.io/v3/60ea8d3041724e7598ef50920e7c6438",
       {
