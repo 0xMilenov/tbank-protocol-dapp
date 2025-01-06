@@ -7,17 +7,12 @@ export const useStakingToken = () => {
   const chainId = useChainId()
 
   const validChainId = useMemo(() => {
-    return (
-      chainId === AllowedChainIds.Ethereum ||
-      chainId === AllowedChainIds.Arbitrum
-    )
+    return chainId === AllowedChainIds.Ethereum
   }, [chainId])
 
-  if (validChainId === false) {
-    return stakingTokenByChainId[
-      AllowedChainIds.Ethereum as AllowedChainIds
-    ] as `0x${string}`
-  } else {
-    return stakingTokenByChainId[chainId as AllowedChainIds] as `0x${string}`
+  if (!validChainId) {
+    return stakingTokenByChainId[AllowedChainIds.Ethereum] as `0x${string}`
   }
+
+  return stakingTokenByChainId[chainId as AllowedChainIds] as `0x${string}`
 }
