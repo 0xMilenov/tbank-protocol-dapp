@@ -48,20 +48,20 @@ export const config = defaultWagmiConfig({
 })
 
 export const apiUrls = {
-  42161: "https://arbitrum.zyntek.xyz",
-  421614: "https://api-arbitrum-testnet.taobank.ai",
+  // 42161: "https://arbitrum.zyntek.xyz",
+  // 421614: "https://api-arbitrum-testnet.taobank.ai",
   1: "https://mainnet.zyntek.xyz",
 }
 
 export const explorerUrls = {
-  42161: "https://arbiscan.io/tx/",
-  421614: "https://sepolia.arbiscan.io/tx/",
+  // 42161: "https://arbiscan.io/tx/",
+  // 421614: "https://sepolia.arbiscan.io/tx/",
   1: "https://etherscan.io/",
 }
 
 export const nativeWrappedTokens = {
-  42161: "0x82af49447d8a07e3bd95bd0d56f35241523fbab1",
-  421614: "0x980b62da83eff3d4576c647993b0c1d7faf17c73",
+  // 42161: "0x82af49447d8a07e3bd95bd0d56f35241523fbab1",
+  // 421614: "0x980b62da83eff3d4576c647993b0c1d7faf17c73",
   1: "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
 }
 
@@ -85,6 +85,6 @@ export const multiRewardsByChainId = {
 }
 
 export enum AllowedChainIds {
-  Arbitrum = 42161,
+  // Arbitrum = 42161,
   Ethereum = 1,
 }
