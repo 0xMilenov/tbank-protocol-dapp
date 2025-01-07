@@ -71,7 +71,9 @@ export default function StabilityPool() {
 
             <div className="flex flex-col items-start justify-between text-[#BAF7E9]">
               <div className="text-sm opacity-60">Est. APR</div>
-              <div>{chainId && chainId == 1 ? "10.16" : "8.94" || "0.00"}%</div>
+              <div>
+                {chainId ? (chainId === 1 ? "10.16" : "8.94") : "0.00"}%
+              </div>
             </div>
           </div>
         </StatisticsCard>

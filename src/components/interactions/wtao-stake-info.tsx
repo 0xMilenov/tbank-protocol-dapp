@@ -117,18 +117,16 @@ export default function StakeInfo({ showStake = true, showPending = true }) {
                     <FloatToCurrency>{earnedHuman}</FloatToCurrency> WTAO
                   </div>
                 </div>
-                <>
-                  {earned && (
-                    <div>
-                      <StyledButton onClick={handleClaim}>
-                        <div className="flex items-center justify-center space-x-2">
-                          {isPending || hash ? <Spinner /> : null}
-                          <div>Claim</div>
-                        </div>
-                      </StyledButton>
-                    </div>
-                  )}
-                </>
+                {Boolean(earned) && (
+                  <div>
+                    <StyledButton onClick={handleClaim}>
+                      <div className="flex items-center justify-center space-x-2">
+                        {isPending || hash ? <Spinner /> : null}
+                        <div>Claim</div>
+                      </div>
+                    </StyledButton>
+                  </div>
+                )}
               </div>
             </>
           )}

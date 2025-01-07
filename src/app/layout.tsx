@@ -17,6 +17,9 @@ interface RootLayoutProps {
   children: React.ReactNode
 }
 
+export const dynamic = "force-dynamic"
+export const revalidate = 0
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url.base),
   title: {
@@ -73,7 +76,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
         >
           <ContextProvider>
             <div
-              className="absolute inset-0 bg-center bg-repeat opacity-[5%] pointer-events-none"
+              className="pointer-events-none absolute inset-0 bg-center bg-repeat opacity-[5%]"
               style={{
                 backgroundImage: "url('/assets/bg-tile.png')",
                 backgroundSize: "10px 10px",

@@ -63,20 +63,22 @@ export default function Vaults() {
     )
   }
 
-  const nonUniqueUsers = vaults?.map((vault) => {
-    return {
-      value: vault.vaultOwner,
-      label: shortAddress(vault.vaultOwner),
-      icon: (
-        <img
-          alt=""
-          src={`https://effigy.im/a/${vault.vaultOwner}.png`}
-          width={16}
-          height={16}
-        />
-      ),
-    }
-  })
+  const nonUniqueUsers = Array.isArray(vaults)
+    ? vaults.map((vault) => {
+        return {
+          value: vault.vaultOwner,
+          label: shortAddress(vault.vaultOwner),
+          icon: (
+            <img
+              alt=""
+              src={`https://effigy.im/a/${vault.vaultOwner}.png`}
+              width={16}
+              height={16}
+            />
+          ),
+        }
+      })
+    : []
 
   const usersWithoutMe = nonUniqueUsers?.filter(
     (value, index, self) =>
@@ -105,9 +107,11 @@ export default function Vaults() {
     users = usersWithoutMe ?? []
   }
 
-  let sortedVaults = vaults?.sort((a, b) => {
-    return parseFloat(b.tvl) - parseFloat(a.tvl)
-  })
+  let sortedVaults = Array.isArray(vaults)
+    ? vaults.sort((a, b) => {
+        return parseFloat(b.tvl) - parseFloat(a.tvl)
+      })
+    : []
 
   if (hideZeroDebt) {
     sortedVaults = sortedVaults?.filter((vault) => {

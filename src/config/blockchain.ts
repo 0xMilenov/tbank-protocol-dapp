@@ -1,4 +1,5 @@
 import { defaultWagmiConfig } from "@web3modal/wagmi/react/config"
+import { type Chain } from "viem"
 import { cookieStorage, createStorage, http } from "wagmi"
 import { arbitrum, arbitrumSepolia, mainnet } from "wagmi/chains"
 
@@ -13,8 +14,32 @@ const metadata = {
   icons: ["https://app.taobank.ai/logo.png"],
 }
 
+export const subtensor: Chain = {
+  id: 945,
+  name: "Subtensor",
+  nativeCurrency: {
+    decimals: 18,
+    name: "TAO",
+    symbol: "TAO",
+  },
+  rpcUrls: {
+    default: {
+      http: ["https://evm-testnet.dev.opentensor.ai"],
+    },
+    public: {
+      http: ["https://evm-testnet.dev.opentensor.ai"],
+    },
+  },
+  blockExplorers: {
+    default: {
+      name: "Subtensor Explorer",
+      url: "https://evm-testscan.dev.opentensor.ai",
+    },
+  },
+}
+
 export const config = defaultWagmiConfig({
-  chains: [mainnet], // required
+  chains: [mainnet, subtensor], // required
   projectId, // required
   metadata, // required
   ssr: true,
@@ -45,6 +70,9 @@ export const config = defaultWagmiConfig({
         batch: true,
       }
     ),
+    [subtensor.id]: http("https://evm-testnet.dev.opentensor.ai", {
+      batch: true,
+    }),
   },
 })
 
@@ -52,18 +80,21 @@ export const apiUrls = {
   // 42161: "https://arbitrum.zyntek.xyz",
   // 421614: "https://api-arbitrum-testnet.taobank.ai",
   1: "https://mainnet.zyntek.xyz",
+  945: "http://localhost:3002",
 }
 
 export const explorerUrls = {
   // 42161: "https://arbiscan.io/tx/",
   // 421614: "https://sepolia.arbiscan.io/tx/",
   1: "https://etherscan.io/",
+  945: "https://evm-testscan.dev.opentensor.ai/tx/",
 }
 
 export const nativeWrappedTokens = {
   // 42161: "0x82af49447d8a07e3bd95bd0d56f35241523fbab1",
   // 421614: "0x980b62da83eff3d4576c647993b0c1d7faf17c73",
   1: "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+  945: "0x61596C2b59A2699dfCc8EF5D22a7c41691b7aF78",
 }
 
 export const ADDRESS_ZERO = "0x0000000000000000000000000000000000000000"
@@ -77,15 +108,20 @@ export const stakingTokenByChainId = {
   42161: "0xa14a26bb46e236da394da6B09a5b4CF737ce707b",
   // eth
   1: "0x77E06c9eCCf2E797fd462A92B6D7642EF85b0A44",
+  // subtensor
+  945: "0x86D20AB6957686Ba7b0Bf8f8329acE16F2B28c03",
 }
 export const multiRewardsByChainId = {
   // arbitrum
   42161: "0xb0A1CBfa881C4e44e6857758daCEef14316d0a01",
   // eth
   1: "0x3E0858F65aBF8606103f2c6B98138E4208cC795B",
+  // subtensor
+  945: "0x6a023fd7bd14EF797b33bf95e5f9991f3cDe51B9",
 }
 
 export enum AllowedChainIds {
   // Arbitrum = 42161,
   Ethereum = 1,
+  Subtensor = 945,
 }
