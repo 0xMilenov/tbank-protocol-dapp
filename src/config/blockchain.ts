@@ -4,6 +4,7 @@ import { arbitrum, arbitrumSepolia, mainnet } from "wagmi/chains"
 
 import MultiRewardsAbi from "@/lib/MultiRewards.json"
 
+// Start implementing Subtensor
 export const projectId = "77dc27fe3bf095c060ee65314b6825e1"
 const metadata = {
   name: "TaoBank",
