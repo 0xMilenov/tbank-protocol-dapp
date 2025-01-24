@@ -362,7 +362,7 @@ export default function Home() {
                           </>
                         ) : (
                           <GradientText>
-                            <FloatToCurrency>2753839</FloatToCurrency>
+                            <FloatToCurrency>753839</FloatToCurrency>
                           </GradientText>
                         )}
                       </div>
