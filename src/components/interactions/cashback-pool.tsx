@@ -134,7 +134,7 @@ export default function CashbackPool() {
 
             <div className="flex flex-col items-start justify-between text-lg text-[#BAF7E9] md:text-xl">
               <div className="text-sm opacity-60">Est. APR</div>
-              <div>{chainId && chainId == 1 ? "7.62" : "7.13" || "0.00"}%</div>
+              <div>{chainId === 1 ? "7.62" : "0.00"}%</div>
             </div>
           </div>
         </StatisticsCard>

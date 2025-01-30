@@ -293,7 +293,7 @@ export default function VaultCollateral({ vault }: { vault: VaultInfo }) {
                       address: vaultFactoryAbi.address,
                       chainId: chainId,
                       functionName: "addCollateralNative",
-                      args: [vault.address],
+                      args: [vault.address as `0x${string}`],
                       value: parseUnits(amount, decimals),
                     })
                     return
