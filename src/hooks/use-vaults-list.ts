@@ -20,12 +20,20 @@ export default function useVaultsList() {
   const apiUrl = useApiUrl()
 
   const [vaults, setVaults] = useState<VaultList[] | undefined>(undefined)
-
+  const [vaultsTvl, setVaultsTvl] = useState<number | undefined>(undefined)
   useEffect(() => {
     fetch(`${apiUrl}/vaults/overview`)
       .then((res) => res.json())
-      .then((data) => setVaults(data))
+      .then((data) => {
+        setVaults(data)
+        // Calculate vaults TVL
+        const vaultsTvl = data.reduce((sum: number, vault: VaultList) => {
+          const vaultTvl = parseFloat(vault.tvl) || 0
+          return sum + vaultTvl
+        }, 0)
+        setVaultsTvl(vaultsTvl)
+      })
   }, [apiUrl])
 
-  return { vaults: vaults, isLoading: !vaults }
+  return { vaults: vaults, vaultsTvl: vaultsTvl, isLoading: !vaults }
 }

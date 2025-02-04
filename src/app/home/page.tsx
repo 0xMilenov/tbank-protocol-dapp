@@ -30,6 +30,7 @@ import usePrices from "@/hooks/use-prices"
 import useStatistics from "@/hooks/use-statistics"
 import { useTaoPrice } from "@/hooks/use-tao-price"
 import { useTBankPrice } from "@/hooks/use-tbank-price"
+import useVaultsList from "@/hooks/use-vaults-list"
 import FloatToCurrency from "@/components/ui/floatToCurrency"
 import GradientSeparator from "@/components/ui/gradient-separator"
 import GradientText from "@/components/ui/gradient-text"
@@ -45,12 +46,6 @@ export default function Home() {
   const { prices, isLoading } = usePrices()
   const { statistics, isLoading: statisticsLoading } = useStatistics(1)
   const {
-    statistics: statisticsArbitrum,
-    isLoading: statisticsLoadingArbitrum,
-  } = useStatistics(42161)
-  const { cashBackPoolOverview, isLoading: cashbackLoading } =
-    useCashBackPool(42161)
-  const {
     cashBackPoolOverview: cashBackPoolOverviewETH,
     isLoading: cashbackLoadingETH,
   } = useCashBackPool(1)
@@ -58,6 +53,11 @@ export default function Home() {
   const chainId = useInternalChainId()
   const taoPrice = useTaoPrice()
   const tBankPrice = useTBankPrice()
+  const vaults = useVaultsList()
+
+  const lockedWETHLiquidity = 90000
+
+  console.log("vaults333", vaults.vaultsTvl)
 
   const { data: totalSupplyEth } = useReadContract({
     abi: rewardsAbi,
@@ -68,23 +68,11 @@ export default function Home() {
       refetchIntervalInBackground: false,
     },
   })
-  const { data: totalSupplyArbi } = useReadContract({
-    abi: rewardsAbiArbitrum,
-    address: `0x${multiRewardsByChainId[1].split("x")[1]}`,
-    chainId: 1,
-    functionName: "totalSupply",
-    query: {
-      refetchIntervalInBackground: false,
-    },
-  })
 
   const [tvll, setTvl] = useState(0)
 
-  // const TVL = multirewards.getTVL()
-  // let TVL: number
   useEffect(() => {
     if (totalSupplyEth) {
-      // (parseFloat(totalSupplyArbi.toString()) * taoPrice) / 1e18 +
       setTvl((parseFloat(totalSupplyEth.toString()) * taoPrice) / 1e9)
     }
   }, [taoPrice, totalSupplyEth])
@@ -345,9 +333,7 @@ export default function Home() {
                   {!isLoading ? (
                     <div className="pt-1 text-lg">
                       <div>
-                        {(!isLoading || !cashbackLoading) &&
-                        statistics &&
-                        cashBackPoolOverviewETH ? (
+                        {!isLoading && statistics && cashBackPoolOverviewETH ? (
                           <>
                             <GradientText>
                               <FloatToCurrency>
@@ -356,14 +342,13 @@ export default function Home() {
                                 ) *
                                   Number(tBankPrice) +
                                   tvll +
-                                  parseFloat(statistics.tvl)}
+                                  Number(vaults.vaultsTvl) +
+                                  lockedWETHLiquidity}
                               </FloatToCurrency>
                             </GradientText>
                           </>
                         ) : (
-                          <GradientText>
-                            <FloatToCurrency>2753839</FloatToCurrency>
-                          </GradientText>
+                          <div className="animate-pulse">Loading...</div>
                         )}
                       </div>
                     </div>
@@ -485,7 +470,7 @@ export default function Home() {
                                 {Number(statistics.totalWTAORewards) * taoPrice}
                               </FloatToCurrency>
                             </GradientText>
-                            {totalSupplyArbi && totalSupplyEth ? (
+                            {totalSupplyEth ? (
                               <span className="text-sm opacity-70">
                                 {statistics.totalWTAORewards} WTAO
                               </span>
@@ -539,13 +524,10 @@ export default function Home() {
                         Market Cap
                       </div>
                       <div>
-                        {statistics &&
-                        statisticsArbitrum &&
-                        !statisticsLoading ? (
+                        {statistics && !statisticsLoading ? (
                           <GradientText>
                             <FloatToCurrency>
-                              {parseFloat(statistics.circulatingTUSD) +
-                                parseFloat(statisticsArbitrum.circulatingTUSD)}
+                              {parseFloat(statistics.circulatingTUSD)}
                             </FloatToCurrency>
                           </GradientText>
                         ) : (
@@ -588,9 +570,7 @@ export default function Home() {
                           Total TBANK Staked
                         </div>
                         <div>
-                          {(!isLoading || !cashbackLoading) &&
-                          cashBackPoolOverviewETH &&
-                          prices ? (
+                          {!isLoading && cashBackPoolOverviewETH && prices ? (
                             <div className="flex flex-col items-start justify-start pb-2">
                               <GradientText>
                                 <FloatToCurrency>
