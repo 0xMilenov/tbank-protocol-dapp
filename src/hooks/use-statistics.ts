@@ -54,22 +54,32 @@ export type Statistics = {
 
 export default function useStatistics(chainId: number | undefined = undefined) {
   const apiUrl = useApiUrl(chainId)
-
   const [statistics, setStatistics] = useState<Statistics | undefined>(
     undefined
   )
   const [isLoading, setIsLoading] = useState(true)
+
   useEffect(() => {
+    // Skip API call for chain 945
+    if (chainId === 945) {
+      setIsLoading(false)
+      return
+    }
+
     fetch(`${apiUrl}/protocolStats`)
       .then((res) => res.json())
       .then((data) => {
-        if (data.data) {
-          console.log(data.data[0].data)
-          setIsLoading(false)
+        if (data?.data?.[0]?.data) {
+          // Add optional chaining
           setStatistics(data.data[0].data)
         }
+        setIsLoading(false)
       })
-  }, [apiUrl])
+      .catch((error) => {
+        console.error("Error fetching statistics:", error)
+        setIsLoading(false)
+      })
+  }, [apiUrl, chainId])
 
   return { statistics, isLoading }
 }

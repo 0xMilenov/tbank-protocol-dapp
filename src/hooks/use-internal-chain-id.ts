@@ -8,7 +8,7 @@ export default function useInternalChainId() {
   let internalChainId = chainId
 
   if (!(chainId in apiUrls)) {
-    internalChainId = 42161
+    internalChainId = 945
   }
 
   return internalChainId

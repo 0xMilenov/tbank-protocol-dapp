@@ -57,8 +57,8 @@ export default function CashbackPool() {
   const TBANK_STAKING_ADDRESS =
     chainId === 1 || chainId === undefined
       ? "0xAc9a52Dfe26Cf3b8Bca4CcFb328000E19A586B69"
-      : chainId === 42161
-        ? "0xfce658b6e7B93F9c8281bbFd93394fBfd04A1402"
+      : chainId === 945
+        ? "0x6a023fd7bd14EF797b33bf95e5f9991f3cDe51B9"
         : "0xAc9a52Dfe26Cf3b8Bca4CcFb328000E19A586B69"
 
   const TBANK_STAKING_ABI = [
@@ -86,11 +86,9 @@ export default function CashbackPool() {
     chainId: chainId,
   })
 
-  // console.log(totalStaked, "totalStaked")
-  // console.log(tbankStakingAbi.address, "address")
-
-  // console.log(chainId, "chainId")
-  // console.log(data.cashBackPoolOverview, "data")
+  console.log(stake, "stake")
+  console.log(rewards, "rewards")
+  console.log(totalRewards, "totalRewards")
 
   return (
     <div className="flex w-full flex-col items-center justify-center md:flex-row md:items-start md:space-x-2 lg:space-x-4">

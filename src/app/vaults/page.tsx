@@ -273,12 +273,13 @@ export default function Vaults() {
               </div>
             </StatisticsCard>
           )}
-          {statistics &&
-            sortedVaults &&
+          {sortedVaults &&
             sortedVaults.map((vaultItem, index) => {
               const shortTitle = shortAddress(vaultItem.address)
 
               const shortOwner = shortAddress(vaultItem.vaultOwner)
+
+              console.log(sortedVaults, "SORTED VAULTS")
 
               const title = (
                 <div className="flex w-full flex-row items-center justify-between py-3">
@@ -330,7 +331,7 @@ export default function Vaults() {
                       <div className="rounded-lg border-[0.5px] border-[#22C54D] border-opacity-50 bg-[#22C54D] bg-opacity-10 px-2 py-1 text-sm">
                         <HealthFactor
                           threshold={parseFloat(
-                            statistics.healthFactor.redemptionLimit
+                            statistics?.healthFactor.redemptionLimit ?? "1"
                           )}
                           value={parseFloat(vaultItem.healthFactor)}
                         />

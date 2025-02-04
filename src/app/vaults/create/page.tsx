@@ -45,7 +45,13 @@ export default function VaultCreate() {
   const chainId = useInternalChainId()
   const { address } = useAccount()
 
-  const { data: hash, writeContract, isPending, error } = useWriteContract()
+  const {
+    data: hash,
+    writeContract,
+    isPending,
+    error,
+    isError,
+  } = useWriteContract()
   const [txHash, setTxHash] = useState<`0x${string}` | undefined>(undefined)
 
   const collateralAmountRef = useRef<HTMLInputElement>(null)
@@ -73,6 +79,7 @@ export default function VaultCreate() {
   )
 
   const { balance, decimals, symbol } = useCollateralBalance(collateral)
+
   const { isApproved, refetch } = useTokenApproval(
     collateral,
     vaultFactoryZapperAbi.address,
@@ -87,10 +94,6 @@ export default function VaultCreate() {
     stableValueHuman,
     feePercentageHuman,
   } = useBorrowInfo(collateral, collaterals, collateralAmount, borrowAmount)
-
-  useEffect(() => {
-    console.log(error)
-  }, [error])
 
   useEffect(() => {
     if (
@@ -190,6 +193,28 @@ export default function VaultCreate() {
       setBorrowPercentageValue(percentage)
     }
   }, [borrowAmount, maxBorrow])
+
+  useEffect(() => {
+    if (error || isError) {
+      console.error("Transaction Error Details:", {
+        error,
+        errorMessage: error?.message,
+        errorCause: error?.cause,
+        callDetails: {
+          collateral,
+          collateralAmount: collateralAmount?.toString(),
+          borrowAmount: borrowAmount?.toString(),
+          contract: vaultFactoryZapperAbi.address,
+        },
+        fullError: JSON.stringify(
+          error,
+          (key, value) =>
+            typeof value === "bigint" ? value.toString() : value,
+          2
+        ),
+      })
+    }
+  }, [error, isError])
 
   return (
     <NextIntlClientProvider locale="en">
@@ -368,46 +393,83 @@ export default function VaultCreate() {
                   ) {
                     let realBorrowAmount = "0"
                     if (borrowAmount) realBorrowAmount = borrowAmount
+
+                    console.log("Debug Input Values:", {
+                      collateral,
+                      collateralAmount,
+                      decimals,
+                      realBorrowAmount,
+                      isApproved,
+                      balance,
+                      maxBorrow,
+                      healthFactorHuman,
+                    })
+
                     if (
                       collateral.toLowerCase() ==
                       nativeWrappedTokens[
                         chainId as keyof typeof nativeWrappedTokens
                       ].toLowerCase()
                     ) {
-                      writeContract({
-                        abi: [
-                          {
-                            inputs: [
-                              {
-                                internalType: "uint256",
-                                name: "_borrowAmount",
-                                type: "uint256",
-                              },
-                            ],
-                            name: "createVaultNative",
-                            outputs: [
-                              {
-                                internalType: "address",
-                                name: "_vault",
-                                type: "address",
-                              },
-                            ],
-                            stateMutability: "payable",
-                            type: "function",
-                          },
-                        ],
-                        address: vaultFactoryZapperAbi.address,
+                      const params = {
+                        borrowAmount: {
+                          raw: realBorrowAmount,
+                          parsed: parseEther(realBorrowAmount).toString(),
+                        },
+                        collateralAmount: {
+                          raw: collateralAmount,
+                          parsed: parseEther(collateralAmount).toString(),
+                        },
+                        contractAddress: vaultFactoryZapperAbi.address,
                         chainId: chainId,
-                        functionName: "createVaultNative",
-                        args: [parseEther(realBorrowAmount)],
-                        value: parseEther(collateralAmount),
-                      })
+                        userAddress: address,
+                      }
+
+                      console.log("Creating Native Vault with params:", params)
+
+                      try {
+                        writeContract({
+                          abi: [
+                            {
+                              inputs: [
+                                {
+                                  internalType: "uint256",
+                                  name: "_borrowAmount",
+                                  type: "uint256",
+                                },
+                              ],
+                              name: "createVaultNative",
+                              outputs: [
+                                {
+                                  internalType: "address",
+                                  name: "_vault",
+                                  type: "address",
+                                },
+                              ],
+                              stateMutability: "payable",
+                              type: "function",
+                            },
+                          ],
+                          address: vaultFactoryZapperAbi.address,
+                          chainId: chainId,
+                          functionName: "createVaultNative",
+                          args: [parseEther(realBorrowAmount)],
+                          value: parseEther(collateralAmount),
+                        })
+                      } catch (e) {
+                        console.error("Error during writeContract:", e)
+                      }
 
                       setIsCreateTx(true)
                       return
                     }
 
                     if (!isApproved) {
+                      console.log("Approving token:", {
+                        token: collateral,
+                        spender: vaultFactoryZapperAbi.address,
+                        amount: MAX_ALLOWANCE.toString(),
+                      })
                       writeContract({
                         abi: erc20Abi,
                         address: collateral,
@@ -417,17 +479,36 @@ export default function VaultCreate() {
                       })
                       setIsCreateTx(false)
                     } else {
-                      writeContract({
-                        abi: vaultFactoryZapperAbi.abi,
-                        address: vaultFactoryZapperAbi.address,
-                        chainId: chainId,
-                        functionName: "createVault",
-                        args: [
-                          collateral,
-                          parseUnits(collateralAmount, decimals),
-                          parseEther(realBorrowAmount),
-                        ],
-                      })
+                      const parsedCollateralAmount = parseUnits(
+                        collateralAmount,
+                        decimals
+                      )
+                      const parsedBorrowAmount = parseEther(realBorrowAmount)
+
+                      const allArgs = [
+                        collateral,
+                        parsedCollateralAmount,
+                        parsedBorrowAmount,
+                      ]
+
+                      console.log("All arguments:", allArgs)
+
+                      try {
+                        writeContract({
+                          abi: vaultFactoryZapperAbi.abi,
+                          address: vaultFactoryZapperAbi.address,
+                          chainId: chainId,
+                          functionName: "createVault",
+                          args: [
+                            collateral,
+                            parsedCollateralAmount,
+                            parsedBorrowAmount,
+                          ],
+                          gas: BigInt(5_000_000),
+                        })
+                      } catch (e) {
+                        console.error("Contract call failed:", e)
+                      }
                       setIsCreateTx(true)
                     }
                   }

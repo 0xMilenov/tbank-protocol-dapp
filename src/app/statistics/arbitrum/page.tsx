@@ -29,7 +29,7 @@ import StatisticsCard from "@/components/ui/statistics-card"
 import CollateralStatistics from "@/components/layout/collateral-statistics"
 
 export default function Statistics() {
-  const chainId = 42161
+  const chainId = 1
 
   const { statistics, isLoading } = useStatistics(chainId)
   const { statistics: statisticsETH, isLoading: isLoadingETH } =
