@@ -1,11 +1,12 @@
 "use client"
 
 import React, { ReactNode } from "react"
+import WTAO from "@/assets/taologo.png"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { createWeb3Modal } from "@web3modal/wagmi/react"
 import { State, WagmiProvider } from "wagmi"
 
-import { config, projectId } from "@/config/blockchain"
+import { config, projectId, subtensor } from "@/config/blockchain"
 
 // Setup queryClient
 const queryClient = new QueryClient()
@@ -24,7 +25,9 @@ createWeb3Modal({
     "--w3m-font-family": "Inter, sans-serif",
     "--w3m-font-size-master": "8px",
   },
-
+  chainImages: {
+    [subtensor.id]: WTAO.src,
+  },
   themeMode: "dark",
 })
 

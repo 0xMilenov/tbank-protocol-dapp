@@ -145,7 +145,7 @@ export default function VaultCollateral({ vault }: { vault: VaultInfo }) {
         <div className="mt-4">
           {balance !== undefined && (
             <div
-              className="flex cursor-pointer items-center space-x-2 text-foreground transition-all duration-200 ease-in hover:text-lime-500"
+              className="flex cursor-pointer items-center space-x-2 text-sm text-foreground transition-all duration-200 ease-in hover:opacity-60"
               onClick={() => {
                 setCollateralInputValue(
                   collateralAddRef,
@@ -214,7 +214,7 @@ export default function VaultCollateral({ vault }: { vault: VaultInfo }) {
                 }}
               >
                 <PlusSquare className="h-6 w-6" />
-                <div>
+                <div className="text-base">
                   Max Withdraw:{" "}
                   <code>
                     {maxWithdrawable} {symbol}

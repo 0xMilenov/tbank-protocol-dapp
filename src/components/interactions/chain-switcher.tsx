@@ -2,6 +2,7 @@ import { useState } from "react"
 import Image from "next/image"
 import ARBLogo from "@/assets/arb-logo.png"
 import ETHLogo from "@/assets/eth-icon.png"
+import TAO from "@/assets/taologo.png"
 import { Check, ChevronsUpDown } from "lucide-react"
 import { useAccount, useSwitchChain } from "wagmi"
 
@@ -21,6 +22,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover"
 const chainMeta: Record<number, any> = {
   1: { image: ETHLogo, shortName: "ETH" },
   42161: { image: ARBLogo, shortName: "ARB" },
+  945: { image: TAO, shortName: "TAO" },
 }
 
 export const ChainSwitcher = () => {
@@ -56,7 +58,13 @@ export const ChainSwitcher = () => {
           )}
         >
           {selected && (
-            <Image alt="test" width={20} height={20} src={selected?.image} />
+            <Image
+              alt="test"
+              width={20}
+              height={20}
+              src={selected?.image}
+              className="rounded-full"
+            />
           )}
           {selected ? selected?.shortName : "Loading..."}
           <ChevronsUpDown className="ml-3 h-4 w-4 shrink-0 " />
@@ -75,7 +83,13 @@ export const ChainSwitcher = () => {
                   Number(v) !== chainId && switchChain({ chainId: Number(v) })
                 }
               >
-                <Image alt="test" width={30} height={30} src={chain.image} />
+                <Image
+                  alt="test"
+                  width={30}
+                  height={30}
+                  src={chain.image}
+                  className="rounded-full"
+                />
                 <p className="ml-2 w-full">{chain.name}</p>
                 {selected?.id === chain.id && (
                   <Check color="white" className="ml-auto" />

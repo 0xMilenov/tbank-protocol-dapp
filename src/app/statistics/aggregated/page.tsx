@@ -67,8 +67,8 @@ export default function Statistics() {
   })
   const { data: totalSupplyArbi } = useReadContract({
     abi: rewardsAbiArbitrum,
-    address: `0x${multiRewardsByChainId[42161].split("x")[1]}`,
-    chainId: 42161,
+    address: `0x${multiRewardsByChainId[1].split("x")[1]}`,
+    chainId: 1,
     functionName: "totalSupply",
     query: {
       refetchIntervalInBackground: false,

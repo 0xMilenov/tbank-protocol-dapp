@@ -26,6 +26,7 @@ import VaultActionsTab from "@/components/interactions/vault-actions-tab"
 
 export default function Vault({ params }: { params: { slug: string } }) {
   const { vault, isLoading } = useVault(params.slug, 5000)
+  console.log(vault, "VAULT")
   const { address } = useAccount()
   const router = useRouter()
   const { collaterals } = useCollaterals()
@@ -140,14 +141,7 @@ export default function Vault({ params }: { params: { slug: string } }) {
                 <FloatToCurrency>{vault?.debt}</FloatToCurrency>
               </StatisticsCard>
               <StatisticsCard title="Fees from Staking">
-                {cashback ? (
-                  <FloatToCurrency>
-                    {formatEther(cashback as bigint)}
-                  </FloatToCurrency>
-                ) : (
-                  <>$0.00</>
-                )}
-                {isVaultLoading && <ProgressBar />}
+                <>$0.00</>
               </StatisticsCard>
               <StatisticsCard title="Health Factor">
                 <HealthFactor
@@ -164,13 +158,7 @@ export default function Vault({ params }: { params: { slug: string } }) {
                 <FloatToCurrency>{vault.redemptionThreshold}</FloatToCurrency>
               </StatisticsCard>
               <StatisticsCard title="Fee">
-                {!isVaultLoading && borrowRate ? (
-                  <div className="text-lime-700">
-                    <FormatBorrowRate>{borrowRate}</FormatBorrowRate>
-                  </div>
-                ) : (
-                  <ProgressBar />
-                )}
+                <div className="text-lime-700">0.50%</div>
               </StatisticsCard>
             </div>
             <div className="mt-4">

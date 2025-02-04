@@ -66,8 +66,8 @@ export default function useCashBackPoolRealTime(
   const STAKING_CONTRACT_ADDRESS =
     chainId === 1 || chainId === undefined
       ? "0xAc9a52Dfe26Cf3b8Bca4CcFb328000E19A586B69"
-      : chainId === 42161
-        ? "0xfce658b6e7B93F9c8281bbFd93394fBfd04A1402"
+      : chainId === 945
+        ? "0x6a023fd7bd14EF797b33bf95e5f9991f3cDe51B9"
         : "0xAc9a52Dfe26Cf3b8Bca4CcFb328000E19A586B69"
 
   const results = useReadContracts({
@@ -76,21 +76,21 @@ export default function useCashBackPoolRealTime(
         abi: TBANK_STAKING_ABI,
         address: STAKING_CONTRACT_ADDRESS,
         functionName: "stakes",
-        args: [customAddress !== "0x" ? customAddress : address ?? "0x"],
+        args: [customAddress !== "0x" ? customAddress : (address ?? "0x")],
         chainId: chainId,
       },
       {
         abi: TBANK_STAKING_ABI,
         address: STAKING_CONTRACT_ADDRESS,
         functionName: "getUnpaidStableCoinGain",
-        args: [customAddress !== "0x" ? customAddress : address ?? "0x"],
+        args: [customAddress !== "0x" ? customAddress : (address ?? "0x")],
         chainId: chainId,
       },
       {
         abi: TBANK_STAKING_ABI,
         address: STAKING_CONTRACT_ADDRESS,
         functionName: "balanceOf",
-        args: [customAddress !== "0x" ? customAddress : address ?? "0x"],
+        args: [customAddress !== "0x" ? customAddress : (address ?? "0x")],
         chainId: chainId,
       },
       {
@@ -109,7 +109,7 @@ export default function useCashBackPoolRealTime(
         address: STAKING_CONTRACT_ADDRESS,
         functionName: "earned",
         args: [
-          customAddress !== "0x" ? customAddress : address ?? "0x",
+          customAddress !== "0x" ? customAddress : (address ?? "0x"),
           stakingTokenByChainId[
             chainId as number as keyof typeof stakingTokenByChainId
           ] as `0x${string}`,
@@ -123,11 +123,19 @@ export default function useCashBackPoolRealTime(
     },
   })
 
+  console.log(results.data, "results")
+
   let stake = results.data?.[0].result as bigint
   let rewards = results.data?.[1].result as bigint
   let totalRewards
 
   if (chainId === 1) {
+    stake = results.data?.[2].result as bigint
+    totalRewards = results.data?.[3].result as bigint
+    rewards = results.data?.[4].result as bigint
+  }
+
+  if (chainId === 945) {
     stake = results.data?.[2].result as bigint
     totalRewards = results.data?.[3].result as bigint
     rewards = results.data?.[4].result as bigint
