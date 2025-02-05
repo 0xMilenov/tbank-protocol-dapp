@@ -59,8 +59,6 @@ export default function VaultCollateral({ vault }: { vault: VaultInfo }) {
 
   const { balance, decimals, symbol } = useCollateralBalance(collateral)
 
-  console.log(collateral, balance, decimals, symbol, "TUCHKAAA")
-
   const { isApproved, refetch } = useTokenApproval(
     collateral,
     vaultFactoryAbi.address,
@@ -88,9 +86,7 @@ export default function VaultCollateral({ vault }: { vault: VaultInfo }) {
   let maxWithdrawable = "0"
 
   if (Array.isArray(vault.collateralInfo)) {
-    console.log(vault.collateralInfo, "collateralInfo")
     for (const collateralData of vault.collateralInfo) {
-      console.log(collateralData, "collateralData")
       if (collateralData.address.toLowerCase() === collateral?.toLowerCase()) {
         maxWithdrawable = collateralData.maxWithdrawable
         break
@@ -250,6 +246,7 @@ export default function VaultCollateral({ vault }: { vault: VaultInfo }) {
                         parseUnits(amount, decimals),
                         address,
                       ],
+                      gas: BigInt(5_000_000),
                     })
                   } else {
                     writeContract({
@@ -263,6 +260,7 @@ export default function VaultCollateral({ vault }: { vault: VaultInfo }) {
                         parseUnits(amount, decimals),
                         address,
                       ],
+                      gas: BigInt(5_000_000),
                     })
                   }
                 }
@@ -294,6 +292,7 @@ export default function VaultCollateral({ vault }: { vault: VaultInfo }) {
                       chainId: chainId,
                       functionName: "addCollateralNative",
                       args: [vault.address as `0x${string}`],
+                      gas: BigInt(5_000_000),
                       value: parseUnits(amount, decimals),
                     })
                     return
@@ -301,6 +300,10 @@ export default function VaultCollateral({ vault }: { vault: VaultInfo }) {
 
                   if (collateral !== undefined) {
                     if (isApproved) {
+                      console.log("Debug input values:", {
+                        amount,
+                        decimals,
+                      })
                       writeContract({
                         abi: vaultFactoryAbi.abi,
                         address: vaultFactoryAbi.address,
@@ -311,6 +314,7 @@ export default function VaultCollateral({ vault }: { vault: VaultInfo }) {
                           collateral,
                           parseUnits(amount, decimals),
                         ],
+                        gas: BigInt(5_000_000),
                       })
                     } else {
                       writeContract({

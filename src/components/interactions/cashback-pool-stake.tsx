@@ -254,13 +254,16 @@ export default function CashbackPoolStake({
                   decimals
                 ) {
                   if (addDisabled && amount && collateral) {
-                    if (chainId === 1) {
+                    console.log("Withdrawing")
+                    console.log(chainId)
+                    if (chainId === 1 || chainId === 945) {
                       writeContract({
                         abi: tbankStakingAbi.abi,
                         address: tbankStakingAbi.address,
                         chainId: chainId,
                         functionName: "withdraw",
                         args: [parseUnits(amount, decimals)],
+                        gas: BigInt(5_000_000),
                       })
                     } else {
                       writeContract({

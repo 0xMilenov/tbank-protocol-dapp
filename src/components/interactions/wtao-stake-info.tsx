@@ -67,8 +67,6 @@ export default function StakeInfo({ showStake = true, showPending = true }) {
     }
   }, [result, reset])
 
-  console.log(TVL, "TVL")
-
   return (
     <StatisticsCard className="w-full" title="Quick Stats">
       <div className="mt-4 pb-4 text-base">

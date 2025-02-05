@@ -14,7 +14,6 @@ export const useTBankPrice = () => {
         throw new Error("Failed to fetch tao price")
       }
       const data = await response.json()
-      console.log("data", data)
       return data.pairs[0].priceUsd
     },
     staleTime: STALE_TIME,

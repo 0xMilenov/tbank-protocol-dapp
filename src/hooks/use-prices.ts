@@ -20,7 +20,6 @@ export default function usePrices() {
       .then((res) => res.json())
       .then((data) => {
         if (data) {
-          console.log("prices", data)
           setIsLoading(false)
           setPrices(data)
         }

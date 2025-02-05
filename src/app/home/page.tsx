@@ -57,8 +57,6 @@ export default function Home() {
 
   const lockedWETHLiquidity = 90000
 
-  console.log("vaults333", vaults.vaultsTvl)
-
   const { data: totalSupplyEth } = useReadContract({
     abi: rewardsAbi,
     address: `0x${multiRewardsByChainId[1].split("x")[1]}`,
@@ -86,6 +84,8 @@ export default function Home() {
       : priceDeviationInteger < -2
         ? "text-red"
         : "text-yellow"
+
+  const vaultsTVL = chainId === 945 ? vaults.vaultsTvl945 : vaults.vaultsTvl
 
   return (
     <NextIntlClientProvider locale="en">
@@ -342,7 +342,7 @@ export default function Home() {
                                 ) *
                                   Number(tBankPrice) +
                                   tvll +
-                                  Number(vaults.vaultsTvl) +
+                                  Number(vaultsTVL) +
                                   lockedWETHLiquidity}
                               </FloatToCurrency>
                             </GradientText>

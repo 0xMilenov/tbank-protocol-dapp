@@ -111,7 +111,6 @@ export const useStakingContract = (
       },
     ],
   })
-  console.log(result.data?.[5], "tvachka")
 
   // Assuming `result` is the object you provided
   const periodFinish = result.data as any
@@ -136,7 +135,6 @@ export const useStakingContract = (
   const formattedDate = periodFinishDate.toLocaleDateString(undefined, options)
 
   // Log the formatted date
-  console.log(formattedDate)
 
   const decimals = result.data?.[3].result ?? 18
   const totalSupply = result.data?.[4].result ?? 0
@@ -174,8 +172,7 @@ export const useStakingContract = (
   }, [rewardRate, totalSupplyHuman, totalSupply, taoPrice, decimals])
 
   const allowance = result.data?.[6].result ?? 0
-  console.log(totalSupplyHuman, "totalSupplyHuman")
-  console.log(taoPrice, "taoPrice")
+
   const TVL = totalSupplyHuman * taoPrice
   const earnedInUSD = parseFloat(earnedHuman) * taoPrice
 

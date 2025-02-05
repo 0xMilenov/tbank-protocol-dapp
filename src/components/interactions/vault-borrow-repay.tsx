@@ -237,6 +237,7 @@ export default function VaultBorrowRepay({ vault }: { vault: VaultInfo }) {
                       parseUnits(amount, decimals),
                       address,
                     ],
+                    gas: BigInt(5_000_000),
                   })
                 }
 
@@ -248,6 +249,7 @@ export default function VaultBorrowRepay({ vault }: { vault: VaultInfo }) {
                       chainId: chainId,
                       functionName: "repay",
                       args: [vault.address, parseUnits(amount, decimals)],
+                      gas: BigInt(5_000_000),
                     })
                   } else {
                     writeContract({

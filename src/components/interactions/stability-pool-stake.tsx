@@ -248,6 +248,7 @@ export default function StabilityPoolStake({
                     chainId: chainId,
                     functionName: "withdraw",
                     args: [parseUnits(amount, decimals)],
+                    gas: BigInt(5_000_000),
                   })
                 }
 
@@ -259,6 +260,7 @@ export default function StabilityPoolStake({
                       chainId: chainId,
                       functionName: "deposit",
                       args: [parseUnits(amount, decimals)],
+                      gas: BigInt(5_000_000),
                     })
                   } else {
                     writeContract({

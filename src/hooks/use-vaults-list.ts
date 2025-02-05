@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import { useChainId } from "wagmi"
 
 import useApiUrl from "./use-api-url"
 
@@ -18,9 +19,13 @@ export type VaultList = {
 
 export default function useVaultsList() {
   const apiUrl = useApiUrl()
-
+  const chainId = useChainId()
   const [vaults, setVaults] = useState<VaultList[] | undefined>(undefined)
   const [vaultsTvl, setVaultsTvl] = useState<number | undefined>(undefined)
+  const [vaultsTvl945, setVaultsTvl945] = useState<number | undefined>(
+    undefined
+  )
+
   useEffect(() => {
     fetch(`${apiUrl}/vaults/overview`)
       .then((res) => res.json())
@@ -35,5 +40,25 @@ export default function useVaultsList() {
       })
   }, [apiUrl])
 
-  return { vaults: vaults, vaultsTvl: vaultsTvl, isLoading: !vaults }
+  useEffect(() => {
+    if (chainId === 945) {
+      fetch(`https://mainnet.zyntek.xyz/vaults/overview`)
+        .then((res) => res.json())
+        .then((data) => {
+          // Calculate vaults TVL
+          const vaultsTvl = data.reduce((sum: number, vault: VaultList) => {
+            const vaultTvl = parseFloat(vault.tvl) || 0
+            return sum + vaultTvl
+          }, 0)
+          setVaultsTvl945(vaultsTvl)
+        })
+    }
+  }, [apiUrl])
+
+  return {
+    vaults: vaults,
+    vaultsTvl: vaultsTvl,
+    vaultsTvl945: vaultsTvl945,
+    isLoading: !vaults,
+  }
 }

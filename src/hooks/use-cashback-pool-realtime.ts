@@ -123,8 +123,6 @@ export default function useCashBackPoolRealTime(
     },
   })
 
-  console.log(results.data, "results")
-
   let stake = results.data?.[0].result as bigint
   let rewards = results.data?.[1].result as bigint
   let totalRewards

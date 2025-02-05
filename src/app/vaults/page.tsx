@@ -34,6 +34,29 @@ import StatisticsCard from "@/components/ui/statistics-card"
 import StyledButton from "@/components/ui/styled-button"
 import TokenIcon from "@/components/ui/token-icon"
 
+const formatTVL = (tvl: string, collateralAddress: string) => {
+  // Convert to lowercase for comparison
+  const collateralLower = collateralAddress.toLowerCase()
+
+  // wTAO - 9 decimals
+  if (collateralLower === "0x3c7060c0e8903c4f5d91d756210b376e37687292") {
+    return parseFloat(tvl).toString()
+  }
+
+  // USDC - 6 decimals
+  if (collateralLower === "0x990cc7cc8181e6018e426b75ed1305174a9f5fa3") {
+    return (parseFloat(tvl) * 1000).toString()
+  }
+
+  // WETH - 18 decimals
+  if (collateralLower === "0x26b15cb1a26a324a4f4cbda032e18248cb70609b") {
+    return (parseFloat(tvl) / 1e9).toString()
+  }
+
+  // Fallback case - return original value
+  return tvl
+}
+
 export default function Vaults() {
   const { vaults, isLoading } = useVaultsList()
   const { statistics, isLoading: isLoadingStatistics } = useStatistics()
@@ -279,8 +302,6 @@ export default function Vaults() {
 
               const shortOwner = shortAddress(vaultItem.vaultOwner)
 
-              console.log(sortedVaults, "SORTED VAULTS")
-
               const title = (
                 <div className="flex w-full flex-row items-center justify-between py-3">
                   <div className="flex flex-wrap items-center justify-between space-x-4">
@@ -292,7 +313,9 @@ export default function Vaults() {
                         TVL
                       </div>
                       <div className="bg-clip-text text-lg font-semibold text-[#BAF7E9]">
-                        <FloatToCurrency>{vaultItem.tvl}</FloatToCurrency>
+                        <FloatToCurrency>
+                          {formatTVL(vaultItem.tvl, vaultItem.collaterals[0])}
+                        </FloatToCurrency>
                       </div>
                     </div>
                     {/* <Link

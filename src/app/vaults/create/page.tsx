@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import { useRouter } from "next/navigation"
 import {
   CircleDollarSignIcon,
   CircleFadingPlusIcon,
@@ -17,7 +18,12 @@ import {
   parseEther,
   parseUnits,
 } from "viem"
-import { useAccount, useWriteContract } from "wagmi"
+import {
+  useAccount,
+  usePublicClient,
+  useTransaction,
+  useWriteContract,
+} from "wagmi"
 
 import { MAX_ALLOWANCE, nativeWrappedTokens } from "@/config/blockchain"
 import useAbi from "@/hooks/use-abi"
@@ -44,6 +50,8 @@ export default function VaultCreate() {
   const vaultFactoryZapperAbi = useAbi("VaultFactoryZapper")
   const chainId = useInternalChainId()
   const { address } = useAccount()
+  const router = useRouter()
+  const publicClient = usePublicClient()
 
   const {
     data: hash,
@@ -95,6 +103,10 @@ export default function VaultCreate() {
     feePercentageHuman,
   } = useBorrowInfo(collateral, collaterals, collateralAmount, borrowAmount)
 
+  const { data: transaction } = useTransaction({
+    hash: txHash,
+  })
+
   useEffect(() => {
     if (
       collateral &&
@@ -128,7 +140,9 @@ export default function VaultCreate() {
 
   useEffect(() => {
     setTxHash(hash)
-    if (hash == undefined) setIsCreateTx(false)
+    if (hash == undefined) {
+      setIsCreateTx(false)
+    }
   }, [hash])
 
   useEffect(() => {
@@ -193,28 +207,6 @@ export default function VaultCreate() {
       setBorrowPercentageValue(percentage)
     }
   }, [borrowAmount, maxBorrow])
-
-  useEffect(() => {
-    if (error || isError) {
-      console.error("Transaction Error Details:", {
-        error,
-        errorMessage: error?.message,
-        errorCause: error?.cause,
-        callDetails: {
-          collateral,
-          collateralAmount: collateralAmount?.toString(),
-          borrowAmount: borrowAmount?.toString(),
-          contract: vaultFactoryZapperAbi.address,
-        },
-        fullError: JSON.stringify(
-          error,
-          (key, value) =>
-            typeof value === "bigint" ? value.toString() : value,
-          2
-        ),
-      })
-    }
-  }, [error, isError])
 
   return (
     <NextIntlClientProvider locale="en">
@@ -394,17 +386,6 @@ export default function VaultCreate() {
                     let realBorrowAmount = "0"
                     if (borrowAmount) realBorrowAmount = borrowAmount
 
-                    console.log("Debug Input Values:", {
-                      collateral,
-                      collateralAmount,
-                      decimals,
-                      realBorrowAmount,
-                      isApproved,
-                      balance,
-                      maxBorrow,
-                      healthFactorHuman,
-                    })
-
                     if (
                       collateral.toLowerCase() ==
                       nativeWrappedTokens[
@@ -424,8 +405,6 @@ export default function VaultCreate() {
                         chainId: chainId,
                         userAddress: address,
                       }
-
-                      console.log("Creating Native Vault with params:", params)
 
                       try {
                         writeContract({
@@ -465,11 +444,6 @@ export default function VaultCreate() {
                     }
 
                     if (!isApproved) {
-                      console.log("Approving token:", {
-                        token: collateral,
-                        spender: vaultFactoryZapperAbi.address,
-                        amount: MAX_ALLOWANCE.toString(),
-                      })
                       writeContract({
                         abi: erc20Abi,
                         address: collateral,
@@ -490,8 +464,6 @@ export default function VaultCreate() {
                         parsedCollateralAmount,
                         parsedBorrowAmount,
                       ]
-
-                      console.log("All arguments:", allArgs)
 
                       try {
                         writeContract({

@@ -26,7 +26,6 @@ import VaultActionsTab from "@/components/interactions/vault-actions-tab"
 
 export default function Vault({ params }: { params: { slug: string } }) {
   const { vault, isLoading } = useVault(params.slug, 5000)
-  console.log(vault, "VAULT")
   const { address } = useAccount()
   const router = useRouter()
   const { collaterals } = useCollaterals()
@@ -65,8 +64,6 @@ export default function Vault({ params }: { params: { slug: string } }) {
       ),
     }
   })
-
-  console.log(vault, "TVAAAA")
 
   return (
     <NextIntlClientProvider locale="en">
