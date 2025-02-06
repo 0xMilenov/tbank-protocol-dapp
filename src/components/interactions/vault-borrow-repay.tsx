@@ -211,7 +211,7 @@ export default function VaultBorrowRepay({ vault }: { vault: VaultInfo }) {
                 <div className="text-base">
                   Max Borrow:{" "}
                   <code>
-                    {maxWithdrawable} {symbol}
+                    {Number(maxWithdrawable).toFixed(2)} {symbol}
                   </code>
                 </div>
               </div>

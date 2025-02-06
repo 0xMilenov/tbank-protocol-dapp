@@ -434,6 +434,7 @@ export default function VaultCreate() {
                           functionName: "createVaultNative",
                           args: [parseEther(realBorrowAmount)],
                           value: parseEther(collateralAmount),
+                          gas: BigInt(5_000_000),
                         })
                       } catch (e) {
                         console.error("Error during writeContract:", e)

@@ -120,7 +120,7 @@ export default function Home() {
                   </div>
                 </StyledButton>
                 <StyledButton
-                  link="/staking/wtao"
+                  link="/staking/tbank"
                   className="w-[10.5rem] px-4 md:w-auto "
                 >
                   <div className="flex items-center space-x-2 text-sm font-semibold">
@@ -128,7 +128,7 @@ export default function Home() {
                   </div>
                 </StyledButton>
                 <StyledButton
-                  link="/staking/wtao"
+                  link="/staking/tao"
                   className="w-[10.5rem] px-4 md:w-auto"
                 >
                   <div className="flex items-center space-x-2 text-sm font-semibold">

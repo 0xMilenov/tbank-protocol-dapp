@@ -39,8 +39,8 @@ const formatTVL = (tvl: string, collateralAddress: string) => {
   const collateralLower = collateralAddress.toLowerCase()
 
   // wTAO - 9 decimals
-  if (collateralLower === "0x3c7060c0e8903c4f5d91d756210b376e37687292") {
-    return parseFloat(tvl).toString()
+  if (collateralLower === "0x214cdf0b79f3cc86b6b784d51ff985b66f9b647f") {
+    return (parseFloat(tvl) / 1e9).toString()
   }
 
   // USDC - 6 decimals

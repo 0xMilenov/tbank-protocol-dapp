@@ -54,7 +54,7 @@ export default function StabilityPool() {
             href={"/staking/wtao"}
             className="rounded-lg p-2 text-[#BAF7E9] opacity-80"
           >
-            Stake WTAO
+            {chainId === 1 ? "Stake WTAO" : "Stake TAO"}
           </Link>
         </div>
       </div>

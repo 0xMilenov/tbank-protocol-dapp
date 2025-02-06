@@ -162,7 +162,8 @@ export default function VaultCollateral({ vault }: { vault: VaultInfo }) {
               <div>
                 Max Deposit:{" "}
                 <code>
-                  {formatUnits(balance, decimals ?? 18)} {symbol}
+                  {Number(formatUnits(balance, decimals ?? 18)).toFixed(2)}{" "}
+                  {symbol}
                 </code>
               </div>
             </div>
@@ -239,10 +240,9 @@ export default function VaultCollateral({ vault }: { vault: VaultInfo }) {
                       abi: vaultFactoryAbi.abi,
                       address: vaultFactoryAbi.address,
                       chainId: chainId,
-                      functionName: "removeCollateral",
+                      functionName: "removeCollateralNative",
                       args: [
                         vault.address,
-                        collateral,
                         parseUnits(amount, decimals),
                         address,
                       ],
@@ -267,7 +267,7 @@ export default function VaultCollateral({ vault }: { vault: VaultInfo }) {
 
                 if (removeDisabled && amount && collateral) {
                   if (
-                    collateral.toLowerCase() ==
+                    collateral.toLowerCase() ===
                     nativeWrappedTokens[
                       chainId as keyof typeof nativeWrappedTokens
                     ].toLowerCase()

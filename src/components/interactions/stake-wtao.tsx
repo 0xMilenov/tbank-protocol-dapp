@@ -1,10 +1,13 @@
 import Link from "next/link"
 
+import useInternalChainId from "@/hooks/use-internal-chain-id"
+
 import CalendarComponent from "./calendar"
 import StakeInfo from "./wtao-stake-info"
 import WtaoStakingSection from "./wtao-staking-section"
 
 export default function StakeWtao() {
+  const chainId = useInternalChainId()
   return (
     <div className="flex w-full flex-col items-start justify-between md:flex-row md:items-start md:space-x-2 lg:space-x-4">
       <div className="absolute left-0 top-[5.75rem] flex w-full flex-col items-center justify-center gap-6 py-1 text-center">
@@ -28,7 +31,7 @@ export default function StakeWtao() {
             href={"/staking/wtao"}
             className="rounded-lg bg-white bg-opacity-[10%] px-2 py-[5px] text-[#BAF7E9] opacity-80"
           >
-            Stake WTAO
+            {chainId === 1 ? "Stake WTAO" : "Stake TAO"}
           </Link>
         </div>
       </div>
