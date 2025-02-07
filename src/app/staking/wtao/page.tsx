@@ -46,20 +46,14 @@ export default function StakeTao() {
                     Stake TAO
                   </Link>
                 </div>
-                <Link
-                  href="https://trustedstake.ai"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="overflow-hidden rounded-xl border-[0.5px] border-[#3FEAC1] border-opacity-20 bg-opacity-20 backdrop-blur-sm"
-                >
-                  <Image
-                    src={TrustedStake}
-                    alt="TrustedStake Platform"
-                    width={1000}
-                    height={600}
-                    className="transition-opacity hover:opacity-90"
-                  />
-                </Link>
+                <div className="rounded-xl border-[0.5px] border-[#3FEAC1] border-opacity-20 bg-opacity-20 p-8 backdrop-blur-sm">
+                  <h2 className="text-xl font-semibold text-[#BAF7E9]">
+                    Coming Soon
+                  </h2>
+                  <p className="mt-2 text-[#BAF7E9] opacity-80">
+                    TAO staking will be available shortly
+                  </p>
+                </div>
               </div>
             </>
           )}
