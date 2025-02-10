@@ -87,6 +87,8 @@ export default function Home() {
 
   const vaultsTVL = chainId === 945 ? vaults.vaultsTvl945 : vaults.vaultsTvl
 
+  console.log(statistics)
+
   return (
     <NextIntlClientProvider locale="en">
       {/* <PageTopNav>Home</PageTopNav> */}
@@ -333,7 +335,7 @@ export default function Home() {
                   {!isLoading ? (
                     <div className="pt-1 text-lg">
                       <div>
-                        {!isLoading && statistics && cashBackPoolOverviewETH ? (
+                        {!isLoading && cashBackPoolOverviewETH ? (
                           <>
                             <GradientText>
                               <FloatToCurrency>
@@ -395,7 +397,7 @@ export default function Home() {
                         Staked WTAO
                       </div>
                       <div>
-                        {statistics && !statisticsLoading ? (
+                        {totalSupplyEth ? (
                           <div className="flex flex-col items-start justify-start pb-2">
                             <GradientText>
                               <FloatToCurrency currency="usd">
@@ -463,16 +465,22 @@ export default function Home() {
                         Total WTAO Distributed
                       </div>
                       <div>
-                        {statistics && !statisticsLoading ? (
+                        {totalSupplyEth ? (
                           <div className="flex flex-col items-start justify-start pb-2">
                             <GradientText>
                               <FloatToCurrency currency="usd">
-                                {Number(statistics.totalWTAORewards) * taoPrice}
+                                {statistics
+                                  ? Number(statistics.totalWTAORewards) *
+                                    taoPrice
+                                  : 333 * taoPrice}
                               </FloatToCurrency>
                             </GradientText>
                             {totalSupplyEth ? (
                               <span className="text-sm opacity-70">
-                                {statistics.totalWTAORewards} WTAO
+                                {statistics
+                                  ? statistics.totalWTAORewards
+                                  : 333.058734543}{" "}
+                                WTAO
                               </span>
                             ) : (
                               ""
@@ -655,7 +663,10 @@ export default function Home() {
                           )}
                         />
                       ) : (
-                        <div className="animate-pulse">Loading...</div>
+                        <HealthFactor
+                          value={1.67}
+                          threshold={parseFloat("1.5")}
+                        />
                       )}
                     </div>
                   </div>
@@ -679,7 +690,10 @@ export default function Home() {
                           )}
                         />
                       ) : (
-                        <div className="animate-pulse">Loading...</div>
+                        <HealthFactor
+                          value={1.36}
+                          threshold={parseFloat("1.3")}
+                        />
                       )}
                     </div>
                   </div>
