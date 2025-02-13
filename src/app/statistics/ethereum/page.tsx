@@ -62,6 +62,8 @@ export default function Statistics() {
 
   // const TVL = multirewards.getTVL()
 
+  const lockedWETHLiquidity = 90000
+
   // let TVL: number
   useEffect(() => {
     if (totalSupplyNew && statistics && cashBackPoolOverview && prices) {
@@ -70,7 +72,8 @@ export default function Statistics() {
         parseFloat(cashBackPoolOverview.totalTBANKStakedHuman) *
           Number(tBankPrice) +
           (parseFloat(totalSupplyNew.toString()) * taoPrice) / 1e9 +
-          parseFloat(statistics.tvl)
+          parseFloat(statistics.tvl) +
+          lockedWETHLiquidity
       )
       setStakedWtao((parseFloat(totalSupplyNew.toString()) * taoPrice) / 1e9)
     }

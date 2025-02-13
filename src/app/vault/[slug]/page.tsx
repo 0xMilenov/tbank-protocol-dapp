@@ -123,7 +123,7 @@ export default function Vault({ params }: { params: { slug: string } }) {
                               {info.amount ?? 0}
                             </FloatToPrettyNumber>
                           </div>
-                          <div className="text-sm text-muted-foreground">
+                          <div className="hidden text-sm text-muted-foreground sm:block">
                             ~
                             <FloatToCurrency>
                               {info.valueInUsd ?? 0}

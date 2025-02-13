@@ -265,11 +265,14 @@ export default function Vaults() {
         <div
           className={cn(
             "mt-4 grid auto-cols-max grid-cols-1 gap-4 gap-y-4 md:grid-cols-2",
-            sortedVaults && sortedVaults.length === 1 ? "!grid-cols-1" : ""
+            sortedVaults && sortedVaults.length === 1 ? "!grid-cols-1" : "",
+            sortedVaults && sortedVaults.length === 0
+              ? "flex !grid-cols-1 justify-center"
+              : ""
           )}
         >
           {sortedVaults && sortedVaults.length === 0 && (
-            <StatisticsCard>
+            <StatisticsCard className="w-full max-w-[600px]">
               <div className="mb-8 mt-8 text-center">
                 Seems like you do not have any vaults yet. <br />
               </div>

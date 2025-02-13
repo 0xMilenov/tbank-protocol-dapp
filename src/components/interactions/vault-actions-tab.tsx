@@ -12,7 +12,7 @@ import VaultCollateral from "./vault-collateral"
 export default function VaultActionsTab({ vault }: { vault: VaultInfo }) {
   return (
     <div>
-      <div className="mt-4 flex flex-row items-start justify-center gap-4 text-sm">
+      <div className="mt-4 flex flex-col items-start justify-center gap-4 text-sm sm:flex-row">
         <StatisticsCard
           className="w-full"
           title="Collateral"

@@ -82,8 +82,6 @@ export default function useVaultRealTime(address: `0x${string}`) {
     },
   })
 
-  console.log(results.data, "tui ide")
-
   return {
     debt: results.data?.[0].result as bigint,
     vaultOwner: results.data?.[1].result,
