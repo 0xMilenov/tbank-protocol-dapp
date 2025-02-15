@@ -260,11 +260,7 @@ export default function Home() {
                         height={34}
                       />
                     </div>
-                    <div
-                      className="
-											text-lg text-[#BAF7E9]
-										"
-                    >
+                    <div className="text-lg text-[#BAF7E9]">
                       Redemptions Risk
                     </div>
                   </div>
@@ -276,7 +272,7 @@ export default function Home() {
                     ) : color === "text-yellow" ? (
                       <div className="text-yellow">Medium</div>
                     ) : (
-                      <div className="text-taolime">No risk</div>
+                      <div className="text-taolime">Low</div>
                     )}
                   </div>
                   <div className="flex items-center gap-2 text-[#BAF7E9]">
@@ -287,13 +283,7 @@ export default function Home() {
                       ) : color === "text-yellow" ? (
                         <div className="text-yellow">Soft peg</div>
                       ) : (
-                        <div>
-                          <div className="text-taolime">Strong peg</div>
-                          <div className="mt-2 text-xs text-muted-foreground">
-                            <sup>*</sup> When peg is strong, redemptions are
-                            disabled.
-                          </div>
-                        </div>
+                        <div className="text-yellow">Soft peg</div>
                       )}
                     </div>
                   </div>

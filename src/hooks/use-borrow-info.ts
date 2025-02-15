@@ -33,6 +33,7 @@ export default function useBorrowInfo(
   let maxBorrow = BigInt(0)
   let stableValue = BigInt(0)
   let mcr = BigInt(0)
+  let mlr = BigInt(0)
   let fee = BigInt(0)
   let feePercentage = BigInt(0)
   let netReceived = BigInt(0)
@@ -44,6 +45,7 @@ export default function useBorrowInfo(
     if (collateralBalance) {
       const decimalPrecision = parseEther("1")
       mcr = (decimalPrecision * BigInt(foundCollateral.mcr)) / BigInt(100)
+      mlr = (decimalPrecision * BigInt(foundCollateral.mlr)) / BigInt(100)
       stableValue =
         (parseUnits(foundCollateral.price, 18) *
           parseEther(collateralBalance)) /
@@ -56,8 +58,10 @@ export default function useBorrowInfo(
       fee = (borrowAmountBn * feePercentage) / decimalPrecision
       feePercentage = feePercentage * BigInt(100)
       netReceived = borrowAmountBn - fee
-      if (borrowAmountBn > BigInt(0))
-        healthFactor = (stableValue * decimalPrecision) / borrowAmountBn
+      if (borrowAmountBn > BigInt(0)) {
+        const mlrPercentage = (decimalPrecision * decimalPrecision) / mlr
+        healthFactor = (stableValue * mlrPercentage) / borrowAmountBn
+      }
     }
   }
 
