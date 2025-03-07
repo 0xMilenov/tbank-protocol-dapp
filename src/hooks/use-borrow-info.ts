@@ -41,6 +41,23 @@ export default function useBorrowInfo(
 
   const borrowAmountBn = parseEther(borrowAmount ?? "0")
 
+  console.log("useBorrowInfo debug:", {
+    foundCollateral: foundCollateral
+      ? {
+          address: foundCollateral.address,
+          tokenName: foundCollateral.tokenName,
+          mcr: foundCollateral.mcr,
+          mlr: foundCollateral.mlr,
+          price: foundCollateral.price,
+          borrowRate: foundCollateral.borrowRate,
+        }
+      : undefined,
+    collateral,
+    collateralBalance,
+    price: foundCollateral?.price,
+    mcr: foundCollateral?.mcr,
+  })
+
   if (foundCollateral && foundCollateral.price) {
     if (collateralBalance) {
       const decimalPrecision = parseEther("1")
@@ -54,6 +71,14 @@ export default function useBorrowInfo(
       if (foundCollateral.borrowRate) {
         feePercentage = parseEther(foundCollateral.borrowRate.toString())
       }
+
+      console.log("useBorrowInfo calculation:", {
+        decimalPrecision: decimalPrecision.toString(),
+        mcr: mcr.toString(),
+        mlr: mlr.toString(),
+        stableValue: stableValue.toString(),
+        maxBorrow: maxBorrow.toString(),
+      })
 
       fee = (borrowAmountBn * feePercentage) / decimalPrecision
       feePercentage = feePercentage * BigInt(100)

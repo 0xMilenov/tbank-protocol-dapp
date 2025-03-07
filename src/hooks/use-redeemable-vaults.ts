@@ -1,7 +1,9 @@
-import { apiUrls } from "@/config/blockchain";
-import { useChainId } from "wagmi";
-import useApiUrl from "./use-api-url";
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react"
+import { useChainId } from "wagmi"
+
+import { apiUrls } from "@/config/blockchain"
+
+import useApiUrl from "./use-api-url"
 
 /*
 [
@@ -28,35 +30,37 @@ import { useEffect, useState } from "react";
 */
 
 export type RedeemableVault = {
-    address: string;
-    debt: string;
-    debtHuman: string;
-    owner: string;
-    collateralAmount: string;
-    collateralAmountHuman: string;
-    collateralValue: string;
-    collateralValueHuman: string;
-    collateralToken: string;
-    collateralTokenSymbol: string;
-    maxReedemable: string;
-    maxReedemableHuman: string;
-    price: {
-        priceInWei: string;
-        priceHuman: string;
-    };
-    url: string;
-};
+  address: string
+  debt: string
+  debtHuman: string
+  owner: string
+  collateralAmount: string
+  collateralAmountHuman: string
+  collateralValue: string
+  collateralValueHuman: string
+  collateralToken: string
+  collateralTokenSymbol: string
+  maxReedemable: string
+  maxReedemableHuman: string
+  price: {
+    priceInWei: string
+    priceHuman: string
+  }
+  url: string
+}
 
 export default function useRedeemableVaults() {
-    const apiUrl = useApiUrl();
+  const apiUrl = useApiUrl()
 
-    const [redeemableVaults, setRedeemableVaults] = useState<RedeemableVault[] | undefined>(undefined);
+  const [redeemableVaults, setRedeemableVaults] = useState<
+    RedeemableVault[] | undefined
+  >(undefined)
 
-    useEffect(() => {
-        fetch(`${apiUrl}/redeemableVaults`)
-            .then((res) => res.json())
-            .then((data) => setRedeemableVaults(data));
-    }, [apiUrl]);
+  useEffect(() => {
+    fetch(`${apiUrl}/redeemableVaults`)
+      .then((res) => res.json())
+      .then((data) => setRedeemableVaults(data))
+  }, [apiUrl])
 
-    return { redeemableVaults, isLoading: !redeemableVaults }
+  return { redeemableVaults, isLoading: !redeemableVaults }
 }

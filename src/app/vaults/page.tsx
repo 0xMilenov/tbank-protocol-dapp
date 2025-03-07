@@ -316,9 +316,7 @@ export default function Vaults() {
                         TVL
                       </div>
                       <div className="bg-clip-text text-lg font-semibold text-[#BAF7E9]">
-                        <FloatToCurrency>
-                          {formatTVL(vaultItem.tvl, vaultItem.collaterals[0])}
-                        </FloatToCurrency>
+                        <FloatToCurrency>{vaultItem.tvl}</FloatToCurrency>
                       </div>
                     </div>
                     {/* <Link

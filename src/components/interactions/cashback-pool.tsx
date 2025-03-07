@@ -57,8 +57,8 @@ export default function CashbackPool() {
   const TBANK_STAKING_ADDRESS =
     chainId === 1 || chainId === undefined
       ? "0xAc9a52Dfe26Cf3b8Bca4CcFb328000E19A586B69"
-      : chainId === 945
-        ? "0x6a023fd7bd14EF797b33bf95e5f9991f3cDe51B9"
+      : chainId === 964
+        ? "0x6654Fb1da6A606e75bCb22d2848E82508cF48207"
         : "0xAc9a52Dfe26Cf3b8Bca4CcFb328000E19A586B69"
 
   const TBANK_STAKING_ABI = [

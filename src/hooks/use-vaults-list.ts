@@ -22,7 +22,7 @@ export default function useVaultsList() {
   const chainId = useChainId()
   const [vaults, setVaults] = useState<VaultList[] | undefined>(undefined)
   const [vaultsTvl, setVaultsTvl] = useState<number | undefined>(undefined)
-  const [vaultsTvl945, setVaultsTvl945] = useState<number | undefined>(
+  const [vaultsTvl964, setVaultsTvl964] = useState<number | undefined>(
     undefined
   )
 
@@ -41,7 +41,7 @@ export default function useVaultsList() {
   }, [apiUrl])
 
   useEffect(() => {
-    if (chainId === 945) {
+    if (chainId === 964) {
       fetch(`https://mainnet.zyntek.xyz/vaults/overview`)
         .then((res) => res.json())
         .then((data) => {
@@ -50,7 +50,7 @@ export default function useVaultsList() {
             const vaultTvl = parseFloat(vault.tvl) || 0
             return sum + vaultTvl
           }, 0)
-          setVaultsTvl945(vaultsTvl)
+          setVaultsTvl964(vaultsTvl)
         })
     }
   }, [apiUrl])
@@ -58,7 +58,7 @@ export default function useVaultsList() {
   return {
     vaults: vaults,
     vaultsTvl: vaultsTvl,
-    vaultsTvl945: vaultsTvl945,
+    vaultsTvl964: vaultsTvl964,
     isLoading: !vaults,
   }
 }

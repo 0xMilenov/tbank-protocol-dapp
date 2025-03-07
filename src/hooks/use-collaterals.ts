@@ -34,30 +34,18 @@ export default function useCollaterals() {
     fetch(`${apiUrl}/collaterals`)
       .then((res) => res.json())
       .then(async (data) => {
-        let processedCollaterals
-        if (chainId === 945) {
-          // For Subtensor chain (945), use the fixed price
-          processedCollaterals = data.map((collateral: Collateral) => ({
+        // Fetch prices from API for all chains
+        const pricePromises = data.map(async (collateral: Collateral) => {
+          const price = await fetch(
+            `${apiUrl}/collaterals/price/${collateral.address}`
+          ).then((res) => res.json())
+          return {
             ...collateral,
-            price: collateral.fixedPrice,
-          }))
-        } else if (chainId === 1) {
-          // For chain ID 1, fetch prices from API
-          const pricePromises = data.map(async (collateral: Collateral) => {
-            const price = await fetch(
-              `${apiUrl}/collaterals/price/${collateral.address}`
-            ).then((res) => res.json())
-            return {
-              ...collateral,
-              price: price.priceHuman,
-            }
-          })
-          processedCollaterals = await Promise.all(pricePromises)
-        } else {
-          // Handle unsupported chain IDs
-          throw new Error(`Unsupported chain ID: ${chainId}`)
-        }
-
+            price: price.priceHuman,
+          }
+        })
+        const processedCollaterals = await Promise.all(pricePromises)
+        console.log("Collaterals loaded:", processedCollaterals)
         setCollaterals(processedCollaterals)
         setIsLoading(false)
       })

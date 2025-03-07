@@ -256,7 +256,7 @@ export default function CashbackPoolStake({
                   if (addDisabled && amount && collateral) {
                     console.log("Withdrawing")
                     console.log(chainId)
-                    if (chainId === 1 || chainId === 945) {
+                    if (chainId === 1 || chainId === 964) {
                       writeContract({
                         abi: tbankStakingAbi.abi,
                         address: tbankStakingAbi.address,

@@ -22,7 +22,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover"
 const chainMeta: Record<number, any> = {
   1: { image: ETHLogo, shortName: "ETH" },
   42161: { image: ARBLogo, shortName: "ARB" },
-  945: { image: TAO, shortName: "TAO" },
+  964: { image: TAO, shortName: "TAO" },
 }
 
 export const ChainSwitcher = () => {

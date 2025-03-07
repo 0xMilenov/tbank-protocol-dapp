@@ -15,7 +15,7 @@ const metadata = {
 }
 
 export const subtensor: Chain = {
-  id: 945,
+  id: 964,
   name: "Subtensor",
   nativeCurrency: {
     decimals: 18,
@@ -24,16 +24,16 @@ export const subtensor: Chain = {
   },
   rpcUrls: {
     default: {
-      http: ["https://evm-testnet.dev.opentensor.ai"],
+      http: ["https://lite.chain.opentensor.ai"],
     },
     public: {
-      http: ["https://evm-testnet.dev.opentensor.ai"],
+      http: ["https://lite.chain.opentensor.ai"],
     },
   },
   blockExplorers: {
     default: {
       name: "Subtensor Explorer",
-      url: "https://evm-testscan.dev.opentensor.ai",
+      url: "https://taostats.io/",
     },
   },
 }
@@ -58,7 +58,7 @@ export const config = defaultWagmiConfig({
         batch: true,
       }
     ),
-    [subtensor.id]: http("https://evm-testnet.dev.opentensor.ai", {
+    [subtensor.id]: http("https://lite.chain.opentensor.ai", {
       batch: true,
     }),
   },
@@ -66,17 +66,17 @@ export const config = defaultWagmiConfig({
 
 export const apiUrls = {
   1: "https://mainnet.zyntek.xyz",
-  945: "https://subtensor.zyntek.xyz",
+  964: "https://subtensor.zyntek.xyz",
 }
 
 export const explorerUrls = {
-  1: "https://etherscan.io/",
-  945: "https://evm-testscan.dev.opentensor.ai/tx/",
+  1: "https://etherscan.io/tx/",
+  964: "https://taostats.io/evm/tx/",
 }
 
 export const nativeWrappedTokens = {
   1: "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
-  945: "0x214cDf0b79f3CC86b6B784D51ff985B66f9B647F",
+  964: "0xd4eAB5857154Bff5964437a1a899C29b33FA1271",
 }
 
 export const ADDRESS_ZERO = "0x0000000000000000000000000000000000000000"
@@ -89,16 +89,16 @@ export const stakingTokenByChainId = {
   // eth
   1: "0x77E06c9eCCf2E797fd462A92B6D7642EF85b0A44",
   // subtensor
-  945: "0x86D20AB6957686Ba7b0Bf8f8329acE16F2B28c03",
+  964: "0x921B8Bd4bFa28d9462e7554AdB67eeE78368EE87",
 }
 export const multiRewardsByChainId = {
   // eth
   1: "0x3E0858F65aBF8606103f2c6B98138E4208cC795B",
-  // subtensor
-  945: "0x6a023fd7bd14EF797b33bf95e5f9991f3cDe51B9",
+  // subtensor -- tbank staking
+  964: "0x6654Fb1da6A606e75bCb22d2848E82508cF48207",
 }
 
 export enum AllowedChainIds {
   Ethereum = 1,
-  Subtensor = 945,
+  Subtensor = 964,
 }

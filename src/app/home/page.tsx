@@ -85,7 +85,7 @@ export default function Home() {
         ? "text-red"
         : "text-yellow"
 
-  const vaultsTVL = chainId === 945 ? vaults.vaultsTvl945 : vaults.vaultsTvl
+  const vaultsTVL = chainId === 964 ? vaults.vaultsTvl964 : vaults.vaultsTvl
 
   console.log(statistics)
 

@@ -103,6 +103,25 @@ export default function VaultCreate() {
     feePercentageHuman,
   } = useBorrowInfo(collateral, collaterals, collateralAmount, borrowAmount)
 
+  // Add debug logs
+  useEffect(() => {
+    console.log("Debug info:", {
+      collateral,
+      collaterals,
+      collateralAmount,
+      maxBorrow: maxBorrow.toString(),
+      maxBorrowHuman,
+      stableValueHuman,
+    })
+  }, [
+    collateral,
+    collaterals,
+    collateralAmount,
+    maxBorrow,
+    maxBorrowHuman,
+    stableValueHuman,
+  ])
+
   const { data: transaction } = useTransaction({
     hash: txHash,
   })
@@ -226,6 +245,7 @@ export default function VaultCreate() {
               className="w-full"
               value={collateral}
               onValueChange={(value) => {
+                console.log("Collateral selected:", value)
                 setCollateral(value as `0x${string}`)
               }}
             />

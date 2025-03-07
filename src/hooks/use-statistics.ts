@@ -60,8 +60,8 @@ export default function useStatistics(chainId: number | undefined = undefined) {
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
-    // Skip API call for chain 945
-    if (chainId === 945) {
+    // Skip API call for chain 964 for now
+    if (chainId === 964) {
       setIsLoading(false)
       return
     }
