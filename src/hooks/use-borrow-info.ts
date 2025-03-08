@@ -41,22 +41,22 @@ export default function useBorrowInfo(
 
   const borrowAmountBn = parseEther(borrowAmount ?? "0")
 
-  console.log("useBorrowInfo debug:", {
-    foundCollateral: foundCollateral
-      ? {
-          address: foundCollateral.address,
-          tokenName: foundCollateral.tokenName,
-          mcr: foundCollateral.mcr,
-          mlr: foundCollateral.mlr,
-          price: foundCollateral.price,
-          borrowRate: foundCollateral.borrowRate,
-        }
-      : undefined,
-    collateral,
-    collateralBalance,
-    price: foundCollateral?.price,
-    mcr: foundCollateral?.mcr,
-  })
+  // console.log("useBorrowInfo debug:", {
+  //   foundCollateral: foundCollateral
+  //     ? {
+  //         address: foundCollateral.address,
+  //         tokenName: foundCollateral.tokenName,
+  //         mcr: foundCollateral.mcr,
+  //         mlr: foundCollateral.mlr,
+  //         price: foundCollateral.price,
+  //         borrowRate: foundCollateral.borrowRate,
+  //       }
+  //     : undefined,
+  //   collateral,
+  //   collateralBalance,
+  //   price: foundCollateral?.price,
+  //   mcr: foundCollateral?.mcr,
+  // })
 
   if (foundCollateral && foundCollateral.price) {
     if (collateralBalance) {

@@ -103,25 +103,6 @@ export default function VaultCreate() {
     feePercentageHuman,
   } = useBorrowInfo(collateral, collaterals, collateralAmount, borrowAmount)
 
-  // Add debug logs
-  useEffect(() => {
-    console.log("Debug info:", {
-      collateral,
-      collaterals,
-      collateralAmount,
-      maxBorrow: maxBorrow.toString(),
-      maxBorrowHuman,
-      stableValueHuman,
-    })
-  }, [
-    collateral,
-    collaterals,
-    collateralAmount,
-    maxBorrow,
-    maxBorrowHuman,
-    stableValueHuman,
-  ])
-
   const { data: transaction } = useTransaction({
     hash: txHash,
   })
@@ -395,13 +376,14 @@ export default function VaultCreate() {
                   (collateralAmount !== undefined &&
                     parseEther(collateralAmount) == BigInt(0))
                 }
-                onClick={() => {
+                onClick={async () => {
                   if (
                     collateral &&
                     collateralAmount &&
                     decimals &&
                     vaultFactoryZapperAbi.abi &&
-                    vaultFactoryZapperAbi.address
+                    vaultFactoryZapperAbi.address &&
+                    publicClient
                   ) {
                     let realBorrowAmount = "0"
                     if (borrowAmount) realBorrowAmount = borrowAmount
@@ -412,22 +394,104 @@ export default function VaultCreate() {
                         chainId as keyof typeof nativeWrappedTokens
                       ].toLowerCase()
                     ) {
-                      const params = {
-                        borrowAmount: {
-                          raw: realBorrowAmount,
-                          parsed: parseEther(realBorrowAmount).toString(),
-                        },
-                        collateralAmount: {
-                          raw: collateralAmount,
-                          parsed: parseEther(collateralAmount).toString(),
-                        },
-                        contractAddress: vaultFactoryZapperAbi.address,
-                        chainId: chainId,
-                        userAddress: address,
+                      console.log(
+                        "Attempting native vault creation with params:",
+                        {
+                          borrowAmount: realBorrowAmount,
+                          collateralAmount,
+                          chainId,
+                          nativeWrappedToken:
+                            nativeWrappedTokens[
+                              chainId as keyof typeof nativeWrappedTokens
+                            ],
+                          collateral,
+                          vaultFactoryAddress: vaultFactoryZapperAbi.address,
+                          userAddress: address,
+                        }
+                      )
+
+                      // Validate inputs
+                      if (
+                        !collateralAmount ||
+                        parseEther(collateralAmount) === BigInt(0)
+                      ) {
+                        console.error(
+                          "Invalid collateral amount:",
+                          collateralAmount
+                        )
+                        return
+                      }
+
+                      if (
+                        !realBorrowAmount ||
+                        parseEther(realBorrowAmount) === BigInt(0)
+                      ) {
+                        console.error(
+                          "Invalid borrow amount:",
+                          realBorrowAmount
+                        )
+                        return
                       }
 
                       try {
-                        writeContract({
+                        console.log(
+                          "Initiating writeContract for native vault..."
+                        )
+
+                        // First estimate gas
+                        const gasEstimate =
+                          await publicClient.estimateContractGas({
+                            abi: [
+                              {
+                                inputs: [
+                                  {
+                                    internalType: "uint256",
+                                    name: "_borrowAmount",
+                                    type: "uint256",
+                                  },
+                                ],
+                                name: "createVaultNative",
+                                outputs: [
+                                  {
+                                    internalType: "address",
+                                    name: "_vault",
+                                    type: "address",
+                                  },
+                                ],
+                                stateMutability: "payable",
+                                type: "function",
+                              },
+                            ],
+                            address: vaultFactoryZapperAbi.address,
+                            functionName: "createVaultNative",
+                            args: [parseEther(realBorrowAmount)],
+                            value: parseEther(collateralAmount),
+                            account: address,
+                          })
+
+                        console.log("Estimated gas:", gasEstimate.toString())
+
+                        // Check if user has enough native tokens for collateral + gas
+                        const balance = await publicClient.getBalance({
+                          address: address!,
+                        })
+
+                        const requiredAmount =
+                          parseEther(collateralAmount) + gasEstimate
+                        console.log(
+                          "Required amount (collateral + gas):",
+                          requiredAmount.toString()
+                        )
+                        console.log("User balance:", balance.toString())
+
+                        if (balance < requiredAmount) {
+                          console.error(
+                            "Insufficient native token balance for collateral + gas"
+                          )
+                          return
+                        }
+
+                        const tx = writeContract({
                           abi: [
                             {
                               inputs: [
@@ -454,10 +518,41 @@ export default function VaultCreate() {
                           functionName: "createVaultNative",
                           args: [parseEther(realBorrowAmount)],
                           value: parseEther(collateralAmount),
-                          gas: BigInt(5_000_000),
+                          gas: (gasEstimate * BigInt(120)) / BigInt(100), // Add 20% buffer
                         })
+
+                        if (tx === undefined) {
+                          console.error(
+                            "Transaction was rejected or failed to initiate"
+                          )
+                          return
+                        }
+
+                        console.log(
+                          "writeContract call initiated successfully:",
+                          tx
+                        )
                       } catch (e) {
-                        console.error("Error during writeContract:", e)
+                        console.error(
+                          "Detailed error during native vault creation:",
+                          {
+                            error: e,
+                            errorMessage:
+                              e instanceof Error ? e.message : "Unknown error",
+                            errorStack:
+                              e instanceof Error ? e.stack : undefined,
+                            chainId,
+                            collateral,
+                            nativeWrappedToken:
+                              nativeWrappedTokens[
+                                chainId as keyof typeof nativeWrappedTokens
+                              ],
+                            collateralAmount,
+                            borrowAmount: realBorrowAmount,
+                            userAddress: address,
+                            vaultFactoryAddress: vaultFactoryZapperAbi.address,
+                          }
+                        )
                       }
 
                       setIsCreateTx(true)

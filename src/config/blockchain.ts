@@ -14,6 +14,9 @@ const metadata = {
   icons: ["https://app.taobank.ai/logo.png"],
 }
 
+const ONFINALITY_API_KEY = process.env.NEXT_PUBLIC_ONFINALITY_API_KEY
+const SUBTENSOR_RPC_URL = `https://bittensor-finney.api.onfinality.io/rpc?apikey=${ONFINALITY_API_KEY}`
+
 export const subtensor: Chain = {
   id: 964,
   name: "Subtensor",
@@ -24,10 +27,10 @@ export const subtensor: Chain = {
   },
   rpcUrls: {
     default: {
-      http: ["https://lite.chain.opentensor.ai"],
+      http: [SUBTENSOR_RPC_URL],
     },
     public: {
-      http: ["https://lite.chain.opentensor.ai"],
+      http: [SUBTENSOR_RPC_URL],
     },
   },
   blockExplorers: {
@@ -58,7 +61,7 @@ export const config = defaultWagmiConfig({
         batch: true,
       }
     ),
-    [subtensor.id]: http("https://lite.chain.opentensor.ai", {
+    [subtensor.id]: http(SUBTENSOR_RPC_URL, {
       batch: true,
     }),
   },
