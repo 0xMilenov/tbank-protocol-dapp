@@ -36,20 +36,10 @@ import TokenIcon from "@/components/ui/token-icon"
 
 const formatTVL = (tvl: string, collateralAddress: string) => {
   // Convert to lowercase for comparison
-  const collateralLower = collateralAddress.toLowerCase()
+  const collateralLower = collateralAddress?.toLowerCase()
 
-  // wTAO - 9 decimals
-  if (collateralLower === "0x214cdf0b79f3cc86b6b784d51ff985b66f9b647f") {
-    return (parseFloat(tvl) / 1e9).toString()
-  }
-
-  // USDC - 6 decimals
-  if (collateralLower === "0x990cc7cc8181e6018e426b75ed1305174a9f5fa3") {
-    return (parseFloat(tvl) * 1000).toString()
-  }
-
-  // WETH - 18 decimals
-  if (collateralLower === "0x26b15cb1a26a324a4f4cbda032e18248cb70609b") {
+  // wTAO - 18 decimals
+  if (collateralLower === "0xd4eab5857154bff5964437a1a899c29b33fa1271") {
     return (parseFloat(tvl) / 1e9).toString()
   }
 
@@ -316,7 +306,9 @@ export default function Vaults() {
                         TVL
                       </div>
                       <div className="bg-clip-text text-lg font-semibold text-[#BAF7E9]">
-                        <FloatToCurrency>{vaultItem.tvl}</FloatToCurrency>
+                        <FloatToCurrency>
+                          {formatTVL(vaultItem.tvl, vaultItem.collaterals[0])}
+                        </FloatToCurrency>
                       </div>
                     </div>
                     {/* <Link
