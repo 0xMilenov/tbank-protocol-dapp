@@ -74,7 +74,7 @@ export const apiUrls = {
 
 export const explorerUrls = {
   1: "https://etherscan.io/tx/",
-  964: "https://taostats.io/hash/tx/",
+  964: "https://evm.taostats.io/tx/",
 }
 
 export const nativeWrappedTokens = {
