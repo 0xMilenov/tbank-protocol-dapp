@@ -84,9 +84,8 @@ export default function RootLayout({ children }: RootLayoutProps) {
             ></div>
             <div className="flex min-h-screen flex-col">
               <div className="w-full bg-blue-600 px-3 py-2 text-center text-sm font-medium text-white">
-                ⚠️ There is an issue affecting the TBANK Staking
-                contract(&apos;Rewards&apos;), please unstake and wait for V2.
-                Please read this announcement inside{" "}
+                ⚠️ TBANK Staking V2 is now live. Please read the announcement
+                inside{" "}
                 <a
                   href="https://t.me/taobnk"
                   target="_blank"
