@@ -25,7 +25,7 @@ import TokenIcon from "../ui/token-icon"
 import CashbackPoolStake from "./cashback-pool-stake"
 import StabilityPoolStake from "./stability-pool-stake"
 
-const TBANK_STAKING_ADDRESS = "0xAc9a52Dfe26Cf3b8Bca4CcFb328000E19A586B69"
+const TBANK_STAKING_ADDRESS = "0xfb1c814370E85b8097e8B4373d3397bf08388Dac"
 const TBANK_STAKING_ABI = [
   {
     inputs: [],
@@ -56,10 +56,10 @@ export default function CashbackPool() {
 
   const TBANK_STAKING_ADDRESS =
     chainId === 1 || chainId === undefined
-      ? "0xAc9a52Dfe26Cf3b8Bca4CcFb328000E19A586B69"
+      ? "0xfb1c814370E85b8097e8B4373d3397bf08388Dac"
       : chainId === 964
         ? "0x6654Fb1da6A606e75bCb22d2848E82508cF48207"
-        : "0xAc9a52Dfe26Cf3b8Bca4CcFb328000E19A586B69"
+        : "0xfb1c814370E85b8097e8B4373d3397bf08388Dac"
 
   const TBANK_STAKING_ABI = [
     {
@@ -146,7 +146,7 @@ export default function CashbackPool() {
                     ).toString()}
                   </FloatToPrettyNumber>
                 ) : (
-                  <FloatToPrettyNumber>35308</FloatToPrettyNumber>
+                  <FloatToPrettyNumber>0</FloatToPrettyNumber>
                 )}
               </div>
               <div>

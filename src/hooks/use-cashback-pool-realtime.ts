@@ -65,10 +65,10 @@ export default function useCashBackPoolRealTime(
 
   const STAKING_CONTRACT_ADDRESS =
     chainId === 1 || chainId === undefined
-      ? "0xAc9a52Dfe26Cf3b8Bca4CcFb328000E19A586B69"
+      ? "0xfb1c814370E85b8097e8B4373d3397bf08388Dac"
       : chainId === 964
         ? "0x6654Fb1da6A606e75bCb22d2848E82508cF48207"
-        : "0xAc9a52Dfe26Cf3b8Bca4CcFb328000E19A586B69"
+        : "0xfb1c814370E85b8097e8B4373d3397bf08388Dac"
 
   const results = useReadContracts({
     contracts: [

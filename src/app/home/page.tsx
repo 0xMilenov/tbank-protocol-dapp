@@ -574,7 +574,7 @@ export default function Home() {
                                 <FloatToCurrency>
                                   {parseFloat(
                                     cashBackPoolOverviewETH.totalTBANKStakedHuman
-                                  ) * tBankPrice || 473504.344}
+                                  ) * tBankPrice}
                                 </FloatToCurrency>
                               </GradientText>
                               <span className="text-sm opacity-70">
