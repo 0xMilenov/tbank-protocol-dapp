@@ -29,7 +29,7 @@ export default function CalendarComponent() {
     taoPrice
   )
   const millisecondsInADay = 24 * 60 * 60 * 1000
-  const nextDateHardcoded = new Date("2025-04-03")
+  const nextDateHardcoded = new Date("2025-05-04")
 
   const getEpoch = (date: Date) => {
     const startingDate = new Date("2024-16-19")
@@ -49,12 +49,12 @@ export default function CalendarComponent() {
       description=""
     >
       <p className="flex flex-col items-start gap-1 py-2 text-sm text-muted-foreground">
-        <span> - Rewards are distributed every ~10 days</span>
+        <span> - Rewards are distributed every ~20 days</span>
         <span>
           - Withdrawals are subject to a withdraw queue (usually 2-3 days)
         </span>
         <span className="text-taolime">
-          - Next rewards distribution for epoch 33{" "}
+          - Next rewards distribution for epoch 35{" "}
           {getEpoch(nextDateHardcoded) + 5 || ""}:{" "}
           {new Date(nextDateHardcoded).toDateString() || ""}
         </span>
