@@ -83,7 +83,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
               }}
             ></div>
             <div className="flex min-h-screen flex-col">
-              <div className="w-full bg-blue-600 px-3 py-2 text-center text-sm font-medium text-white">
+              {/* <div className="w-full bg-blue-600 px-3 py-2 text-center text-sm font-medium text-white">
                 ⚠️ TBANK Staking V2 is now live. Please read the announcement
                 inside{" "}
                 <a
@@ -95,8 +95,8 @@ export default function RootLayout({ children }: RootLayoutProps) {
                   our telegram
                 </a>
                 .
-              </div>
-              <div className="-mt-4">
+              </div> */}
+              <div className="mt-0">
                 <Header />
               </div>
               <div className="flex flex-1">
