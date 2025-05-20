@@ -42,6 +42,7 @@ import TokenIcon from "@/components/ui/token-icon"
 
 import Loading from "../vaults/loading"
 
+// Reskinnin Home page for TrustedStake
 export default function Home() {
   const { prices, isLoading } = usePrices()
   const { statistics, isLoading: statisticsLoading } = useStatistics(1)
