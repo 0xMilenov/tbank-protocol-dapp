@@ -7,7 +7,7 @@
 import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import TbankLogo from "@/assets/logo.svg"
+import TbankLogo from "@/assets/trustedstakelogo.jpg"
 import { Menu } from "lucide-react"
 import { erc20Abi } from "viem"
 import { useAccount, useReadContract } from "wagmi"
@@ -36,7 +36,7 @@ export function HeaderNav() {
 
   return (
     <div className="header-wrappeer bg-transparent pb-px pt-1 shadow-2xl">
-      <div className="absolute top-[5rem] h-[1px] w-full bg-[#3FEAC1] opacity-20"></div>
+      <div className="absolute top-[5rem] h-[1px] w-full bg-[#4169E1] opacity-20"></div>
       <header className="w-full bg-transparent py-4">
         <div className="container flex items-center justify-evenly px-2 sm:px-4">
           <div className="mr-1 flex-none items-center sm:mr-5 md:hidden">
@@ -55,15 +55,16 @@ export function HeaderNav() {
           </div>
           <div className="flex flex-1 items-center space-x-4 md:flex-initial">
             <Link
-              className="flex items-center space-x-2 font-bold max-sm:mr-2"
+              className="flex items-center space-x-2 text-lg font-bold max-sm:mr-2 sm:text-2xl"
               href="/"
             >
-              <Image src={TbankLogo} alt="TaoBank" width={120} height={58} />
+              <Image src={TbankLogo} alt="TaoBank" width={50} height={50} />
+              <span className="font-bold">TrustedStake Lend</span>
             </Link>
           </div>
           <div className="hidden grow items-center justify-center md:flex">
             <div
-              className="flex rounded-xl border-[0.5px] border-[#3FEAC1]
+              className="flex rounded-xl border-[0.5px] border-[#4169E1]
 						border-opacity-20 bg-opacity-20 px-2 py-1 backdrop-blur-sm lg:absolute lg:left-[50%] lg:translate-x-[-50%]"
             >
               <SidebarDesktop />

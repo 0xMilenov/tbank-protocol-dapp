@@ -88,7 +88,7 @@ export default function Vault({ params }: { params: { slug: string } }) {
           )}
         </div>
       </PageTopNav> */}
-      <div className="container items-center p-10 text-sm text-taolime">
+      <div className="text-royalblue container items-center p-10 text-sm">
         {vault && (
           <>
             <div className="grid auto-rows-max grid-cols-2 gap-4 lg:grid-cols-4	">
@@ -155,7 +155,7 @@ export default function Vault({ params }: { params: { slug: string } }) {
                 <FloatToCurrency>{vault.redemptionThreshold}</FloatToCurrency>
               </StatisticsCard>
               <StatisticsCard title="Fee">
-                <div className="text-lime-700">0.50%</div>
+                <div className="text-royalblue">0.50%</div>
               </StatisticsCard>
             </div>
             <div className="mt-4">

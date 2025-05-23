@@ -5,7 +5,7 @@ export default function GradientText({
 }) {
   return (
     <span
-      className={`inline-block bg-gradient-to-r from-taolime/60 via-taolime/80 to-taolime/90 bg-clip-text font-bold text-transparent`}
+      className={`from-royalblue/60 via-royalblue/80 to-royalblue/90 inline-block bg-gradient-to-r bg-clip-text font-bold text-transparent`}
     >
       {children}
     </span>

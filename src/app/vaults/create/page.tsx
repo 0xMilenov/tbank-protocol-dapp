@@ -215,7 +215,7 @@ export default function VaultCreate() {
       </PageTopNav>
 
       <div className="container flex items-center justify-center p-2 text-sm sm:p-10">
-        <div className="mt-4 max-w-[640px] flex-1 rounded-lg bg-gradient-to-tr from-taolime to-transparent p-px shadow-2xl">
+        <div className="from-royalblue mt-4 max-w-[640px] flex-1 rounded-lg bg-gradient-to-tr to-transparent p-px shadow-2xl">
           <div className="rounded-lg bg-deepblue p-2 sm:p-10">
             <div className="mb-1">
               <Label className="text-muted-foreground">Select collateral</Label>
@@ -252,7 +252,7 @@ export default function VaultCreate() {
                 />
                 {balance !== undefined && (
                   <div
-                    className="flex cursor-pointer items-center justify-end space-x-2 text-pretty text-muted-foreground text-taolime transition-all duration-200 ease-in hover:text-lime-500"
+                    className="text-royalblue hover:text-royalblue flex cursor-pointer items-center justify-end space-x-2 text-pretty text-muted-foreground transition-all duration-200 ease-in"
                     onClick={() => {
                       setIsDepositSliderActive(true)
 
@@ -313,7 +313,7 @@ export default function VaultCreate() {
                   {balance !== undefined && (
                     <>
                       <div
-                        className="flex cursor-pointer items-center justify-end space-x-2 text-pretty text-muted-foreground text-taolime transition-all duration-200 ease-in hover:text-lime-500"
+                        className="text-royalblue hover:text-royalblue flex cursor-pointer items-center justify-end space-x-2 text-pretty text-muted-foreground transition-all duration-200 ease-in"
                         onClick={() => {
                           setIsBorrowSliderActive(true)
                           setBorrowPercentageValue(100)

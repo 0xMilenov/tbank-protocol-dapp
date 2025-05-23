@@ -36,23 +36,23 @@ export default function StabilityPool() {
       <div className="absolute left-0 top-[5.75rem] flex w-full flex-col items-center justify-center gap-6 py-1 text-center">
         <div
           className="flex items-center justify-center
-					rounded-xl border-[0.5px] border-[#3FEAC1] border-opacity-20 bg-opacity-20 px-2 py-[4px] backdrop-blur-sm"
+					rounded-xl border-[0.5px] border-[#4169E1] border-opacity-20 bg-opacity-20 px-2 py-[4px] backdrop-blur-sm"
         >
           <Link
             href={"/staking/tao"}
-            className="rounded-lg bg-white bg-opacity-[10%] px-2 py-[5px] text-[#BAF7E9] opacity-80"
+            className="rounded-lg bg-white bg-opacity-[10%] px-2 py-[5px] text-[#4169E1] opacity-80"
           >
             Stake taoUSD
           </Link>
-          <Link
+          {/* <Link
             href={"/staking/tbank"}
-            className="rounded-lg p-2 text-[#BAF7E9] opacity-80"
+            className="rounded-lg p-2 text-[#4169E1] opacity-80"
           >
             Stake TBANK
-          </Link>
+          </Link> */}
           <Link
             href={"/staking/wtao"}
-            className="rounded-lg p-2 text-[#BAF7E9] opacity-80"
+            className="rounded-lg p-2 text-[#4169E1] opacity-80"
           >
             {chainId === 1 ? "Stake WTAO" : "Stake TAO"}
           </Link>
@@ -63,13 +63,13 @@ export default function StabilityPool() {
         <StatisticsCard className="w-full">
           <div className="flex w-full flex-row items-center justify-between py-1">
             <div className="flex flex-col items-start">
-              <div className="text-xl text-[#BAF7E9]">Statistics</div>
-              <div className="text-pretty text-xs text-[#BAF7E9] opacity-60">
+              <div className="text-xl text-[#4169E1]">Statistics</div>
+              <div className="text-pretty text-xs text-[#4169E1] opacity-60">
                 Track your stats in easiest way
               </div>
             </div>
 
-            <div className="flex flex-col items-start justify-between text-[#BAF7E9]">
+            <div className="flex flex-col items-start justify-between text-[#4169E1]">
               <div className="text-sm opacity-60">Est. APR</div>
               <div>
                 {chainId ? (chainId === 1 ? "10.16" : "8.94") : "0.00"}%
@@ -78,7 +78,7 @@ export default function StabilityPool() {
           </div>
         </StatisticsCard>
         <StatisticsCard title="" className="w-full">
-          <div className="mt-4 flex flex-wrap items-center justify-between space-x-4 text-base text-[#BAF7E9]">
+          <div className="mt-4 flex flex-wrap items-center justify-between space-x-4 text-base text-[#4169E1]">
             <div>Total taoUSD Staked</div>
             <div className="flex space-x-4">
               <div>
@@ -92,7 +92,7 @@ export default function StabilityPool() {
             </div>
           </div>
           <GradientSeparator className="mt-4" />
-          <div className="mt-4 flex flex-wrap items-center justify-between space-x-4 text-base text-[#BAF7E9]">
+          <div className="mt-4 flex flex-wrap items-center justify-between space-x-4 text-base text-[#4169E1]">
             <div>Total TBANK Rewards</div>
             <div className="flex space-x-4">
               <div>
@@ -106,10 +106,10 @@ export default function StabilityPool() {
             </div>
           </div>
           <GradientSeparator className="mt-4" />
-          <div className="mt-4 flex flex-wrap items-center justify-between space-x-4 text-base font-semibold text-[#BAF7E9]">
+          <div className="mt-4 flex flex-wrap items-center justify-between space-x-4 text-base font-semibold text-[#4169E1]">
             Your Position
           </div>
-          <div className="mt-4 flex flex-wrap items-center justify-between pb-2 text-base text-[#BAF7E9] md:space-x-4">
+          <div className="mt-4 flex flex-wrap items-center justify-between pb-2 text-base text-[#4169E1] md:space-x-4">
             <div className="flex space-x-2">
               <div className="text-muted-foreground">Staked taoUSD:</div>
               <div>

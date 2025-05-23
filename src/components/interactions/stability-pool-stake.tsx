@@ -130,7 +130,7 @@ export default function StabilityPoolStake({
   return (
     <div className="flex w-full flex-col items-center gap-4 md:w-[50%]">
       <StatisticsCard title="" className="mt-4 w-full sm:mt-0">
-        <div className="flex w-fit flex-row items-center justify-between rounded-full border-[1px] border-[#BAF7E9] border-opacity-20 px-2 ">
+        <div className="flex w-fit flex-row items-center justify-between rounded-full border-[1px] border-[#4169E1] border-opacity-20 px-2 ">
           <Image
             src={WtaoNew}
             alt="ramses-new"
@@ -139,11 +139,11 @@ export default function StabilityPoolStake({
             className="rounded-xl pb-2 pt-2 invert"
           />
         </div>
-        <div className="py-2 text-xl text-[#BAF7E9]">Stake/Unstake</div>
-        <div className="mb-4 text-pretty text-xs text-[#BAF7E9]">
-          Stake <span className="text-taolime">taoUSD</span> to protect the
+        <div className="py-2 text-xl text-[#4169E1]">Stake/Unstake</div>
+        <div className="mb-4 text-pretty text-xs text-[#4169E1]">
+          Stake <span className="text-royalblue">taoUSD</span> to protect the
           protocol via automated liquidations and earn rewards in{" "}
-          <span className="text-taolime"> TBANK </span>
+          <span className="text-royalblue"> TBANK </span>
         </div>
         <GradientSeparator />
         <div className="mb-2 text-pretty text-xs text-muted-foreground">
@@ -156,18 +156,18 @@ export default function StabilityPoolStake({
             </div>
           </StyledButton>
         </div>
-        <div className="mb-4 text-pretty text-xs text-[#BAF7E9] opacity-60">
+        <div className="mb-4 text-pretty text-xs text-[#4169E1] opacity-60">
           *Stake/Unstake will automatically claim any pending{" "}
-          <span className="text-taolime"> TBANK </span>
+          <span className="text-royalblue"> TBANK </span>
         </div>
       </StatisticsCard>
       <StatisticsCard className="w-full">
-        <div className="py-2 text-xl text-[#BAF7E9]">Stake</div>
+        <div className="py-2 text-xl text-[#4169E1]">Stake</div>
 
-        <div className="mb-4 text-pretty text-xs text-[#BAF7E9]">
-          Stake <span className="text-taolime">taoUSD</span> to protect the
+        <div className="mb-4 text-pretty text-xs text-[#4169E1]">
+          Stake <span className="text-royalblue">taoUSD</span> to protect the
           protocol via automated liquidations and earn rewards in{" "}
-          <span className="text-taolime"> TBANK </span>
+          <span className="text-royalblue"> TBANK </span>
         </div>
         <div className="flex w-full flex-row items-center justify-between pr-4">
           <Input
@@ -175,7 +175,7 @@ export default function StabilityPoolStake({
             name="stakeAdd"
             min="0"
             placeholder="Enter the amount"
-            className="w-full border-[0.5px] border-[#BAF7E9] border-opacity-20 bg-[#BAF7E9] bg-opacity-10"
+            className="w-full border-[0.5px] border-[#4169E1] border-opacity-20 bg-[#4169E1] bg-opacity-10"
             disabled={collateral === undefined || addDisabled}
             ref={stakeAddRef}
             onChange={(event) => {
@@ -215,7 +215,7 @@ export default function StabilityPoolStake({
                   width={30}
                   height={30}
                 />
-                <div className="flex flex-row items-center gap-1 text-sm text-[#BAF7E9]">
+                <div className="flex flex-row items-center gap-1 text-sm text-[#4169E1]">
                   <div className=""> Balance: </div>
                   <code>
                     <FloatToPrettyNumber>
@@ -282,12 +282,12 @@ export default function StabilityPoolStake({
         </div>
       </StatisticsCard>
       <StatisticsCard className="w-full">
-        <div className="py-2 text-xl text-[#BAF7E9]">Unstake</div>
+        <div className="py-2 text-xl text-[#4169E1]">Unstake</div>
 
-        <div className="mb-4 text-pretty text-xs text-[#BAF7E9]">
-          Stake <span className="text-taolime">taoUSD</span> to protect the
+        <div className="mb-4 text-pretty text-xs text-[#4169E1]">
+          Stake <span className="text-royalblue">taoUSD</span> to protect the
           protocol via automated liquidations and earn rewards in{" "}
-          <span className="text-taolime"> TBANK </span>
+          <span className="text-royalblue"> TBANK </span>
         </div>
         <div className="flex w-full flex-row items-center justify-between pr-4">
           <Input
@@ -295,7 +295,7 @@ export default function StabilityPoolStake({
             name="stakeRemove"
             min="0"
             placeholder="Enter the amount"
-            className="w-full border-[0.5px] border-[#BAF7E9] border-opacity-20 bg-[#BAF7E9] bg-opacity-10"
+            className="w-full border-[0.5px] border-[#4169E1] border-opacity-20 bg-[#4169E1] bg-opacity-10"
             disabled={collateral === undefined || removeDisabled}
             ref={stakeRemoveRef}
             onChange={(event) => {
@@ -326,7 +326,7 @@ export default function StabilityPoolStake({
                 }}
               >
                 <Image src={TaoNew} alt="" />
-                <div className="flex w-[13rem] flex-row items-center gap-1 text-sm text-[#BAF7E9]">
+                <div className="flex w-[13rem] flex-row items-center gap-1 text-sm text-[#4169E1]">
                   Staked Balance:
                   <code>
                     <FloatToPrettyNumber>{maxWithdrawable}</FloatToPrettyNumber>

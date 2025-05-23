@@ -94,7 +94,7 @@
 .main-content {
   background: radial-gradient(
     circle at center,
-    #148a9022 1px,
+    #4169e122 1px,
     transparent 300px
   );
   background-position: center center;
@@ -104,7 +104,7 @@
 }
 
 * {
-  scrollbar-color: #3feac1 transparent;
+  scrollbar-color: #4169e1 transparent;
 }
 
 button[data-state="active"] img {
@@ -116,7 +116,7 @@ button[data-state="active"] img {
 }
 
 .web3modal-button {
-  background-color: #3feac1;
+  background-color: #4169e1;
   color: #000;
 }
 
@@ -124,14 +124,13 @@ button[data-state="active"] img {
   background: radial-gradient(
     circle at center,
     transparent 12px,
-    #148a9011 300px
+    #4169e111 300px
   );
   backdrop-filter: blur(5px);
 }
 
 .glow-circle {
-  background: radial-gradient(circle at center, #3feac1 2px, transparent 30px);
-  /* background-color: #3feac1; */
+  background: radial-gradient(circle at center, #4169e1 2px, transparent 30px);
   background-position: center center;
   background-repeat: no-repeat;
   background-attachment: cover;
@@ -141,7 +140,6 @@ button[data-state="active"] img {
 
 .glow-circle-yellow {
   background: radial-gradient(circle at center, #c58422 2px, transparent 30px);
-  /* background-color: #3feac1; */
   background-position: center center;
   background-repeat: no-repeat;
   background-attachment: cover;
@@ -151,7 +149,6 @@ button[data-state="active"] img {
 
 .glow-circle-red {
   background: radial-gradient(circle at center, #c52222 2px, transparent 30px);
-  /* background-color: #3feac1; */
   background-position: center center;
   background-repeat: no-repeat;
   background-attachment: cover;
@@ -161,7 +158,6 @@ button[data-state="active"] img {
 
 .glow-circle-green {
   background: radial-gradient(circle at center, #22c54d 2px, transparent 22px);
-  /* background-color: #3feac1; */
   background-position: center center;
   background-repeat: no-repeat;
   background-attachment: cover;

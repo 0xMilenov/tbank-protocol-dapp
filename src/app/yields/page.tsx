@@ -84,13 +84,13 @@ export default function Yields() {
                     <div className={`p-3 ${extraClassesBottom}`}>
                       {yieldItem.pool !== "Cashback Pool" && (
                         <span
-                          className={`inline-block bg-gradient-to-r from-green-500 via-green-200 to-green-400 bg-clip-text font-bold text-transparent`}
+                          className={`from-royalblue via-royalblue/80 to-royalblue/60 inline-block bg-gradient-to-r bg-clip-text font-bold text-transparent`}
                         >
                           {yieldItem.apr}%
                         </span>
                       )}
                       {yieldItem.pool === "Cashback Pool" && (
-                        <div className="inline-block bg-gradient-to-r from-green-500 via-green-200 to-green-400 bg-clip-text font-bold text-transparent">
+                        <div className="from-royalblue via-royalblue/80 to-royalblue/60 inline-block bg-gradient-to-r bg-clip-text font-bold text-transparent">
                           <FloatToCurrency>
                             {formatEther(
                               BigInt(
@@ -119,7 +119,7 @@ export default function Yields() {
               return (
                 <div
                   key={index}
-                  className="mb-10 rounded-lg bg-gradient-to-br from-lime-900/40 p-5"
+                  className="from-royalblue/40 mb-10 rounded-lg bg-gradient-to-br p-5"
                 >
                   <div className="mb-5 font-bold">
                     <div className="flex items-center justify-center space-x-1">
@@ -140,13 +140,13 @@ export default function Yields() {
                     <div>
                       {yieldItem.pool !== "Cashback Pool" && (
                         <span
-                          className={`inline-block bg-gradient-to-r from-green-500 via-green-200 to-green-400 bg-clip-text font-bold text-transparent`}
+                          className={`from-royalblue via-royalblue/80 to-royalblue/60 inline-block bg-gradient-to-r bg-clip-text font-bold text-transparent`}
                         >
                           {yieldItem.apr}%
                         </span>
                       )}
                       {yieldItem.pool === "Cashback Pool" && (
-                        <div className="inline-block bg-gradient-to-r from-green-500 via-green-200 to-green-400 bg-clip-text font-bold text-transparent">
+                        <div className="from-royalblue via-royalblue/80 to-royalblue/60 inline-block bg-gradient-to-r bg-clip-text font-bold text-transparent">
                           <FloatToCurrency>
                             {formatEther(
                               BigInt(

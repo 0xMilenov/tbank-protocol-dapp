@@ -4,7 +4,7 @@
   background: transparent;
   backdrop-filter: blur(10px);
   color: white;
-  border: 0.5px solid #3feac23f;
+  border: 0.5px solid #4169e13f;
   line-height: 1.125em;
   border-radius: 8px;
   margin-top: 1rem;
@@ -144,7 +144,7 @@
 }
 
 .react-calendar__tile--active {
-  background: #3feac2c6;
+  background: #4169e1c6;
   border-radius: 6px;
   color: white;
 }

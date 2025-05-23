@@ -96,7 +96,7 @@ export default function WtaoUnstakePart() {
         {/* <StakeInfo></StakeInfo> */}
         <div className="mt-4 text-sm">
           <div>
-            <label className="py-2 text-xl text-[#BAF7E9]">
+            <label className="py-2 text-xl text-[#4169E1]">
               Request withdraw
             </label>
             <div className="relative pt-2">
@@ -104,7 +104,7 @@ export default function WtaoUnstakePart() {
                 ref={withdrawRequest}
                 placeholder="0.00"
                 name={`deposit-amount`}
-                className="w-full border-[0.5px] border-[#BAF7E9] border-opacity-20 bg-[#BAF7E9] bg-opacity-10"
+                className="w-full border-[0.5px] border-[#4169E1] border-opacity-20 bg-[#4169E1] bg-opacity-10"
                 disabled={false}
               ></Input>
               <div

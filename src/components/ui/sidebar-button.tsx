@@ -26,7 +26,7 @@ export default function SidebarButton({
           onClick={onClick}
           href={link}
           className={cn(
-            "flex cursor-pointer items-center rounded-lg p-1 text-center text-[#BAF7E9] transition-all duration-200 md:px-2 lg:space-x-3 lg:px-4",
+            "flex cursor-pointer items-center rounded-lg p-1 text-center text-[#4169E1] transition-all duration-200 md:px-2 lg:space-x-3 lg:px-4",
             selected ? "bg-white bg-opacity-10 px-4 py-1" : ""
           )}
         >

@@ -128,7 +128,7 @@ export default function WtaoStakingSection({
   return (
     <div className="flex w-[20rem] flex-col items-start gap-4 md:w-[50%]">
       <StatisticsCard title="" className="mt-4 w-full sm:mt-0">
-        <div className="flex w-fit flex-row items-center justify-between rounded-full border-[1px] border-[#BAF7E9] border-opacity-20 px-2 ">
+        <div className="flex w-fit flex-row items-center justify-between rounded-full border-[1px] border-[#4169E1] border-opacity-20 px-2 ">
           <Image
             src={WtaoNew}
             alt="ramses-new"
@@ -137,11 +137,11 @@ export default function WtaoStakingSection({
             className="rounded-xl pb-2 pt-2 invert"
           />
         </div>
-        <div className="py-2 text-xl text-[#BAF7E9]">Stake/Unstake</div>
-        <div className="mb-4 text-pretty text-xs text-[#BAF7E9]">
-          Put your <span className="text-taolime">wTAO</span> to work with our
+        <div className="py-2 text-xl text-[#4169E1]">Stake/Unstake</div>
+        <div className="mb-4 text-pretty text-xs text-[#4169E1]">
+          Put your <span className="text-royalblue">wTAO</span> to work with our
           Optimized yield strategy. <br /> WTAO will be staked on
-          <span className="text-taolime"> BitTensor Finney </span> maximizing
+          <span className="text-royalblue"> BitTensor Finney </span> maximizing
           the yield for WTAO
         </div>
       </StatisticsCard>
@@ -149,13 +149,13 @@ export default function WtaoStakingSection({
         <div>
           <div className="mt-4 text-sm">
             <div>
-              <label className="py-2 text-xl text-[#BAF7E9]">Deposit</label>
+              <label className="py-2 text-xl text-[#4169E1]">Deposit</label>
               <div className="relative pt-2">
                 <Input
                   ref={depositRef}
                   placeholder="0.00"
                   name={`deposit-amount`}
-                  className="w-full border-[0.5px] border-[#BAF7E9] border-opacity-20 bg-[#BAF7E9] bg-opacity-10"
+                  className="w-full border-[0.5px] border-[#4169E1] border-opacity-20 bg-[#4169E1] bg-opacity-10"
                   disabled={false}
                   onChange={(e) => {
                     const bnAmount = parseUnits(

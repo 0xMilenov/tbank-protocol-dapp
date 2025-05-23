@@ -170,11 +170,16 @@ export default function RewardsHistory() {
       date: "14.04.2025",
       yield: 0.25213,
     },
+    {
+      epoch: 35,
+      date: "04.05.2025",
+      yield: 0.50623,
+    },
   ]
 
   return (
-    <div className="flex w-full flex-col items-center justify-center pb-2 pt-2 text-[#d0fff4]">
-      <div className="flex w-full flex-row items-center justify-center rounded-t-lg bg-taolime bg-opacity-30 py-2 pl-4 pr-4 text-base">
+    <div className="flex w-full flex-col items-center justify-center pb-2 pt-2 text-[#4169E1]">
+      <div className="bg-royalblue flex w-full flex-row items-center justify-center rounded-t-lg bg-opacity-30 py-2 pl-4 pr-4 text-base">
         <div className="w-1/3 text-start md:w-1/5">Epoch</div>
         <div className="w-1/3 text-center md:w-1/5 md:text-start">
           Distribution Date
@@ -194,7 +199,7 @@ export default function RewardsHistory() {
           key={index}
           className={
             "flex w-full flex-row items-center justify-center bg-opacity-10 py-2 pl-4 text-base " +
-            (index % 2 === 1 ? "bg-taolime " : "") +
+            (index % 2 === 1 ? "bg-royalblue " : "") +
             (index === rewardsData.length - 1 ? "rounded-b-lg" : "")
           }
         >

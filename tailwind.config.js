@@ -24,7 +24,8 @@ module.exports = {
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         deepblue: "#1C202D",
-        taolime: "#3FEAC1",
+        taolime: "#4169E1",
+        royalblue: "#4169E1",
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
