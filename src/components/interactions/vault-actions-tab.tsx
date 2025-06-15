@@ -23,7 +23,7 @@ export default function VaultActionsTab({ vault }: { vault: VaultInfo }) {
         <StatisticsCard
           className="w-full"
           title="Borrow / Repay"
-          description="Stake $TAOUSD to protect the protocol via automated liquidations and earn rewards in TBANK"
+          description="Stake $TAOUSD to protect the protocol"
         >
           <VaultBorrowRepay vault={vault} />
         </StatisticsCard>

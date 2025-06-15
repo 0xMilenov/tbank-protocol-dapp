@@ -298,14 +298,14 @@ export default function Vaults() {
               const title = (
                 <div className="flex w-full flex-row items-center justify-between py-3">
                   <div className="flex flex-wrap items-center justify-between space-x-4">
-                    <div className="rounded-full border-[1px] border-[#3FEAC1] border-opacity-20 p-3">
+                    <div className="rounded-full border-[1px] border-[#4169E1] border-opacity-20 p-3">
                       <Vault />
                     </div>
                     <div className="flex flex-col items-start">
-                      <div className="opcaity-50 text-base text-[#BAF7E9]">
+                      <div className="opcaity-50 text-base text-[#4169E1]">
                         TVL
                       </div>
-                      <div className="bg-clip-text text-lg font-semibold text-[#BAF7E9]">
+                      <div className="bg-clip-text text-lg font-semibold text-[#4169E1]">
                         <FloatToCurrency>
                           {formatTVL(vaultItem.tvl, vaultItem.collaterals[0])}
                         </FloatToCurrency>
@@ -335,7 +335,7 @@ export default function Vaults() {
                   </Link> */}
                   </div>
                   <div className="flex flex-col items-center gap-1">
-                    <div className="text-sm text-[#BAF7E9]">Health Factor</div>
+                    <div className="text-sm text-[#4169E1]">Health Factor</div>
                     <div className="flex flex-row items-center gap-1 rounded-md px-2 text-sm">
                       <div className="glow-circle-green absolute z-[100] h-16 w-16 translate-x-[-0.9rem] opacity-30" />
                       <Image
@@ -344,7 +344,7 @@ export default function Vaults() {
                         width={34}
                         height={34}
                       />
-                      <div className="rounded-lg border-[0.5px] border-[#22C54D] border-opacity-50 bg-[#22C54D] bg-opacity-10 px-2 py-1 text-sm">
+                      <div className="rounded-lg border-[0.5px] border-[#4169E1] border-opacity-50 bg-[#4169E1] bg-opacity-10 px-2 py-1 text-sm">
                         <HealthFactor
                           threshold={parseFloat(
                             statistics?.healthFactor.redemptionLimit ?? "1"
@@ -370,34 +370,34 @@ export default function Vaults() {
                       <GradientSeparator className="mr-2" />
                       {/* <hr className="from:bg-lime-900 bg-gradient-from-t ml-2 mr-2 h-6 w-[1px] bg-gradient-to-b" /> */}
 
-                      <div className="mr-2 flex w-full items-center justify-between space-x-4 pb-4 text-[#BAF7E9]">
+                      <div className="mr-2 flex w-full items-center justify-between space-x-4 pb-4 text-[#4169E1]">
                         <div className="text-base opacity-50">Debt</div>
-                        <div className="text-base text-[#BAF7E9]">
+                        <div className="text-base text-[#4169E1]">
                           <FloatToCurrency>
                             {vaultItem.debtHuman}
                           </FloatToCurrency>
                         </div>
                       </div>
                       <GradientSeparator className="" />
-                      <div className="mr-2 flex w-full items-center justify-between space-x-4 pb-4 text-[#BAF7E9]">
+                      <div className="mr-2 flex w-full items-center justify-between space-x-4 pb-4 text-[#4169E1]">
                         <div className="text-base opacity-50">Vault CA</div>
 
                         <Link
                           key={vaultItem.address}
                           href={`/vault/${vaultItem.address}`}
-                          className="flex items-center space-x-2 text-base transition-all duration-200 hover:text-[#A3F5E1]"
+                          className="flex items-center space-x-2 text-base transition-all duration-200 hover:text-[#4169E1]"
                         >
                           <div>{shortTitle}</div>
                         </Link>
                       </div>
                       <GradientSeparator className="" />
-                      <div className="mr-2 flex w-full items-center justify-between space-x-4 pb-4 text-[#BAF7E9]">
+                      <div className="mr-2 flex w-full items-center justify-between space-x-4 pb-4 text-[#4169E1]">
                         <div className="flex flex-row gap-2 text-base">
                           <div className="opacity-50"> Owner: </div>
                           <Link
                             key={vaultItem.vaultOwner}
                             href={`https://debank.com/profile/${vaultItem.vaultOwner}`}
-                            className="flex items-center space-x-2 transition-all duration-200 hover:text-[#A3F5E1]"
+                            className="flex items-center space-x-2 transition-all duration-200 hover:text-[#4169E1]"
                           >
                             <div className="">{shortOwner}</div>
                           </Link>

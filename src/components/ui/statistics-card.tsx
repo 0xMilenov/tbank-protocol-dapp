@@ -20,10 +20,10 @@ export default function StatisticsCard({
     >
       <div
         className="gradient-bg flex h-full w-full flex-col justify-between
-				rounded-lg border-[0.5px] border-[#3FEAC1] border-opacity-20 px-4"
+				rounded-lg border-[0.5px] border-[#4169E1] border-opacity-20 px-4"
       >
         {title && (
-          <div className="px-3 pt-5 text-[#BAF7E9]">
+          <div className="px-3 pt-5 text-[#4169E1]">
             <div className="flex flex-col items-start justify-center">
               <div className="w-full flex-1 md:text-lg lg:text-xl">{title}</div>
               <p className="text-sm opacity-50">{description}</p>

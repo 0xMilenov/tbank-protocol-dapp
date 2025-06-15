@@ -47,7 +47,7 @@ export const SidebarLinks = [
   },
   {
     title: "Docs",
-    href: "https://docs.taobank.ai",
+    href: "https://trustedstake.gitbook.io/trustedstake",
     icon: <FileText />,
   },
 ]

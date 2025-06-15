@@ -42,6 +42,7 @@ import TokenIcon from "@/components/ui/token-icon"
 
 import Loading from "../vaults/loading"
 
+// Reskinnin Home page for TrustedStake
 export default function Home() {
   const { prices, isLoading } = usePrices()
   const { statistics, isLoading: statisticsLoading } = useStatistics(1)
@@ -97,7 +98,7 @@ export default function Home() {
           <div className="flex w-full flex-col items-center justify-start gap-4 text-base md:w-[50%]">
             <StatisticsCard title="" className="mt-4 w-full pb-0 md:mt-0">
               <div className="pb-2 pt-2 text-sm">
-                <div className="flex w-fit flex-row items-center justify-between rounded-full border-[1px] border-[#BAF7E9] border-opacity-20 px-2 ">
+                <div className="flex w-fit flex-row items-center justify-between rounded-full border-[1px] border-[#4169E1] border-opacity-20 px-2 ">
                   <Image
                     src={WtaoNew}
                     alt="ramses-new"
@@ -107,7 +108,7 @@ export default function Home() {
                   />
                 </div>
 
-                <div className="pb-2 pt-4 text-[#BAF7E9]">
+                <div className="pb-2 pt-4 text-[#4169E1]">
                   <p className="text-lg">Quick Actions</p>
                 </div>
               </div>
@@ -121,14 +122,14 @@ export default function Home() {
                     <div>Stake WTAO</div>
                   </div>
                 </StyledButton>
-                <StyledButton
+                {/* <StyledButton
                   link="/staking/tbank"
                   className="w-[10.5rem] px-4 md:w-auto "
                 >
                   <div className="flex items-center space-x-2 text-sm font-semibold">
                     <div>Stake TBANK</div>
                   </div>
-                </StyledButton>
+                </StyledButton> */}
                 <StyledButton
                   link="/staking/tao"
                   className="w-[10.5rem] px-4 md:w-auto"
@@ -137,11 +138,20 @@ export default function Home() {
                     <div>Stake TaoUSD</div>
                   </div>
                 </StyledButton>
+                <StyledButton
+                  link="https://taobridge.xyz"
+                  className="w-[10.5rem] px-4 md:w-auto"
+                >
+                  <div className="flex items-center space-x-2 text-sm font-semibold">
+                    <div>Bridge TAO</div>
+                    <div>{/* <ExternalLink /> */}</div>
+                  </div>
+                </StyledButton>
               </div>
             </StatisticsCard>
-            <StatisticsCard title="" className="mt-4 w-full text-sm md:mt-0">
+            {/* <StatisticsCard title="" className="mt-4 w-full text-sm md:mt-0">
               <div className="pb-2 pt-2 text-sm">
-                <div className="flex w-fit flex-row items-center justify-between rounded-full border-[1px] border-[#BAF7E9] border-opacity-20 px-2 ">
+                <div className="flex w-fit flex-row items-center justify-between rounded-full border-[1px] border-[#4169E1] border-opacity-20 px-2 ">
                   <Image
                     src={WtaoNew}
                     alt="ramses-new"
@@ -151,14 +161,14 @@ export default function Home() {
                   />
                 </div>
 
-                <div className="pb-2 pt-4 text-[#BAF7E9]">
+                <div className="pb-2 pt-4 text-[#4169E1]">
                   <p className="text-lg">Stake wherever you want</p>
                   <div className="w-3/4 opacity-70">
                     Bridge your
-                    <span className="text-taolime"> TBANK </span>
-                    between <span className="text-taolime">
+                    <span className="text-royalblue"> TBANK </span>
+                    between <span className="text-royalblue">
                       Arbitrum
-                    </span> and <span className="text-taolime">Ethereum</span>{" "}
+                    </span> and <span className="text-royalblue">Ethereum</span>{" "}
                   </div>
                 </div>
                 <GradientSeparator className="mb-2 mt-2" />
@@ -174,24 +184,13 @@ export default function Home() {
                       <div>Bridge TBANK</div>
                     </div>
                   </StyledButton>
-                  <StyledButton
-                    link="https://taobridge.xyz"
-                    className="w-[10.5rem] px-4 md:w-auto"
-                  >
-                    <div className="flex items-center space-x-2">
-                      <div>
-                        <ExternalLink />
-                      </div>
-                      <div>Bridge TAO</div>
-                    </div>
-                  </StyledButton>
                 </div>
               </div>
-            </StatisticsCard>
+            </StatisticsCard> */}
 
             <StatisticsCard title="" className="mt-4 w-full text-sm md:mt-0">
               <div className="pb-2 pt-2 text-sm">
-                <div className="flex w-fit flex-row items-center justify-between rounded-full border-[1px] border-[#BAF7E9] border-opacity-20 px-2 ">
+                <div className="flex w-fit flex-row items-center justify-between rounded-full border-[1px] border-[#4169E1] border-opacity-20 px-2 ">
                   <Image
                     src={WtaoNew}
                     alt="ramses-new"
@@ -200,21 +199,21 @@ export default function Home() {
                     className="rounded-xl pb-2 pt-2 invert"
                   />
                 </div>
-                <div className="pb-2 pt-4 text-[#BAF7E9]">
+                <div className="pb-2 pt-4 text-[#4169E1]">
                   <div className="pb-1 text-lg">
-                    Under invested in{" "}
-                    <span className="text-taolime">TBANK</span>?
+                    You want to buy{" "}
+                    <span className="text-royalblue">taoUSD</span>?
                   </div>
                   <div className="opacity-70">
                     Need to repeay your loans with{" "}
-                    <span className="text-taolime">taoUSD</span>? - We got you
+                    <span className="text-royalblue">taoUSD</span>? - We got you
                     covered
                   </div>
                 </div>
                 <GradientSeparator className="mb-2 mt-2" />
 
                 <div className="flex items-center space-x-2 font-semibold">
-                  <StyledButton
+                  {/* <StyledButton
                     target="_blank"
                     link="https://app.uniswap.org/swap?outputcurrency=0x95ccffae3eb8767d4a941ec43280961dde89f4de&chain=ethereum"
                     className="px-4"
@@ -225,7 +224,7 @@ export default function Home() {
                       </div>
                       <div>Buy TBANK</div>
                     </div>
-                  </StyledButton>
+                  </StyledButton> */}
                   <StyledButton
                     target="_blank"
                     link={
@@ -245,7 +244,10 @@ export default function Home() {
                 </div>
               </div>
             </StatisticsCard>
-            <StatisticsCard title="Redemptions Status" className="w-full">
+            <StatisticsCard
+              title="Redemptions Status"
+              className="w-full text-[#4169E1]"
+            >
               <GradientSeparator className="" />
               <div className="justify-between gap-4 pb-2 md:grid md:grid-cols-2">
                 <div className="mb-4 md:mb-0">
@@ -260,13 +262,13 @@ export default function Home() {
                         height={34}
                       />
                     </div>
-                    <div className="text-lg text-[#BAF7E9]">
+                    <div className="text-lg text-[#4169E1]">
                       Redemptions Risk
                     </div>
                   </div>
                 </div>
                 <div className="text-md flex flex-col items-end pt-3">
-                  <div className="mb-2 w-fit rounded-md border-[0.5px] border-[#BAF7E9] border-opacity-50 px-3 py-1 text-sm text-[#BAF7E9]">
+                  <div className="mb-2 w-fit rounded-md border-[0.5px] border-[#4169E1] border-opacity-50 px-3 py-1 text-sm text-[#4169E1]">
                     {color === "text-red" ? (
                       <div className="text-red">High</div>
                     ) : color === "text-yellow" ? (
@@ -275,7 +277,7 @@ export default function Home() {
                       <div className="text-taolime">Low</div>
                     )}
                   </div>
-                  <div className="flex items-center gap-2 text-[#BAF7E9]">
+                  <div className="flex items-center gap-2 text-[#4169E1]">
                     <div className="text-sm">Peg Status:</div>
                     <div className="text-sm">
                       {color === "text-red" ? (
@@ -292,7 +294,10 @@ export default function Home() {
             </StatisticsCard>
           </div>
           <div className="flex w-full flex-col items-center justify-start gap-2  text-base md:w-[50%]">
-            <StatisticsCard title="Quick Stats" className="w-full">
+            <StatisticsCard
+              title="Quick Stats"
+              className="w-full text-[#4169E1]"
+            >
               <GradientSeparator className="" />
               <div className="grid grid-cols-2 justify-between gap-4 ">
                 <div className="flex items-center space-x-2">
@@ -306,7 +311,7 @@ export default function Home() {
                       className="invert"
                     />
                   </div>
-                  <div className="flex flex-col items-start py-1 pl-2 text-[#BAF7E9]">
+                  <div className="flex flex-col items-start py-1 pl-2 text-[#4169E1]">
                     <p className="text-lg">{"Total TVL"}</p>
                     <div className="flex items-center justify-start space-x-2 text-xs">
                       {/* <div
@@ -362,7 +367,7 @@ export default function Home() {
                       className="invert"
                     />
                   </div>
-                  <div className="flex flex-col items-start py-1 pl-2 text-[#BAF7E9]">
+                  <div className="flex flex-col items-start py-1 pl-2 text-[#4169E1]">
                     <p className="text-lg">{"$WTAO"}</p>
                     <div className="flex items-center justify-start space-x-2 text-xs">
                       <div className="text-lg font-semibold">
@@ -430,7 +435,7 @@ export default function Home() {
                       className="invert"
                     />
                   </div>
-                  <div className="flex flex-col items-start py-1 pl-2 text-[#BAF7E9]">
+                  <div className="flex flex-col items-start py-1 pl-2 text-[#4169E1]">
                     <p className="text-lg">{"$WTAO Rewards"}</p>
                     <div className="flex items-center justify-start space-x-2 text-xs">
                       <div className="text-lg font-semibold">
@@ -497,7 +502,7 @@ export default function Home() {
                       symbol="taoUSD"
                     ></TokenIcon>
                   </div>
-                  <div className="flex flex-col items-start py-1 pl-2 text-[#BAF7E9]">
+                  <div className="flex flex-col items-start py-1 pl-2 text-[#4169E1]">
                     <p className="text-lg">{"$TAOUSD"}</p>
                     <div className="flex items-center justify-start space-x-2 text-xs">
                       <div className="text-lg font-semibold">
@@ -541,7 +546,7 @@ export default function Home() {
                 </div>
               </div>
               <GradientSeparator className="mt-2" />
-              <div className="grid grid-cols-2 justify-between gap-4 pb-2 pt-1">
+              {/* <div className="grid grid-cols-2 justify-between gap-4 pb-2 pt-1">
                 <div className="flex items-center space-x-2">
                   <div>
                     <div className="glow-circle absolute z-[100] h-16 w-16 translate-x-[-0.75rem] translate-y-[-0.95rem] opacity-30" />
@@ -551,7 +556,7 @@ export default function Home() {
                       symbol="TBANK"
                     ></TokenIcon>
                   </div>
-                  <div className="flex flex-col items-center py-1 pl-2 text-[#BAF7E9]">
+                  <div className="flex flex-col items-center py-1 pl-2 text-[#4169E1]">
                     <p className="text-lg">{"$TBANK"}</p>
                     <div className="flex w-full items-center justify-start space-x-2 pl-1 text-xs">
                       <div className="text-lg font-semibold">
@@ -610,9 +615,12 @@ export default function Home() {
                     <div className="animate-pulse">Loading...</div>
                   )}
                 </div>
-              </div>
+              </div> */}
             </StatisticsCard>
-            <StatisticsCard title="Health Factor Stats" className="w-full">
+            <StatisticsCard
+              title="Health Factor Stats"
+              className="w-full text-[#4169E1]"
+            >
               <GradientSeparator className="" />
               <div className="flex flex-col items-center gap-4 pb-4">
                 <div className="flex w-full flex-row items-center justify-between gap-2 px-4 pt-1 text-sm">
@@ -624,10 +632,10 @@ export default function Home() {
                       width={34}
                       height={34}
                     />
-                    <div className="font-semibold text-[#BAF7E9]">
+                    <div className="font-semibold text-[#4169E1]">
                       Protection threshold
                     </div>
-                    <div className="flex flex-col items-center rounded-md border-[0.5px] border-[#BAF7E9] border-opacity-50 px-2">
+                    <div className="flex flex-col items-center rounded-md border-[0.5px] border-[#4169E1] border-opacity-50 px-2">
                       <GradientText>
                         {statistics?.healthFactor.redemptionLimit}
                       </GradientText>

@@ -19,8 +19,8 @@ createWeb3Modal({
   projectId,
   enableAnalytics: false,
   themeVariables: {
-    "--w3m-color-mix": "#000000",
-    "--w3m-accent": "#3FEAC1",
+    "--w3m-color-mix": "#4169E1",
+    "--w3m-accent": "#4169E1",
     "--w3m-border-radius-master": "1px",
     "--w3m-font-family": "Inter, sans-serif",
     "--w3m-font-size-master": "8px",

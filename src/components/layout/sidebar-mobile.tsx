@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import TbankLogo from "@/assets/logo.svg"
+import TbankLogo from "@/assets/trustedstakelogo.jpg"
 import {
   Activity,
   BarChartBig,
@@ -36,7 +36,8 @@ export default function SidebarMobile({
         <div className="container flex items-center justify-between px-4">
           <div className="flex flex-1 items-center space-x-4">
             <Link className="flex items-center space-x-2 font-bold" href="/">
-              <Image src={TbankLogo} alt="TaoBank" width={128} />
+              <Image src={TbankLogo} alt="TaoBank" width={50} height={50} />
+              <span className="text-2xl font-bold">TrustedStake Lend</span>
             </Link>
           </div>
           <div className="mr-5 items-center md:hidden">

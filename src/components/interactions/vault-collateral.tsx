@@ -125,7 +125,7 @@ export default function VaultCollateral({ vault }: { vault: VaultInfo }) {
           name="collateralAdd"
           min="0"
           placeholder="Enter the amount"
-          className="w-full border-[0.5px] border-[#BAF7E9] border-opacity-20 bg-[#BAF7E9] bg-opacity-10"
+          className="w-full border-[0.5px] border-[#4169E1] border-opacity-20 bg-[#4169E1] bg-opacity-10"
           disabled={collateral === undefined || addDisabled}
           ref={collateralAddRef}
           onChange={(event) => {
@@ -170,7 +170,7 @@ export default function VaultCollateral({ vault }: { vault: VaultInfo }) {
           )}
         </div>
 
-        <Separator className="mt-4 bg-gradient-to-l from-transparent to-lime-500 opacity-30" />
+        <Separator className="to-royalblue mt-4 bg-gradient-to-l from-transparent opacity-30" />
         <div className="mt-4">
           <Label htmlFor="collateralRemove" className="text-muted-foreground">
             Withdraw
@@ -180,7 +180,7 @@ export default function VaultCollateral({ vault }: { vault: VaultInfo }) {
             name="collateralRemove"
             min="0"
             placeholder="Enter the amount"
-            className="w-full border-[0.5px] border-[#BAF7E9] border-opacity-20 bg-[#BAF7E9] bg-opacity-10"
+            className="w-full border-[0.5px] border-[#4169E1] border-opacity-20 bg-[#4169E1] bg-opacity-10"
             disabled={collateral === undefined || removeDisabled}
             ref={collateralRemoveRef}
             onChange={(event) => {
@@ -196,7 +196,7 @@ export default function VaultCollateral({ vault }: { vault: VaultInfo }) {
           <div className="mt-4">
             {balance !== undefined && (
               <div
-                className="flex cursor-pointer items-center space-x-2 text-foreground transition-all duration-200 ease-in hover:text-lime-500"
+                className="hover:text-royalblue flex cursor-pointer items-center space-x-2 text-foreground transition-all duration-200 ease-in"
                 onClick={() => {
                   setCollateralInputValue(collateralRemoveRef, maxWithdrawable)
                   setAmount(collateralRemoveRef.current?.value)
