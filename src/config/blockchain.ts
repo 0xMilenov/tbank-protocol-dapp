@@ -10,7 +10,7 @@ export const projectId = "77dc27fe3bf095c060ee65314b6825e1"
 const metadata = {
   name: "TrustedStake Lend",
   description: "Unleashing liquidity for the TAO ecosystem",
-  url: "https://app.taobank.ai",
+  url: "https://vault.trustedstake.ai",
   icons: ["https://app.taobank.ai/logo.png"],
 }
 
@@ -68,7 +68,7 @@ export const config = defaultWagmiConfig({
 })
 
 export const apiUrls = {
-  1: "https://mainnet.zyntek.xyz",
+  1: "https://mainnet.api.trustedstake.ai",
   964: "https://subtensor.zyntek.xyz",
 }
 
