@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils"
 import Header from "@/components/layout/header"
 import SidebarDesktop from "@/components/layout/sidebar-desktop"
 import { ThemeProvider } from "@/components/theme-provider"
+import Footer from "@/components/layout/footer"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -50,7 +51,7 @@ export const metadata: Metadata = {
     images: [siteConfig.ogImage],
   },
   icons: {
-    icon: "/favicon.ico",
+    icon: "/ts_favicon_black.png",
   },
 }
 
@@ -91,6 +92,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
                   {children}
                 </div>
               </div>
+              <Footer />
             </div>
           </ContextProvider>
         </ThemeProvider>

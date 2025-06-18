@@ -7,7 +7,6 @@
 import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import TbankLogo from "@/assets/trustedstakelogo.jpg"
 import { Menu } from "lucide-react"
 import { erc20Abi } from "viem"
 import { useAccount, useReadContract } from "wagmi"
@@ -15,7 +14,8 @@ import { useAccount, useReadContract } from "wagmi"
 import useAbi from "@/hooks/use-abi"
 import useInternalChainId from "@/hooks/use-internal-chain-id"
 
-import { ChainSwitcher } from "./interactions/chain-switcher"
+import { Button } from "@/components/ui/button"
+import ETHLogo from "@/assets/eth-icon.png"
 import SidebarDesktop from "./layout/sidebar-desktop"
 import SidebarMobile from "./layout/sidebar-mobile"
 
@@ -55,11 +55,16 @@ export function HeaderNav() {
           </div>
           <div className="flex flex-1 items-center space-x-4 md:flex-initial">
             <Link
-              className="flex items-center space-x-2 text-lg font-bold max-sm:mr-2 sm:text-2xl"
+              className="hidden items-center space-x-2 text-lg font-bold md:flex"
               href="/"
             >
-              <Image src={TbankLogo} alt="TaoBank" width={50} height={50} />
-              <span className="font-bold">TrustedStake Lend</span>
+              <Image src="/emblem.png" alt="TaoBank" width={50} height={50} />
+              <Image
+                src="/trustedstake-logo.png"
+                alt="TrustedStake Lend"
+                width={150}
+                height={50}
+              />
             </Link>
           </div>
           <div className="hidden grow items-center justify-center md:flex">
@@ -82,8 +87,21 @@ export function HeaderNav() {
                 Connect Wallet
               </p>
             )} */}
-            <ChainSwitcher />
-
+            <Button
+              variant="outline"
+              role="combobox"
+              className="text-s -mr-5 h-[31px] w-[100px] justify-between space-x-1 rounded-2xl border-[0.5px] border-[#3feac1] border-opacity-20 bg-transparent px-2 py-0  text-[#3feac1] "
+            >
+              <Image
+                alt="Ethereum"
+                width={20}
+                height={20}
+                src={ETHLogo}
+                className="rounded-full"
+              />
+              <span>ETH</span>
+              <div className="w-4" />
+            </Button>
             <w3m-button balance="hide" size="sm" />
           </div>
         </div>

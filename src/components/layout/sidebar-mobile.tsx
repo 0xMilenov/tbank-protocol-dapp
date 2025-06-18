@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import TbankLogo from "@/assets/trustedstakelogo.jpg"
 import {
   Activity,
   BarChartBig,
@@ -33,14 +32,19 @@ export default function SidebarMobile({
       className={`fixed left-0 top-0 ${open ? openWidth : closedWidth} z-50 transition-all duration-200`}
     >
       <div className="h-screen border-r bg-deepblue pt-8 transition-all duration-200 ease-out md:block md:w-64 lg:w-96">
-        <div className="container flex items-center justify-between px-4">
-          <div className="flex flex-1 items-center space-x-4">
+        <div className="container relative flex items-center justify-center px-4">
+          <div className="flex flex-1 items-center justify-center space-x-4">
             <Link className="flex items-center space-x-2 font-bold" href="/">
-              <Image src={TbankLogo} alt="TaoBank" width={50} height={50} />
-              <span className="text-2xl font-bold">TrustedStake Lend</span>
+              <Image src="/emblem.png" alt="TaoBank" width={40} height={40} />
+              <Image
+                src="/trustedstake-logo.png"
+                alt="TrustedStake Lend"
+                width={120}
+                height={40}
+              />
             </Link>
           </div>
-          <div className="mr-5 items-center md:hidden">
+          <div className="absolute right-4 items-center md:hidden">
             <a href="#" onClick={() => setIsOpen(false)}>
               <X />
             </a>

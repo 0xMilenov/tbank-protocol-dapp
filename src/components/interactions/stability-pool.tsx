@@ -54,8 +54,16 @@ export default function StabilityPool() {
             href={"/staking/wtao"}
             className="rounded-lg p-2 text-[#4169E1] opacity-80"
           >
-            {chainId === 1 ? "Stake WTAO" : "Stake TAO"}
+            Stake WTAO
           </Link>
+          <a
+            href="https://app.trustedstake.ai"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-lg p-2 text-[#4169E1] opacity-80"
+          >
+            Stake TAO
+          </a>
         </div>
       </div>
       <StabilityPoolStake />

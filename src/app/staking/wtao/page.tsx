@@ -43,8 +43,16 @@ export default function StakeTao() {
                     href={"/staking/wtao"}
                     className="rounded-lg bg-white bg-opacity-[10%] px-2 py-[5px] text-[#4169E1] opacity-80"
                   >
-                    Stake TAO
+                    Stake WTAO
                   </Link>
+                  <a
+                    href="https://app.trustedstake.ai"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-lg p-2 text-[#4169E1] opacity-80"
+                  >
+                    Stake TAO
+                  </a>
                 </div>
                 <div className="rounded-xl border-[0.5px] border-[#4169E1] border-opacity-20 bg-opacity-20 p-8 backdrop-blur-sm">
                   <h2 className="text-xl font-semibold text-[#4169E1]">
