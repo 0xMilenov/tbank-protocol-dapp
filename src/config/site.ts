@@ -3,11 +3,11 @@ import { SiteConfig } from "@/types"
 import { env } from "@/env.mjs"
 
 export const siteConfig: SiteConfig = {
-  name: "TrustedStake Lend",
+  name: "TrustedStake",
   description: "Unleashing the power of DeFi for the TAO ecosystem.",
   url: {
     base: env.NEXT_PUBLIC_APP_URL,
-    author: "https://taobank.ai",
+    author: "https://trustedstake.ai",
   },
   ogImage: `${env.NEXT_PUBLIC_APP_URL}/og_new.png`,
 }
