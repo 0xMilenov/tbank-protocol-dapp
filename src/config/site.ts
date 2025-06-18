@@ -6,8 +6,8 @@ export const siteConfig: SiteConfig = {
   name: "TrustedStake",
   description: "Unleashing the power of DeFi for the TAO ecosystem.",
   url: {
-    base: env.NEXT_PUBLIC_APP_URL,
+    base: 'https://vault.trustedstake.ai',
     author: "https://trustedstake.ai",
   },
-  ogImage: `${env.NEXT_PUBLIC_APP_URL}/apple-touch-icon.png`,
+  ogImage: `https://vault.trustedstake.ai/apple-touch-icon.png`,
 }
