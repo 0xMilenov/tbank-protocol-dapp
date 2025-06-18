@@ -122,14 +122,15 @@ export default function Home() {
                     <div>Stake WTAO</div>
                   </div>
                 </StyledButton>
-                {/* <StyledButton
-                  link="/staking/tbank"
-                  className="w-[10.5rem] px-4 md:w-auto "
+                <StyledButton
+                  link="https://app.trustedstake.ai"
+                  target="_blank"
+                  className="w-[10.5rem] px-4 md:w-auto"
                 >
                   <div className="flex items-center space-x-2 text-sm font-semibold">
-                    <div>Stake TBANK</div>
+                    <div>Stake TAO</div>
                   </div>
-                </StyledButton> */}
+                </StyledButton>
                 <StyledButton
                   link="/staking/tao"
                   className="w-[10.5rem] px-4 md:w-auto"
