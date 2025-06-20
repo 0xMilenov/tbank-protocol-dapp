@@ -15,12 +15,12 @@ export default function StakeWtao() {
           className="flex items-center justify-center
 					rounded-xl border-[0.5px] border-[#4169E1] border-opacity-20 bg-opacity-20 px-2 py-[4px] backdrop-blur-sm"
         >
-          <Link
+          {/* <Link
             href={"/staking/tao"}
             className="rounded-lg p-2 text-[#4169E1] opacity-80"
           >
             Stake taoUSD
-          </Link>
+          </Link> */}
           {/* <Link
             href={"/staking/tbank"}
             className="rounded-lg p-2 text-[#4169E1] opacity-80"

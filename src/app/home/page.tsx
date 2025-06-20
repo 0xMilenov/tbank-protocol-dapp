@@ -131,14 +131,14 @@ export default function Home() {
                     <div>Stake TAO</div>
                   </div>
                 </StyledButton>
-                <StyledButton
+                {/* <StyledButton
                   link="/staking/tao"
                   className="w-[10.5rem] px-4 md:w-auto"
                 >
                   <div className="flex items-center space-x-2 text-sm font-semibold">
                     <div>Stake TaoUSD</div>
                   </div>
-                </StyledButton>
+                </StyledButton> */}
                 <StyledButton
                   link="https://taobridge.xyz"
                   className="w-[10.5rem] px-4 md:w-auto"
